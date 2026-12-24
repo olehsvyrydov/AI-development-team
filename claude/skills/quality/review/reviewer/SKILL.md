@@ -272,6 +272,7 @@ Detailed review material lives in `references/` — read the relevant file when 
 - `references/review-checklist.md` — the full code-review checklist.
 - `references/feedback-and-reports.md` — review feedback format and the review report template.
 - `references/process-and-style.md` — the three-pass review process, pre-approval checklist, self-documenting-code review.
+- `references/deep-review.md` — **deep review** of a pull request: read it when asked for a deep, full or thorough review, for several dimensions at once (security gaps, performance, memory, complexity, interface documentation, usability, configuration, licensing, modularity, conformance to the specification, test correctness, buildability), to write tests or benchmarks as part of a review, or to follow up on a deep review. Every dimension is answered with evidence (a clean build, probes, measurements, mutation), every finding carries the check that closes it, and follow-ups are closing rounds with a budget of two.
 
 **Language-specific review** — `/rev` reviews any stack; load the matching reference for tooling and idioms:
 - `references/backend-review.md` — backend (Java/Kotlin): SpotBugs, Checkstyle, SonarQube.
