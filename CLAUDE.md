@@ -33,7 +33,7 @@ ai-dev-team/
 │   │   ├── specialized/   # Technical Writer, Kai (self-improving meta-agent)
 │   │   └── workflow-engine/ # Workflow contract + gate-check + ledger
 │   │
-│   ├── commands/          # 50 slash commands (/max, /jorge, /finn, /memory, etc.)
+│   ├── commands/          # 51 slash commands (/max, /jorge, /finn, /memory, etc.)
 │   │
 │   ├── templates/         # 6 document templates (ADR, Sprint, User Story, etc.)
 │   │
@@ -104,7 +104,7 @@ Gates fire **proportionally** (by change-class / trigger / preset) via the `work
 - **Release Date**: 2026-08-09
 - **Distribution**: Claude Code plugin (preferred; `version` omitted so the commit SHA is the version) or the universal `install.sh` for Cursor / Kiro / VS Code
 - **Skills**: 43 (15-agent core team + optional specialists + auto-loading language skills + cross-cutting process skills; frameworks as references)
-- **Commands**: 50 slash commands
+- **Commands**: 51 slash commands
 - **Templates**: 6 document templates
 - **Backends**: pluggable adapters — file-based by default; Jira/Confluence/OpenMemory/Penpot/etc. optional
 - **Sibling products**: Praxis (agent-memory runtime) and a separate governed knowledge backend live in separate repos and consume these shared skills

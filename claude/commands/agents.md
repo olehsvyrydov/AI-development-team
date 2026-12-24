@@ -86,6 +86,7 @@ Folded into their parent role's `references/` — the role agent self-routes to 
 | `/bug` or `/issue` | Report a bug — triggers investigation workflow |
 | `/kai` | Propose `SKILL.md` updates from human-approved working-rules — emits a diff, never applies |
 | `/design-sprint` | Orchestrate UI design → frontend implementation |
+| `/address-review` | Answer the review on a pull request in one pass — fix, push, reply to and resolve each open thread; a question for the owner waits |
 | `/reviewer` | Alias for `/rev` · `/tester` alias for `/qa` |
 | `/agents` | This directory |
 

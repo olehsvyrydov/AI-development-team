@@ -45,6 +45,10 @@ Reply, then resolve:
     gh api graphql -f query='mutation { resolveReviewThread(
       input:{threadId:"THREAD_ID"}) { thread { isResolved } } }'
 
+To answer a whole review in one pass, run `/address-review`: it reads every open thread in full, sorts them
+by label, fixes, pushes, replies and resolves, and leaves a question for the owner until the owner has
+answered it.
+
 Bot reviewers (Copilot and similar) count. Their findings go stale as the branch moves — a thread
 about a method you have since deleted still needs the one-line reply saying so.
 
@@ -91,4 +95,5 @@ survives past the diff.
 ## Related
 
 `/review-tier` decides how much review to buy and how to scope a follow-up round. `/verify-landed`
-proves a fix exists and does something before you claim it in a thread reply.
+proves a fix exists and does something before you claim it in a thread reply. `/address-review` is the
+author's pass over a whole review.
