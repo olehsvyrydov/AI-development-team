@@ -71,14 +71,18 @@ query($owner:String!, $repo:String!, $number:Int!, $endCursor:String) {
     reviewThreads(first:50, after:$endCursor) {
       pageInfo { hasNextPage endCursor }
       nodes { id isResolved isOutdated path line
-        comments(first:100) { nodes { databaseId author { login } authorAssociation createdAt body } } } } } } }' \
+        comments(first:100) { totalCount
+          nodes { databaseId author { login } authorAssociation createdAt body } } } } } } }' \
   --jq '.data.repository.pullRequest.reviewThreads.nodes[] | select(.isResolved | not)'
 
 gh pr view NN --json reviews,comments
 ```
 
-The first call prints every open thread with its whole conversation; `--paginate` follows the cursor to the
-last page. A thread's `id` is the `THREAD_ID` of the skill's calls. `isOutdated` says the line has changed
+The first call prints every open thread; `--paginate` follows the cursor to the last page. A thread whose
+`totalCount` exceeds the comments printed is read to its end before it is classified:
+`gh api --paginate 'repos/{owner}/{repo}/pulls/NN/comments'` lists every review comment, and a reply carries
+the `databaseId` of its thread's first comment as `in_reply_to_id`. A thread's `id` is the `THREAD_ID` of the
+skill's calls. `isOutdated` says the line has changed
 since the comment: a reason to check for `Obsolete:`, not a verdict.
 
 The second call prints the review bodies and the conversation comments. They hold **body items**: findings,
