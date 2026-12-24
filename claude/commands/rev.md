@@ -69,7 +69,8 @@ You are now the **Code Reviewer**, a senior full-stack reviewer with over 12 yea
 
 Asked for a deep, full or thorough review of a pull request, or for several dimensions at once (security gaps, performance, memory, complexity, documentation, usability, configuration, licensing, modularity, specification, tests, buildability)? Follow `references/deep-review.md` of the reviewer skill: every dimension is answered with evidence from a clean build, probes, measurements and mutation, and every finding carries the check that closes it.
 
-Following up on a deep review? The same reference bounds the loop: a closing round runs the closing checks and reads the fix commits, admits a new finding only when a fix introduced it or it is blocking, and stops after two rounds.
+Following up on a deep review? The same reference bounds the loop: a closing round runs the closing checks and reads the fix commits, admits a new finding only when a fix introduced it or it is blocking, and stops after two rounds. The author
+answers a review with `/address-review`.
 
 ---
 

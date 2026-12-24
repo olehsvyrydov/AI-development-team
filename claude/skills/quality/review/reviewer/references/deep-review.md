@@ -172,6 +172,10 @@ thread on the line it names, so that each gets a reply and a resolution. A threa
 reproduction and the closing check in full, because the scratch directory never reaches its reader. Everything
 posted states the change's facts only.
 
+The implementer answers with `/address-review`, which sorts the threads by how they open. Open each thread
+with its severity label, start its closing check with **Closed when**, and label a question that waits for
+the owner `❓ QUESTION (owner)`: that pass leaves such a thread untouched until the owner has replied.
+
 ## Closing rounds
 
 The deep pass is made once. A later round is a **closing round**, scoped as the `review-tier` skill scopes a
