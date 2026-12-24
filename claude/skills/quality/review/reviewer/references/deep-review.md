@@ -96,7 +96,10 @@ a line that can be deleted. A mutant that does not compile is repaired, never co
 
 ```python
 #!/usr/bin/env python3
-"""mutate.py <scratch-copy> <test command...>: one mutant at a time; prints KILLED, SURVIVED or INVALID."""
+"""mutate.py <scratch-copy> <compile command...> -- <test command...>
+
+One mutant at a time. Prints KILLED, SURVIVED, NOBUILD or INVALID; each run's output is kept in <id>.log.
+"""
 import subprocess
 import sys
 
@@ -105,7 +108,18 @@ MUTANTS = [  # (id, file, text found exactly once, replacement, what the mutant 
      "a value of exactly the limit is refused"),
 ]
 
-copy, command = sys.argv[1], sys.argv[2:]
+copy, rest = sys.argv[1], sys.argv[2:]
+compile_command, test_command = rest[:rest.index("--")], rest[rest.index("--") + 1:]
+
+
+def passes(command, log):
+    return subprocess.run(command, cwd=copy, stdout=log, stderr=subprocess.STDOUT).returncode == 0
+
+
+with open("baseline.log", "wb") as log:
+    if not (passes(compile_command, log) and passes(test_command, log)):
+        sys.exit("the copy is red before any mutant: see baseline.log")
+
 for ident, path, old, new, removes in MUTANTS:
     file = f"{copy}/{path}"
     original = open(file).read()
@@ -114,13 +128,18 @@ for ident, path, old, new, removes in MUTANTS:
         continue
     open(file, "w").write(original.replace(old, new))
     try:
-        passed = subprocess.run(command, cwd=copy, capture_output=True).returncode == 0
-        print(ident, "SURVIVED" if passed else "KILLED", removes, sep="\t", flush=True)
+        with open(f"{ident}.log", "wb") as log:
+            if not passes(compile_command, log):
+                state = "NOBUILD"
+            else:
+                state = "SURVIVED" if passes(test_command, log) else "KILLED"
+        print(ident, state, removes, sep="\t", flush=True)
     finally:
         open(file, "w").write(original)
 ```
 
-Read the build's report after a `KILLED` to tell a failing test from a mutant that no longer compiles.
+The compile command builds the main and the test sources without running a test, so that only a failing test
+prints `KILLED`; its name is in `<id>.log`. Repair each `NOBUILD` and `INVALID` mutant and run it again.
 
 **Named tests exist.** When a task list or a description names the test that proves each refusal, check
 mechanically that every named class and method exists before trusting the table.
@@ -148,7 +167,7 @@ scratch directory; offer the ones worth keeping as tests.
 
 The implementer works from the pull request, so the findings go there. Confirm that the head is still the
 commit reviewed and rerun the probes against it. Then post **one review**: its body carries the verdict, the
-builds, the baseline and which findings are conditions of the merge; each finding and each question is its own
+builds, the baseline and which findings the closing round will track; each finding and each question is its own
 thread on the line it names, so that each gets a reply and a resolution. A thread stands alone: it holds the
 reproduction and the closing check in full, because the scratch directory never reaches its reader. Everything
 posted states the change's facts only.
@@ -159,20 +178,21 @@ The deep pass is made once. A later round is a **closing round**, scoped as the 
 follow-up:
 
 1. Run the free gates on the new head.
-2. Run every closing check. A finding closes when its check passes, when the owner declines it with a reason,
-   or when a tracked item defers it.
+2. Run every closing check. A finding closes when its check passes.
 3. Read the fix commits with their callers and callees.
 
-**Conditions of the merge** are the `BLOCKING` and `WARNING` findings. Suggestions, nits and questions are
-answered in their threads and open no round.
+**Tracked** by a closing round are the `BLOCKING` and `WARNING` findings, with the meaning the labels have
+everywhere: a blocking finding closes only by its check passing; a warning also closes when the owner declines
+it with a reason or a tracked item defers it. Suggestions, nits and questions are answered in their threads
+and open no round.
 
 **Admission.** A closing round admits a new finding in two cases: the defective line belongs to a fix commit,
 or the finding is `BLOCKING`. Anything else noticed in code the round did not change is listed as a follow-up
-for a later change and is no condition of this merge: the deep pass was the occasion to raise it.
+for a later change and is left out of this round: the deep pass was the occasion to raise it.
 
 **Budget.** Two closing rounds. A finding still open after the second, or a second round whose findings all
 come from the first round's fixes, goes to the owner as a decision: accept, defer, or open the investigation
 that `review-tier` prescribes for a churning loop.
 
-*Done when* every finding of the deep pass is closed, declined or deferred, and the gates are green on the
-head that will merge.
+*Done when* every tracked finding of the deep pass is closed and the gates are green on the head that will
+merge.
