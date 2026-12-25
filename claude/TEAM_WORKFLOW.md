@@ -1001,7 +1001,7 @@ While Jira and Confluence are the primary tools, **Git files** provide context p
 | Legal Review | Confluence Checklist | `approvals/legal-compliance.md` (if needed) |
 | UI Design | Confluence Feature Vision | `approvals/ui-designs/{ticket}.md` |
 | Implementation Notes | Jira comments | `implementation/{ticket}.md` |
-| Code Review | Jira comments | `reviews/rev-{ticket}.md` |
+| Code Review | The pull request: one review, a thread for each finding. Verdict and link in the ticket | `reviews/rev-{ticket}.md`, only with no pull request |
 | Test Report | Jira comments | `testing/qa-{ticket}.md` |
 | E2E Report | Jira comments | `testing/e2e-{ticket}.md` |
 | Decision Log | Confluence Discussions | `DECISION_LOG.md` |

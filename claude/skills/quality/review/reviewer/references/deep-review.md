@@ -5,7 +5,8 @@ something observed by running the change. Reading produces **candidates**. A cle
 measurement or a mutation turns a candidate into a finding, or retires it.
 
 An ordinary review round follows `process-and-style.md`. Decide how much review the change deserves with the
-`review-tier` skill before starting this one: a deep review is the expensive shape, made **once** per change.
+`review-tier` skill before starting this one: a deep review is the expensive shape, made **once** for a pull
+request.
 Every round after it is a **closing round** (last section), which keeps the review from looping.
 
 ## Steps
@@ -17,28 +18,33 @@ Every round after it is a **closing round** (last section), which keeps the revi
    *Done when* you can state the base, the head commit, the size of the diff by directory, and the earlier
    findings with their fixes.
 
-2. **Run the free gates on a clean copy.** Clone the head commit into a scratch directory, leaving the user's
+2. **Plan the review** with `review-plan.md`: the quick pass, the model and the effort this change deserves,
+   what will be checked with which tool and source, and the advised additions. The plan only reads; the gates
+   of the next step come before anything is spent on probes, measurements or agents.
+   *Done when* the plan is shown and that reference says to go on.
+
+3. **Run the free gates on a clean copy.** Clone the head commit into a scratch directory, leaving the user's
    checkout as it is. Run the project's full check with build caches off and read the tool's own exit code.
    When the target branch has moved, build the merge of head and target as well: that is what will land.
    *Done when* exit code, task and test counts and duration are recorded for each build. A red gate ends the
    review with that as its only finding.
 
-3. **Extract the obligations.** Read every document the change is built to: specification, architecture,
+4. **Extract the obligations.** Read every document the change is built to: specification, architecture,
    design, threat model, task list, project rules. Write down each **obligation**: a requirement, a negative
    criterion ("refuses", "never", "at most once"), an absolute stated in a design ("nothing is parsed per
    request"), a deviation the author declared.
    *Done when* every obligation has a name a finding can cite.
 
-4. **Read all changed source in full**, the largest logical unit first, the tests after the code they prove.
+5. **Read all changed source in full**, the largest logical unit first, the tests after the code they prove.
    Record each candidate with `file:line` and its dimension. A cross-file consequence shows only to a reader
    who has the whole change in mind.
    *Done when* every changed source file outside the tests has been read end to end.
 
-5. **Turn candidates into evidence**, dimension by dimension, with the table and the techniques below.
+6. **Turn candidates into evidence**, dimension by dimension, with the table and the techniques below.
    *Done when* every candidate is confirmed with the output that confirms it, refuted, or marked
    "from reading only".
 
-6. **Report** in the shape given below, then **hand off** when the findings are to reach the implementer.
+7. **Report** in the shape given below, then **hand off** when the findings are to reach the implementer.
 
 ## The dimensions
 
@@ -55,11 +61,15 @@ Every round after it is a **closing round** (last section), which keeps the revi
 | Modularity | Which way do the dependencies run, and is there a cycle between packages? What is exported? What does the module system hide that the class path does not? | The architecture tests, each shown to fail on an offender |
 | Conformance to the specification | For each obligation: which symbol enforces it and which test proves it? Is every declared deviation written into the specification as well? | The obligation list with a symbol and a test beside each |
 | Tests | Coverage per class, the total hides a class at zero. Does each test fail when the line it proves is removed? Do generators reach the inputs the property claims, and does the property fail when it checked nothing? | Per-class coverage; **mutation**; counters that show non-vacuity |
-| Buildability | Does a clean copy build with no cache? Does the merge with the target build? What must be on the machine that the build does not fetch? Which events run the checks, and did they run on what will be merged? | The clean builds of step 2; the workflow triggers |
+| Buildability | Does a clean copy build with no cache? Does the merge with the target build? What must be on the machine that the build does not fetch? Which events run the checks, and did they run on what will be merged? | The clean builds of step 3; the workflow triggers |
 | Runtime parameters | Only when the hot path allocates: throughput and time in collection under each collector at a small heap | The same loop run once per collector |
 
 **Fail direction.** A missed allow narrows access; a missed deny, limit or restriction widens it. Spend the
 evidence on the side that widens.
+
+Three lenses hold the questions behind a row in full: `lens-security.md`, `lens-algorithms-concurrency.md`
+and `lens-design.md`. `review-toolbox.md` names the tool and the source for each row, and
+`jvm-diagnostics.md` has the commands for a JVM.
 
 ## Techniques
 
@@ -146,7 +156,7 @@ mechanically that every named class and method exists before trusting the table.
 
 ## The report
 
-1. **Verdict** in one sentence, then the builds of step 2 with their exit codes.
+1. **Verdict** in one sentence, then the builds of step 3 with their exit codes.
 2. **Confirmed by evidence**, most severe first: one finding per **cause**, its symptoms listed under it, so
    that one fix closes them together. Each finding states the severity label, what is wrong, `file:line`, who
    can trigger it in this change, the evidence (probe output, figures, the survivor's id), the smallest fix,
@@ -159,22 +169,22 @@ mechanically that every named class and method exists before trusting the table.
 6. **Questions for the owner**: where the specification is silent or the code is stricter than it. The
    implementer acts on a question once the owner has answered it.
 7. **Not checked**, and why.
+8. **Toolkit advice**, for the requester only: each tool or source that was missing, the most valuable first,
+   in the shape `review-toolbox.md` gives a piece of advice.
 
 Give the absolute paths of the scripts and logs so the owner can rerun them. Probes and harnesses stay in the
 scratch directory; offer the ones worth keeping as tests.
 
 ## Hand-off
 
-The implementer works from the pull request, so the findings go there. Confirm that the head is still the
-commit reviewed and rerun the probes against it. Then post **one review**: its body carries the verdict, the
-builds, the baseline and which findings the closing round will track; each finding and each question is its own
-thread on the line it names, so that each gets a reply and a resolution. A thread stands alone: it holds the
-reproduction and the closing check in full, because the scratch directory never reaches its reader. Everything
-posted states the change's facts only.
+`delivering-a-review.md` says where every finding goes, whom it addresses and how the review is posted: one
+review for each pull request, each finding and each question its own thread. A deep review adds three things:
 
-The implementer answers with `/address-review`, which sorts the threads by how they open. Open each thread
-with its severity label, start its closing check with **Closed when**, and label a question that waits for
-the owner `❓ QUESTION (owner)`: that pass leaves such a thread untouched until the owner has replied.
+- **Before posting**, confirm that the head is still the commit reviewed and run the probes against it again.
+- **The body** carries the verdict, the builds, the baseline and which findings the closing round will track.
+- **Every tracked finding** starts its closing check with **Closed when**, and a question that waits for the
+  owner opens with `❓ QUESTION (owner)`: `/address-review`, the author's pass, leaves such a thread untouched
+  until the owner has replied.
 
 ## Closing rounds
 
