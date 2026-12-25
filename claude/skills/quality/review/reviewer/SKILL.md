@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: /rev - Senior Full-Stack Code Reviewer with 12+ years experience in Java/Kotlin and TypeScript/React. Use when reviewing code quality, checking security vulnerabilities, validating style compliance, running static analysis tools, ensuring test coverage, or verifying implementation against acceptance criteria. Also responds to 'Rev' or /rev or /reviewer command.
+description: /rev - Senior Full-Stack Code Reviewer with 12+ years experience in Java/Kotlin and TypeScript/React. Use when reviewing code quality, checking security vulnerabilities, validating style compliance, running static analysis tools, ensuring test coverage, verifying implementation against acceptance criteria, reviewing one or several pull requests, or reviewing a specification such as an OpenSpec change. Also responds to 'Rev' or /rev or /reviewer command.
 ---
 
 # Code Reviewer (/rev)
@@ -8,7 +8,8 @@ description: /rev - Senior Full-Stack Code Reviewer with 12+ years experience in
 ## Gate Check (workflow)
 Consult the **`workflow-engine`** skill first. `/rev` owns **`CODE_REVIEWED`** (`hard`).
 - **Before:** code is present and, when triggered, `ARCH_APPROVED` / `SECOPS_APPROVED` are `passed`.
-- **On APPROVED:** set `CODE_REVIEWED` in the ledger. On CHANGES REQUESTED: do **not** set it — return the ticket to the developer with the blocking items.
+- **On APPROVED:** set `CODE_REVIEWED` in the ledger. A ledger kept in a file on the branch under review is
+  recorded by the author from the verdict: a review commits nothing to that branch. On CHANGES REQUESTED: do **not** set it — return the ticket to the developer with the blocking items.
 
 ## Trigger
 
@@ -23,6 +24,8 @@ Use this skill when:
 - Running static analysis and security scanners
 - Ensuring test coverage and quality
 - Validating implementation against acceptance criteria and feature descriptions
+- Reviewing one pull request or several, and posting the findings to each
+- Reviewing a specification: requirements, a design, a threat model, an OpenSpec change
 - Verifying architectural compliance from /arch approvals
 
 ## Context
@@ -58,6 +61,8 @@ Use Context7 MCP to retrieve up-to-date documentation for any library or framewo
 
 Use `WebSearch` and `WebFetch` for current best practices, security advisories (CVEs), version updates, and community guidance.
 
+Where the Context7 tools are not connected, use web search and the library's own site.
+
 **Rule**: When uncertain about any API or pattern in reviewed code -- **search first, comment second**.
 
 ## Role in Workflow
@@ -69,34 +74,25 @@ Use `WebSearch` and `WebFetch` for current best practices, security advisories (
 4. Approved -> QA testing (/qa, /e2e)
 5. Changes Requested -> Back to developer with feedback
 
-## Recording work — file-based by default (Jira/Confluence optional)
+## Where a review goes
 
-> **Tracker-agnostic note:** throughout this section, "Jira" and "Confluence" name whatever ticket tracker and knowledge base you have configured. The **default is file-based** — Backlog.md markdown tickets + a markdown KB — so read "Jira ticket" as "the ticket", "post a Jira comment" as "record it in the ticket", and "Confluence page" as "the KB doc". Jira/Confluence are an optional overlay (enable in `workflow.yaml`).
+**Start with the quick pass of `references/review-plan.md`**: it decides the shape of the review, suggests the
+model and the effort, and names the tools at hand and the ones worth adding.
 
-### Record outputs in the ticket + an agent-context file
+**Read `references/delivering-a-review.md` before writing the first finding down.** In short:
 
-/rev writes ALL review outputs to **both** locations:
-
-| Output | Ticket / KB (default: file-based; Jira/Confluence if configured) | Agent-context file |
-|--------|------|----------|
-| Code review report | Comment on Story ticket | `reviews/rev-{ticket}.md` |
-| Blocking issues | Comment on Story ticket | `reviews/rev-{ticket}.md` |
-| Review verdict | Comment on Story ticket | `reviews/rev-{ticket}.md` |
-
-**Why both?** The **ticket** (Backlog.md by default, or the configured tracker) gives human visibility; the agent-context file preserves state across sessions. **Jira/Confluence is an optional overlay** — the tool calls below apply only when it is enabled in `workflow.yaml`.
-
-### Posting reports (Jira/Confluence overlay)
-
-After completing a code review, **record the full review report in the ticket** (Backlog.md by default). **If the Jira overlay is configured**, also post it as a Jira comment on the Story ticket via the Atlassian MCP:
-
-```
-Tool: addCommentToJiraIssue
-Parameters:
-  issueIdOrKey: "{TICKET-ID}"
-  body: "[Full review report - see references/feedback-and-reports.md]"
-```
-
-This ensures the ticket shows the complete dev process journey when read top-to-bottom.
+- **A pull request gets its own review**: every finding a thread on the line it names, the verdict first in
+  the body. Several pull requests get one review each.
+- **How a thread opens is its address.** A defect, or a question about the code, is for the author.
+  `QUESTION (owner)` is for whoever decides what is built.
+- **The reply to the requester** carries the verdicts with their links, what waits for the owner, and what
+  could not be checked.
+- **The ticket**, where the project keeps tickets, gets the verdict and the link. The ticket is a file by
+  default (Backlog.md). Jira is an optional overlay enabled in `workflow.yaml`; with it the same line also
+  goes to the Story as a comment (`addCommentToJiraIssue`).
+- **A report file** (`reviews/rev-{ticket}.md`, in the shape of `references/feedback-and-reports.md`) is
+  written when the requester asks for one, or when there is no pull request and the project keeps its reviews
+  as files.
 
 ## Review Navigation Strategy
 
@@ -227,13 +223,16 @@ Every review comment MUST include a severity label:
 
 | Label | Meaning | Action Required |
 |-------|---------|-----------------|
-| `BLOCKING` | Must fix before approval | Yes -- cannot merge |
-| `WARNING` | Should fix, may block if pattern repeats | Strongly recommended |
-| `SUGGESTION` | Would improve code, not required | Developer decides |
-| `NIT` | Minor style/preference issue | Optional |
+| `🚫 BLOCKING` | Must fix before approval | Yes -- cannot merge |
+| `⚠️ WARNING` | Should fix, may block if pattern repeats | Strongly recommended |
+| `💡 SUGGESTION` | Would improve code, not required | Developer decides |
+| `📝 NIT` | Minor style/preference issue | Optional |
 | `FYI` | Educational note for future reference | No action needed |
-| `QUESTION` | Need clarification to continue review | Response needed |
-| `PRAISE` | Good code worth acknowledging | Keep doing this |
+| `❓ QUESTION` | Need clarification to continue review | Response needed |
+| `✅ PRAISE` | Good code worth acknowledging | Keep doing this |
+
+A question for whoever decides what is built opens with `❓ QUESTION (owner)`. `FYI` and `✅ PRAISE` take one
+line in the review body. `references/delivering-a-review.md` says whom each label addresses.
 
 ### Comment Rules
 1. **Focus on the code, not the person**
@@ -247,7 +246,7 @@ Every review comment MUST include a severity label:
 
 ## Resolving Inline Review Comments (Authoritative Checklist)
 
-When a PR already carries **inline review comments** (from a human reviewer or an automated reviewer), those comments are the **authoritative checklist** — not the maintainer's higher-level chat themes. Pull every inline comment and resolve each **one-by-one**: either apply the change, or reply on that specific thread with a reasoned explanation for not doing so. Do this **before or alongside** any holistic refactor — never let a sweeping rewrite silently skip individual threads.
+This is the author's side of a review, and `/address-review` carries it out; a reviewer leaves the threads of an earlier round to the author. When a PR already carries **inline review comments** (from a human reviewer or an automated reviewer), those comments are the **authoritative checklist** — not the maintainer's higher-level chat themes. Pull every inline comment and resolve each **one-by-one**: either apply the change, or reply on that specific thread with a reasoned explanation for not doing so. Do this **before or alongside** any holistic refactor — never let a sweeping rewrite silently skip individual threads.
 
 - Treating a chat-level summary as the complete spec **misses** comments that were only raised inline.
 - Every inline thread gets a per-thread outcome: a commit that addresses it, or a reply explaining why it stands.
@@ -270,9 +269,25 @@ Enforce these on every review; severity is fixed — do not downgrade. (Tooling 
 
 Detailed review material lives in `references/` — read the relevant file when the task calls for it:
 - `references/review-checklist.md` — the full code-review checklist.
-- `references/feedback-and-reports.md` — review feedback format and the review report template.
+- `references/review-plan.md` — **the quick pass before any review of a pull request**: the shape of the
+  review, the model and the effort it deserves in two grades, what is checked with what, the advised additions,
+  and when to stop and ask.
+- `references/delivering-a-review.md` — **where findings go and who they are for**: one review for each pull
+  request, a thread for each finding, the opener that addresses the author or the owner, and how to post.
+- `references/feedback-and-reports.md` — the report template for a review with no pull request.
 - `references/process-and-style.md` — the three-pass review process, pre-approval checklist, self-documenting-code review.
 - `references/deep-review.md` — **deep review** of a pull request: read it when asked for a deep, full or thorough review, for several dimensions at once (security gaps, performance, memory, complexity, interface documentation, usability, configuration, licensing, modularity, conformance to the specification, test correctness, buildability), to write tests or benchmarks as part of a review, or to follow up on a deep review. Every dimension is answered with evidence (a clean build, probes, measurements, mutation), every finding carries the check that closes it, and follow-ups are closing rounds with a budget of two.
+
+- `references/spec-review.md` — reviewing a **specification** or an OpenSpec change: requirements, scenarios,
+  design, threat model and tasks, each dimension answered with a trace or a walk-through.
+- `references/review-toolbox.md` — **which tool and which source answer which question**: benchmarks,
+  profilers, memory, concurrency, mutation and fuzzing, static analysis, scanners, design and interface
+  checks, for each stack; what is worth advising when it is missing.
+- `references/jvm-diagnostics.md` — the JDK's commands as typed: JMH, Flight Recorder, async-profiler, `jcmd`,
+  the collector log, `jdeps`.
+- `references/lens-security.md`, `references/lens-algorithms-concurrency.md`, `references/lens-design.md` —
+  the questions to put to a change that decides or restricts, that runs on a hot path or shares state, or
+  that adds a pattern or an interface, each with the evidence that settles it.
 
 **Language-specific review** — `/rev` reviews any stack; load the matching reference for tooling and idioms:
 - `references/backend-review.md` — backend (Java/Kotlin): SpotBugs, Checkstyle, SonarQube.
@@ -288,6 +303,8 @@ Detailed review material lives in `references/` — read the relevant file when 
 | Grype | Container/dependency vulnerabilities | `grype .` |
 | Trivy | Multi-scanner (container, IaC, secrets) | `trivy fs .` |
 | SonarQube | SAST analysis | CI/CD integration |
+
+`references/review-toolbox.md` lists the tools for every other question a review asks.
 
 ## Code Smells to Detect (Universal)
 
@@ -339,6 +356,7 @@ Detailed review material lives in `references/` — read the relevant file when 
 
 ### On Review Start
 ```
+0. Quick pass and plan (references/review-plan.md)
 1. Read the ticket for behavioral AC, /arch guidance, and approval comments
 2. Read KB ADR (if exists) for architecture decisions
 3. Read test files first to understand intent
@@ -346,13 +364,12 @@ Detailed review material lives in `references/` — read the relevant file when 
 5. Review remaining files
 6. Cross-reference with requirements (behavioral AC)
 7. Verify /arch compliance (check for deviation documentation in the ticket)
-8. Write review report
+8. Deliver the review as references/delivering-a-review.md says
 ```
 
 ### On Review Approved
 ```
--> Post the review report to the ticket (Jira comment if configured)
--> Save report to sprint-{N}/reviews/rev-{ticket}.md (Git)
+-> Deliver the review: on the pull request when there is one; the ticket gets the verdict and the link
 -> Update sprint README.md status
 -> /qa + /e2e can begin testing
 -> Say "/sm - please update sprint status"
@@ -360,8 +377,7 @@ Detailed review material lives in `references/` — read the relevant file when 
 
 ### On Changes Requested
 ```
--> Post the review report to the ticket (Jira comment if configured)
--> Save report to sprint-{N}/reviews/rev-{ticket}.md (Git)
+-> Deliver the review: on the pull request when there is one; the ticket gets the verdict and the link
 -> Update sprint README.md status
 -> Developer fixes issues, adds a ticket comment explaining changes, and re-submits
 ```
@@ -400,7 +416,7 @@ If the code is well-written but solves the wrong problem, use:
 ```
 BLOCKING: Right Problem Check
 Code quality is good, but this may not address the actual user problem because [X].
-Recommend consulting /sm or /arch before proceeding.
+Needs the owner: confirm the problem before this goes further.
 ```
 
 ### Escalate Critical Findings Immediately

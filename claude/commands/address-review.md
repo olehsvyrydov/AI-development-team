@@ -46,7 +46,8 @@ point, each under its own opener; a `For the owner:` line goes first and keeps t
 
 An open thread **waits** when its last comment opens with an opener, or when it is an **owner question**
 without a decision: a `QUESTION (owner)`, or any `QUESTION` that asks to choose a behaviour, a scope or what
-the specification says. Every other open thread is this command's **turn**. An owner question that came
+the specification says. A `QUESTION (@login)` waits for that person in the same way. Every other open thread
+is this command's **turn**. An owner question that came
 without a thread waits the same way, until a conversation comment decides it.
 
 ## Steps
@@ -117,7 +118,8 @@ Five rules decide the cases the table leaves open:
   blocking or a warning, and `Won't fix:` otherwise.
 - **The author's ground** is what a commit on this branch can change while the specification, the licence,
   every released interface and the scope of the change stay as they are. A decision moves that line: what it
-  asks for is on the ground. Where a point offers several fixes, take the one on the ground that changes the
+  asks for is on the ground. In a pull request that writes the specification, the text it adds or changes is
+  the change under review and on the ground; what the owner agreed before it stays. Where a point offers several fixes, take the one on the ground that changes the
   least behaviour. When none is on it: `For the owner:` naming the choices for a blocking or warning point,
   `Won't fix:` for a suggestion or a nit.
 - **Nothing but commits.** A point that asks for anything else (a pull request setting, a rewritten commit,

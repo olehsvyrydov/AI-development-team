@@ -40,6 +40,9 @@ Every code review uses three passes:
 - PHPStan at level 8+ for null safety
 - `composer audit` for dependency vulnerabilities
 
+`review-toolbox.md` names the tools for other stacks and for the other questions a review asks: speed, memory,
+concurrency, whether the tests notice a defect, scanners, design.
+
 **Report all tool findings** in the "Static Analysis Results" section of the review report.
 If tools cannot run (version incompatibility, missing config), document the failure and **intensify manual null-safety review in Pass 2**.
 
@@ -81,7 +84,7 @@ If tools cannot run (version incompatibility, missing config), document the fail
 - [ ] Three-pass review completed (Pass 0: static analysis tools, Pass 1: logic/security, Pass 2: conditions/boundaries/schema)
 - [ ] Static analysis ran and findings documented (SpotBugs, grep nullable scan, PMD)
 - [ ] Dead code sweep completed (no unused parameters or speculative utilities)
-- [ ] Review report posted as Jira comment AND saved to Git file
+- [ ] Review delivered as `delivering-a-review.md` says: on the pull request when there is one, with the verdict and the link in the ticket
 
 ### Integration Boundary Checklist (for External APIs)
 - [ ] External ID formats validated against official API spec

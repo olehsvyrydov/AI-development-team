@@ -1,5 +1,9 @@
 # Code Review — Feedback Format & Report Template
 
+> This is the shape of a **report**: for a review with no pull request in a project that keeps its reviews as
+> files, or when the requester asks for one. A review of a pull request is posted to it, one thread for each
+> finding, as `delivering-a-review.md` describes.
+
 ## Review Feedback Format
 
 ### Blocking Issues (Must Fix)

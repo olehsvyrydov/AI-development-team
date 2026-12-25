@@ -28,6 +28,7 @@ The deliberate exception: **core languages are knowledge skills**, not reference
 | Business/market requirements, AC, process models | **/ba** | /ux (user research), /po (vision) |
 | Completeness audit + workflow gates (APPROVAL_GATE/VERIFIED) | **/verify** | /rev (code quality), /qa (test design) |
 | Code quality review (any language) | **/rev** | /verify (completeness), /perf (speed) |
+| Reviewing a specification, a design or an OpenSpec change before it is built | **/rev** (specification review) | /arch (writes the design), /secops (threat model) |
 | Answering a review: fixing, replying to and resolving its threads | **/address-review** | /rev (writes the review and runs its closing rounds) |
 | Test case design / BDD specs | **/qa** | /e2e (automation), /verify |
 | E2E test automation (Playwright, Cucumber) | **/e2e** | /qa (design) |

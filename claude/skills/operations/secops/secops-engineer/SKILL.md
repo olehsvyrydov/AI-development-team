@@ -100,7 +100,7 @@ Per the proportional workflow (`workflow.yaml`), `/secops` is a **safety-overrid
 |------|----------|---------|
 | Security review & approval | `approvals/secops-security.md` | Confluence Approval Checklist |
 | Security requirements | `approvals/secops-security.md` | Jira Story comment |
-| Implementation review | `reviews/rev-{ticket}.md` (collab) | Jira ticket comment |
+| Implementation review | Threads on the pull request; `reviews/rev-{ticket}.md` (collab) with no pull request | Jira ticket comment |
 
 **After completing security review**:
 1. Save full report to `approvals/secops-security.md` in sprint folder
