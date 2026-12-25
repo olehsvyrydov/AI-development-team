@@ -123,7 +123,7 @@ request and `W` to a working directory for it outside the repository.
    N=12; W=/path/to/scratch/pr-$N; mkdir -p "$W"
    read -r STATE HEAD BASE AUTHOR < <(gh pr view $N --json state,headRefOid,baseRefName,author \
      --jq '"\(.state) \(.headRefOid) \(.baseRefName) \(.author.login)"'); echo "$STATE $HEAD $BASE $AUTHOR"
-   gh api "repos/{owner}/{repo}/pulls/$N/reviews" --jq '.[] | "\(.user.login) \(.state) \(.commit_id[0:7]) \(.submitted_at) \(.body | split("\n")[0])"'
+   gh api --paginate "repos/{owner}/{repo}/pulls/$N/reviews" --jq '.[] | "\(.user.login) \(.state) \(.commit_id[0:7]) \(.submitted_at) \(.body | split("\n")[0])"'
    gh api user --jq .login                                   # the account that will post
    gh repo view --json viewerPermission --jq .viewerPermission
    ```
@@ -145,14 +145,23 @@ request and `W` to a working directory for it outside the repository.
 
    ```bash
    N=12; W=/path/to/scratch/pr-$N
-   gh pr diff $N | awk '/^\+\+\+ b\//{f=substr($2,3); next} /^@@/{split($3,a,","); n=substr(a[1],2)+0; next}
-                        f!="" && /^[+ ]/{print f":"n; n++}' > "$W/lines.txt"
-   grep -c '^src/app/Guard.java:42$' "$W/lines.txt"          # 1: a thread may name this line
+   gh pr diff $N | awk '
+     /^@@ /{ split($2,o,","); split($3,n,","); ol=substr(o[1],2)+0; nl=substr(n[1],2)+0
+             orem=(o[2]==""?1:o[2]+0); nrem=(n[2]==""?1:n[2]+0); next }
+     orem>0 || nrem>0 { c=substr($0,1,1)
+             if (c=="+") {print f":R:"nl; nl++; nrem--}
+             else if (c=="-") {print f":L:"ol; ol++; orem--}
+             else if (c==" " || c=="") {print f":R:"nl; print f":L:"ol; nl++; ol++; nrem--; orem--}
+             next }
+     /^--- /{ g=substr($0,5); sub(/\t$/,"",g); sub(/^a\//,"",g); next }
+     /^\+\+\+ /{ f=substr($0,5); sub(/\t$/,"",f); sub(/^b\//,"",f); if (f=="/dev/null") f=g; next }
+   ' > "$W/lines.txt"
+   grep -c '^src/app/Guard.java:R:42$' "$W/lines.txt"        # 1: a thread may name this line
    ```
 
-   The list holds the lines of the new file. A finding on a line the change removes is a thread too, named
-   with `"side": "LEFT"` and its number in the old file. A finding whose line is neither listed nor removed
-   goes under **Outside the diff**.
+   The list holds both sides of the diff: `path:R:n` is line `n` of the new file, `path:L:n` line `n` of the
+   old one. A finding on a line the change removes is a thread too, with `"side": "LEFT"` and its `L` number.
+   A finding whose line is not listed on either side goes under **Outside the diff**.
 4. **Build the payload** with a JSON tool: bodies hold quotes and line breaks.
 
    ```bash
@@ -172,7 +181,7 @@ request and `W` to a working directory for it outside the repository.
    ```bash
    N=12; W=/path/to/scratch/pr-$N
    read -r ID URL < <(gh api -X POST "repos/{owner}/{repo}/pulls/$N/reviews" --input "$W/review.json" --jq '"\(.id) \(.html_url)"'); echo "$URL"
-   gh api "repos/{owner}/{repo}/pulls/$N/reviews/$ID/comments" --jq '.[] | "\(.html_url) \(.path) \(.body | split("\n")[0])"'
+   gh api --paginate "repos/{owner}/{repo}/pulls/$N/reviews/$ID/comments" --jq '.[] | "\(.html_url) \(.path) \(.body | split("\n")[0])"'
    ```
 
    The second call lists the threads this review started, each with its link.

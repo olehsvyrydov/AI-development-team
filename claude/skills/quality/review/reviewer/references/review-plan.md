@@ -25,9 +25,9 @@ a check answer wrongly without an error.
    DEFAULT=$(gh repo view --json defaultBranchRef --jq .defaultBranchRef.name)
    [ "$BASE" = "$DEFAULT" ] || gh api "repos/{owner}/{repo}/compare/$DEFAULT...$BASE" \
      --jq '"the base has \(.ahead_by) commit(s) the default branch lacks"'   # 0: the base is merged already
-   gh api "repos/{owner}/{repo}/pulls/$N/reviews" --jq '.[] | "\(.user.login) \(.state) \(.commit_id[0:7]) \(.submitted_at) \(.body | split("\n")[0])"'
-   gh api graphql -F owner='{owner}' -F repo='{repo}' -F number=$N -f query='query($owner:String!,$repo:String!,$number:Int!){repository(owner:$owner,name:$repo){pullRequest(number:$number){reviewThreads(first:100){nodes{isResolved}}}}}' \
-     --jq '[.data.repository.pullRequest.reviewThreads.nodes[] | select(.isResolved | not)] | "open threads: \(length)"'
+   gh api --paginate "repos/{owner}/{repo}/pulls/$N/reviews" --jq '.[] | "\(.user.login) \(.state) \(.commit_id[0:7]) \(.submitted_at) \(.body | split("\n")[0])"'
+   echo "open threads: $(gh api graphql --paginate -F owner='{owner}' -F repo='{repo}' -F number=$N -f query='query($owner:String!,$repo:String!,$number:Int!,$endCursor:String){repository(owner:$owner,name:$repo){pullRequest(number:$number){reviewThreads(first:100,after:$endCursor){pageInfo{hasNextPage endCursor} nodes{isResolved}}}}}' \
+     --jq '.data.repository.pullRequest.reviewThreads.nodes[] | select(.isResolved | not) | 1' | wc -l)"
    ```
 
    - **A base that is merged already**, or that is not where the description says the change lands, goes into
