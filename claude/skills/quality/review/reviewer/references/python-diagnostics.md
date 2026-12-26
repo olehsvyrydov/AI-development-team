@@ -1,0 +1,131 @@
+# Python Diagnostics — commands for measuring a change
+
+The commands a review of Python reaches for, as they are typed. Run them in the scratch copy of the change.
+The first part needs the interpreter alone. The tools of the second run through `uvx`, which fetches a tool
+into the user's cache and installs nothing into the project. Each was run on Python 3.12 before it was written
+here.
+
+## Where the time goes
+
+```bash
+python3 -m cProfile -o prof.out app.py
+python3 -c 'import pstats; pstats.Stats("prof.out").sort_stats("tottime").print_stats("app.py", 10)'
+```
+
+The second command prints the functions with the most time of their own, limited to the files whose path
+holds `app.py`: name the package of the change there. For a program that is already written to be run, a
+sampling profiler costs less and sees the whole stack:
+
+```bash
+uvx py-spy record -d 30 -f raw -o spy.txt -- python3 app.py
+awk '{n=$NF; $NF=""; k=split($0,f,";"); c[f[k]]+=n; t+=n}
+     END{for(m in c) printf "%5.1f%%  %s\n", 100*c[m]/t, m}' spy.txt | sort -rn | head
+```
+
+## Time for one call, and how it grows
+
+```bash
+python3 -m timeit -s 'from app import join_slow' 'join_slow(1000)'
+python3 -m timeit -s 'from app import join_slow' 'join_slow(2000)'
+```
+
+Double the input. A time that doubles is linear; one that grows fourfold is quadratic, and the finding.
+
+```bash
+python3 -X importtime -c 'import app' 2>&1 | sort -t'|' -k2 -n | tail      # what makes start-up slow
+```
+
+## What it allocates, and what it keeps
+
+```python
+import tracemalloc
+
+tracemalloc.start()
+before = tracemalloc.take_snapshot()
+for key in range(500):
+    operation(key)
+after = tracemalloc.take_snapshot()
+for stat in after.compare_to(before, "lineno")[:5]:
+    print(stat)                    # file:line, the bytes it still holds and how many blocks
+```
+
+Memory that is still held after the loop, growing with the number of calls, is the evidence of a leak.
+
+## Development mode
+
+```bash
+python3 -X dev app.py 2>&1 | grep -E 'ResourceWarning|took [0-9.]+ seconds'
+```
+
+`-X dev` reports a file or a socket that was never closed, and in `asyncio` every step of the event loop that
+ran longer than 100 ms: `Executing <Task …> took 0.301 seconds` names the coroutine that blocked it. Read the
+output: a warning raised while an object is destroyed does not change the exit code, also with `-W error`.
+
+## Threads
+
+Python has no race detector. A race is found by reading for a read and a write of shared state with a call
+between them, and made likely by shortening the interval at which the interpreter switches threads:
+
+```python
+import sys
+
+sys.setswitchinterval(1e-6)        # the default is 0.005 seconds
+got, want = run_the_workers()
+print(f"counted {got} of {want}: {want - got} updates lost")
+```
+
+Lost updates confirm the race. A clean run confirms nothing.
+
+## A process that hangs
+
+```bash
+python3 -X faulthandler app.py &
+kill -ABRT $!                      # prints the Python stack of every thread, then ends the process
+```
+
+## Tests and coverage
+
+```bash
+PYTHONPATH=. python3 -X dev -m unittest discover -s tests
+uvx coverage run --branch --source=. -m unittest discover -s tests && uvx coverage report --show-missing --skip-covered
+PYTHONPATH=. uvx --with hypothesis pytest -q tests/test_props.py
+```
+
+A project with pytest runs `uvx --with pytest-cov pytest --cov --cov-branch` instead. A property test finds
+what an example misses: state carried from one call to the next, the empty input, the largest one.
+
+## Static checks a review imposes
+
+```bash
+uvx ruff check --no-cache --select E,F,B,S,ASYNC,UP,SIM,PLE --output-format concise .
+uvx mypy --no-error-summary app.py           # add --strict for code that claims to be fully typed
+uvx bandit -q -r . -f txt
+```
+
+| Rule set of ruff | Finds |
+|---|---|
+| `B` | a mutable default argument, a loop variable captured by a closure, an exception raised without its cause |
+| `S` | `pickle`, `eval`, `subprocess` with a shell, a weak hash, a query built by formatting, a bind to every interface |
+| `ASYNC` | a blocking call inside `async def`, such as `time.sleep` or a synchronous request |
+| `E`, `F`, `PLE` | a bare `except`, an undefined name, an unused import |
+
+Without `--strict`, mypy checks the functions that have annotations: it finds an `Optional` value used without
+a check. Each hit is a candidate.
+
+## Dependencies
+
+```bash
+uv lock --check                                               # the lock file matches pyproject.toml, or exit 1
+uv export -q --frozen --no-dev --no-emit-project --format requirements-txt > locked.txt
+uvx pip-audit -r locked.txt --disable-pip                     # known vulnerabilities of exactly what is pinned
+uvx pip-audit -r requirements.txt --no-deps --disable-pip     # for a pinned requirements file without hashes
+```
+
+`--no-dev` keeps the audit to what ships. A project without a lock file, or with unpinned requirements, has
+that as its finding: the audit of an unpinned file describes one moment only.
+
+## Advised when missing
+
+A memory profiler that follows native allocations (memray) and a line profiler with CPU, memory and GPU
+(scalene) settle what `tracemalloc` and `cProfile` leave open. pyright is the second type checker, and reads
+a project configured for it.
