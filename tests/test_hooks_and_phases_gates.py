@@ -312,6 +312,7 @@ EXPECTED_GATES = {
     "VERIFIED": ("/verify", "hard", "pre_done", ["track:full"]),
     "RELIABILITY_OK": ("/sre", "soft", "pre_done", ["prod_deploy", "slo", "new_service"]),
 }
+ROADMAP_GATES = ("CONTEXT_APPROVED", "CONTAINERS_APPROVED", "SPEC_APPROVED")
 
 
 def shipped_gates(path):
@@ -328,3 +329,9 @@ def test_each_shipped_gate_has_the_documented_owner_refusal_phase_and_triggers(p
     }
 
     assert shipped == EXPECTED_GATES
+
+
+@pytest.mark.parametrize("path", WORKFLOW_FILES)
+@pytest.mark.parametrize("name", ROADMAP_GATES)
+def test_each_roadmap_gate_says_that_a_change_sets_it_back_to_pending(path, name):
+    assert "back to pending when" in shipped_gates(path)[name]["sets"]

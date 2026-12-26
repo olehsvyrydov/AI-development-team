@@ -23,9 +23,11 @@ next level starts.
 | 3. Components | How one part works in full: use cases, refusals, test scenarios | Every use case has scenarios, the negative ones included; no part of the behaviour is left as "first version only" | `SPEC_APPROVED`, one per part |
 | 4. Code | Does it do what level 3 says | The gates of the change itself | `CODE_REVIEWED`, `VERIFIED` |
 
-- The first three are approved by the user. Record what was approved: the part, the version or commit, the date. An approval
-  of one version does not cover the next one.
-- A change of an approved level goes back to that level first, then down again.
+- The first three are approved by the user. Record what was approved: the part, the version or commit, the date.
+- **An approval covers one version.** Whoever changes what was approved sets that level's gate back to `pending` in the same
+  change, and with it the gates of the levels below for every part the change touches: in the ledger entry of each open ticket
+  that carries them, with the part and the new version in `note`, and in the rows of the map. Work then goes down again from the
+  changed level. Only a correction that leaves the meaning as it was, such as spelling or a moved link, keeps the approval.
 - A **trial** may run at any level when a question can only be settled by running something. It is thrown away, its question
   and its pass mark are written before the first run, and its row says "trial".
 
@@ -67,7 +69,8 @@ finished work supports it; otherwise the order stands alone.
 
 1. **Start** by reading the box and the row of the part. When the work asked for is not in the box, say so and ask whether the
    order changes.
-2. **Cross a level** only through its gate. Unmet: stop, name the gate, say what the user has to approve.
+2. **Cross a level** only through its gate, and only when the version it names is the version at hand. Unmet: stop, name the
+   gate, say what the user has to approve.
 3. **End** by updating the row and the box, then tell the user in two lines what is now, what is next, and what waits for them.
 
 ## Before the map is shown

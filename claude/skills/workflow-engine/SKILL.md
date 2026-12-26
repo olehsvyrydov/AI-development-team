@@ -16,7 +16,7 @@ You apply the team's workflow. The authoritative definition lives in **`workflow
    - auth/secrets/PII/upload/external-input/network/crypto → **SECOPS_APPROVED**; new dep/schema/service/boundary/public API → **ARCH_APPROVED**; visual change/new screen → **DESIGN_APPROVED**; a product with a roadmap going down a level → the gate of that level (`product-roadmap`); etc.
    - **Security is a safety override:** never skip SECOPS for being a "small" change.
    - **Write the result down.** Record every triggered gate, plus the preset's `always_required` gates, in the ticket's `required_gates` in the ledger, copying `refusal`, `owner` and `phase` verbatim from `workflow.yaml` (`SECOPS_APPROVED` is `hard` whenever a security trigger fired). Then point `.aidevteam/state/active-ticket.json` at the ticket: `{"ticket": "TCK-001"}`. Formats are in `references/ledger.md`.
-4. **Check the ledger** for gates already passed on this ticket (`.workflow-state.json` → Backlog.md → Jira; first available wins — see `references/ledger.md`).
+4. **Check the ledger** for gates already passed on this ticket (`.workflow-state.json` → Backlog.md → Jira; first available wins — see `references/ledger.md`). A roadmap gate counts only for the version its note names (`references/gate-check.md`).
 5. **Check each gate before crossing it.** It must be `passed`:
    - **`refusal: hard` + unmet → STOP. Do not proceed.** Name the gate and invoke its owner: e.g. *"Blocked: SECOPS_APPROVED required — handing to /secops."* This is an instruction you follow; only the commands listed under "What is enforced, and what is not" are also blocked mechanically.
    - `refusal: soft` + unmet → warn, record the skip + reason, may proceed.

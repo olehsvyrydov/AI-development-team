@@ -386,6 +386,22 @@ def test_a_passed_gate_allows(commit_gate, project):
     assert commit_gate.blocking_reason(project.root) is None
 
 
+@pytest.mark.parametrize("name", ["CONTEXT_APPROVED", "CONTAINERS_APPROVED", "SPEC_APPROVED"])
+def test_a_roadmap_gate_set_back_to_pending_after_its_approval_blocks_again(
+    commit_gate, project, name
+):
+    ticket = ticket_with({name: required(owner="/arch")}, {name: "passed"})
+    ticket["gates"][name]["note"] = "billing 1.0.0"
+    project.activate("TCK-001", ticket)
+    assert commit_gate.blocking_reason(project.root) is None
+
+    ticket["gates"][name] = {
+        "state": "pending", "by": None, "at": None, "note": "billing 1.1.0; 1.0.0 was approved"}
+    project.activate("TCK-001", ticket)
+
+    assert f"{name} required — run /arch" in commit_gate.blocking_reason(project.root)
+
+
 def test_a_skip_never_clears_a_hard_gate(commit_gate, project):
     ticket = ticket_with(
         {"SECOPS_APPROVED": required()},
