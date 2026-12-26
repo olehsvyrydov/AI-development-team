@@ -18,6 +18,7 @@ Consult the **workflow-engine** first. Then:
 |---|---|---|
 | `/po`, `/ba`, `/ux` | — | ticket + behavioral AC exist |
 | `/arch` (`/jorge`) | — | `ARCH_APPROVED` |
+| `/arch` — a product with a roadmap | the gate of the level above | `CONTEXT_APPROVED`, `CONTAINERS_APPROVED`, `SPEC_APPROVED` (one per part): recorded after the user approved, with the part, the version and the date |
 | `/secops` (`/soren`) | — | `SECOPS_APPROVED` |
 | `/ui` (`/aura`) — design | — | `DESIGN_APPROVED` |
 | `/verify` — pre-impl | ARCH + SECOPS (+ DESIGN if visual) | `APPROVAL_GATE` |
@@ -33,5 +34,5 @@ Consult the **workflow-engine** first. Then:
 - A `hard` gate that is unmet **blocks** — the agent refuses and names it. A `soft` gate may be skipped with a logged reason (`--skip-gate <GATE> --reason=...`).
 - **Security (`SECOPS_APPROVED`) is `safety_override`** — required whenever a security trigger is present, regardless of how small the change is.
 - **The engine writes the requirements; agents record the results.** After classifying, the engine writes the ticket's `required_gates` (each with `refusal`, `owner`, `phase` copied from `workflow.yaml`) and points `.aidevteam/state/active-ticket.json` at the ticket; it sets that pointer to `null` when the ticket is Done or abandoned and when switching tickets. An agent that finishes sets its postcondition gate to `passed` under the ticket's `gates` — for a hard pre-implementation gate, that is what releases the commit gate.
-- **Mechanical block.** In the Claude Code plugin, a hook blocks `git commit`, `git push` and `gh pr create` while the active ticket has an unmet hard `pre_implementation` gate (`ARCH_APPROVED`, `SECOPS_APPROVED`, `APPROVAL_GATE`). Every other gate — `pre_done` gates such as `CODE_REVIEWED` and `VERIFIED`, and all soft gates — and every other editor stay instructions: the Gate Check above is what holds them. If the engine never writes `required_gates` and the active-ticket file, the hook allows everything. An agent never edits the ledger to clear a block or clears the active ticket on its own; that is the user's decision.
+- **Mechanical block.** In the Claude Code plugin, a hook blocks `git commit`, `git push` and `gh pr create` while the active ticket has an unmet hard `pre_implementation` gate (`ARCH_APPROVED`, `SECOPS_APPROVED`, `APPROVAL_GATE`, and the three roadmap gates). Every other gate — `pre_done` gates such as `CODE_REVIEWED` and `VERIFIED`, and all soft gates — and every other editor stay instructions: the Gate Check above is what holds them. If the engine never writes `required_gates` and the active-ticket file, the hook allows everything. An agent never edits the ledger to clear a block or clears the active ticket on its own; that is the user's decision.
 - Which gates are *always* required (vs trigger-only) depends on the active **preset** (`solo` forces none; `regulated` forces the full set). Read it from `workflow.yaml`.

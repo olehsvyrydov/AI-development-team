@@ -58,7 +58,7 @@ Default preset is `solo` (light path for one developer); `small-team` adds code 
 
 **What is enforced:** when installed as the Claude Code plugin, the plugin blocks `git commit`,
 `git push` and `gh pr create` while the active ticket has an unmet hard pre-implementation gate
-(ARCH_APPROVED, SECOPS_APPROVED, APPROVAL_GATE). Review and verification gates (CODE_REVIEWED,
+(ARCH_APPROVED, SECOPS_APPROVED, APPROVAL_GATE, and the three roadmap gates). Review and verification gates (CODE_REVIEWED,
 VERIFIED), soft gates, and everything in Cursor, Kiro and VS Code remain instructions. It is a
 guardrail against forgetting, not a security boundary: `bash -c`, `eval`, aliases, other
 commit-creating commands and editing the ledger bypass it, and a missing `python3`, a crash or a
@@ -75,6 +75,9 @@ They self-trigger, but reach for them deliberately:
   orphans or two disagreeing records. Delete the backlog item once its design doc exists; one
   epic per design doc; every ticket parented and listed. **The tracker is authoritative for
   status** when the two disagree.
+- **`product-roadmap`** — one living map that mirrors the solution, from context to code, with a
+  gate per level and "now and next" on top. For a product made of several parts; every session
+  that worked on a part ends by updating its row.
 - **`verify-landed`** — after any behaviour-changing edit, and before claiming a finding fixed
   or a criterion met. A green build is not evidence your change exists: *removing nothing breaks
   nothing*, so a no-op edit compiles and passes every test.

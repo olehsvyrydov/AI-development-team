@@ -45,6 +45,9 @@ tracks:
 # committed or pushed) or `pre_done` (before the ticket is Done). The commit gate
 # hook blocks only on unmet `hard` gates of the `pre_implementation` phase.
 gates:
+  CONTEXT_APPROVED:    { owner: "/arch", sets: "after the user approved the context (users, outside systems, goals)", refusal: hard, phase: pre_implementation, trigger: [roadmap_containers] }
+  CONTAINERS_APPROVED: { owner: "/arch", sets: "after the user approved the containers and the map",                   refusal: hard, phase: pre_implementation, trigger: [roadmap_part_specification] }
+  SPEC_APPROVED:       { owner: "/arch", sets: "after the user approved this part's specification, by version",       refusal: hard, phase: pre_implementation, trigger: [roadmap_part_code] }
   ARCH_APPROVED:   { owner: "/arch",   sets: "after architecture agreed",   refusal: hard, phase: pre_implementation, trigger: [new_service, new_dependency, schema_change, cross_boundary, public_api] }
   SECOPS_APPROVED: { owner: "/secops", sets: "after security review",       refusal: hard, phase: pre_implementation, safety_override: true, trigger: [auth, secrets, pii, file_upload, external_input, network, crypto] }
   DESIGN_APPROVED: { owner: "/ui",     sets: "after design approved",       refusal: soft, phase: pre_implementation, trigger: [visual_change, new_screen] }

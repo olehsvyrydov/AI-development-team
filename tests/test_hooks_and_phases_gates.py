@@ -298,6 +298,9 @@ def test_shipped_workflow_files_pass_the_phases_gate(validator, report):
 
 
 EXPECTED_PHASES = {
+    "CONTEXT_APPROVED": ("hard", "pre_implementation"),
+    "CONTAINERS_APPROVED": ("hard", "pre_implementation"),
+    "SPEC_APPROVED": ("hard", "pre_implementation"),
     "ARCH_APPROVED": ("hard", "pre_implementation"),
     "SECOPS_APPROVED": ("hard", "pre_implementation"),
     "DESIGN_APPROVED": ("soft", "pre_implementation"),

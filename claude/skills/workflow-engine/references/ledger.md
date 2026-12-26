@@ -59,7 +59,7 @@ The ledger can be committed with the change, which makes gate history diffable i
 
 ## The commit gate hook
 
-When installed as the Claude Code plugin, the plugin blocks `git commit`, `git push` and `gh pr create` while the active ticket has an unmet hard pre-implementation gate (`ARCH_APPROVED`, `SECOPS_APPROVED`, `APPROVAL_GATE`). Review and verification gates (`CODE_REVIEWED`, `VERIFIED`), soft gates, and everything in Cursor, Kiro and VS Code remain instructions. It is a guardrail against forgetting, not a security boundary: `bash -c`, `eval`, aliases, other commit-creating commands and editing the ledger bypass it, and a missing `python3`, a crash or a timeout lets the command through.
+When installed as the Claude Code plugin, the plugin blocks `git commit`, `git push` and `gh pr create` while the active ticket has an unmet hard pre-implementation gate (`ARCH_APPROVED`, `SECOPS_APPROVED`, `APPROVAL_GATE`, and the three roadmap gates). Review and verification gates (`CODE_REVIEWED`, `VERIFIED`), soft gates, and everything in Cursor, Kiro and VS Code remain instructions. It is a guardrail against forgetting, not a security boundary: `bash -c`, `eval`, aliases, other commit-creating commands and editing the ledger bypass it, and a missing `python3`, a crash or a timeout lets the command through.
 
 - The hook reads the active-ticket file, then `required_gates` and `gates` for that ticket. A required gate whose `state` is anything but `passed` is unmet.
 - It blocks when the ledger or the active-ticket file is malformed (unreadable, empty, not valid JSON, over 1 MiB, wrong shape) or when the active ticket is missing from the ledger, and the reason names the file and the problem — never its content.

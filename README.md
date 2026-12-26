@@ -2,7 +2,7 @@
 
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-ready-6E56CF) ![Cursor](https://img.shields.io/badge/Cursor-ready-111111) ![Kiro](https://img.shields.io/badge/Kiro-ready-9B59B6) ![VS Code](https://img.shields.io/badge/VS%20Code-ready-007ACC) ![License: MIT](https://img.shields.io/badge/License-MIT-green) ![Stars](https://img.shields.io/github/stars/olehsvyrydov/AI-development-team?style=social)
 
-> **A reusable AI agent-team framework for your editor.** 43 agent skills (a 15-agent core team + optional specialists + auto-loading language skills + cross-cutting process skills) plus a `workflow-engine` and a **proportional workflow** with approval gates — *process, not prompts*. As a Claude Code plugin it also blocks `git commit`, `git push` and `gh pr create` while a hard pre-implementation gate is unmet ([what is and is not enforced](#what-is-enforced-and-what-is-not)). Installs as a **Claude Code plugin**, or via the universal installer for Cursor, Kiro & VS Code. Open-source, no lock-in, free by default.
+> **A reusable AI agent-team framework for your editor.** 44 agent skills (a 15-agent core team + optional specialists + auto-loading language skills + cross-cutting process skills) plus a `workflow-engine` and a **proportional workflow** with approval gates — *process, not prompts*. As a Claude Code plugin it also blocks `git commit`, `git push` and `gh pr create` while a hard pre-implementation gate is unmet ([what is and is not enforced](#what-is-enforced-and-what-is-not)). Installs as a **Claude Code plugin**, or via the universal installer for Cursor, Kiro & VS Code. Open-source, no lock-in, free by default.
 
 ```
 /po → /arch → /secops → [/fin] → [/legal] → [/ui] → /fe | /be → /rev → /qa + /e2e → /verify
@@ -30,7 +30,7 @@ The framework is a portable agent layer you install once and use across every pr
 
 ### What is enforced, and what is not
 
-When installed as the Claude Code plugin, the plugin blocks `git commit`, `git push` and `gh pr create` while the active ticket has an unmet hard pre-implementation gate (ARCH_APPROVED, SECOPS_APPROVED, APPROVAL_GATE). Review and verification gates (CODE_REVIEWED, VERIFIED), soft gates, and everything in Cursor, Kiro and VS Code remain instructions. It is a guardrail against forgetting, not a security boundary: `bash -c`, `eval`, aliases, other commit-creating commands and editing the ledger bypass it, and a missing `python3`, a crash or a timeout lets the command through.
+When installed as the Claude Code plugin, the plugin blocks `git commit`, `git push` and `gh pr create` while the active ticket has an unmet hard pre-implementation gate (ARCH_APPROVED, SECOPS_APPROVED, APPROVAL_GATE, and the three roadmap gates). Review and verification gates (CODE_REVIEWED, VERIFIED), soft gates, and everything in Cursor, Kiro and VS Code remain instructions. It is a guardrail against forgetting, not a security boundary: `bash -c`, `eval`, aliases, other commit-creating commands and editing the ledger bypass it, and a missing `python3`, a crash or a timeout lets the command through.
 
 The workflow-engine writes each ticket's required gates to the ledger and names the active ticket in `.aidevteam/state/active-ticket.json`; the hook reads only those. If the engine never writes them, the hook allows everything. Details, the file formats and how to clear a block are in [`claude/workflow/README.md`](claude/workflow/README.md).
 
@@ -192,7 +192,7 @@ gate is not installed); the instructions file is generated at the destination:
 ├── CLAUDE.md                    # generated pointer (TDD workflow, approval gates)
 ├── TEAM_WORKFLOW.md             # Complete team process documentation
 │
-├── skills/                      # 43 agent skill files (15 core + specialists + language + process skills)
+├── skills/                      # 44 agent skill files (15 core + specialists + language + process skills)
 │   ├── management/              # Product Owner, Scrum Master, Business Analyst
 │   ├── architecture/            # Solution Architect, GraphQL Developer
 │   ├── development/
@@ -213,7 +213,8 @@ gate is not installed); the instructions file is generated at the destination:
 │   ├── ai-dev-team/             # ─┐ cross-cutting process skills — judgement, not a role.
 │   ├── workflow-engine/         #  │ They sit at the top level because they apply across
 │   ├── fid-lifecycle/           #  │ every role: the gate contract, the always-on framework
-│   ├── verify-landed/           #  │ contract, work-item lifecycle, proving a change landed,
+│   ├── product-roadmap/         #  │ contract, work-item lifecycle, the map of a product,
+│   ├── verify-landed/           #  │ proving a change landed,
 │   ├── review-tier/             #  │ how much review to buy, which model tier to spend,
 │   ├── model-selection/         #  │ how to investigate, how to audit a grounded answer,
 │   ├── research-method/         #  │ and how to run a PR to a mergeable state.
@@ -293,6 +294,7 @@ rarely invoke them by name, but knowing they exist lets you reach for one delibe
 | `workflow-engine` | Before any task and before every handoff — the gate contract. It tells the agent to stop at an unmet gate |
 | `ai-dev-team` | The always-on contract: principles, process, git conventions. What a global `CLAUDE.md` used to carry |
 | `fid-lifecycle` | Moving work Backlog → design doc / epic → tickets → Done without orphans or two disagreeing records |
+| `product-roadmap` | A product made of several parts: one living map that mirrors the solution, a gate per level from context to code, and a box that says what is now and what is next |
 | `verify-landed` | After any behaviour-changing edit, before calling a fix done. *Removing nothing breaks nothing* — a green build is not evidence your change exists |
 | `review-tier` | Before spending a review. Classifies the diff, picks the shape, and refuses to review a branch whose free gates are not green |
 | `model-selection` | Before delegating work. Go cheaper when a mechanical verifier exists downstream; spend when this output is the last line of defence |
