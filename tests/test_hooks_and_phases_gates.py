@@ -297,25 +297,34 @@ def test_shipped_workflow_files_pass_the_phases_gate(validator, report):
     assert report.failures == []
 
 
-EXPECTED_PHASES = {
-    "CONTEXT_APPROVED": ("hard", "pre_implementation"),
-    "CONTAINERS_APPROVED": ("hard", "pre_implementation"),
-    "SPEC_APPROVED": ("hard", "pre_implementation"),
-    "ARCH_APPROVED": ("hard", "pre_implementation"),
-    "SECOPS_APPROVED": ("hard", "pre_implementation"),
-    "DESIGN_APPROVED": ("soft", "pre_implementation"),
-    "APPROVAL_GATE": ("hard", "pre_implementation"),
-    "CODE_REVIEWED": ("hard", "pre_done"),
-    "PERF_OK": ("soft", "pre_done"),
-    "VERIFIED": ("hard", "pre_done"),
-    "RELIABILITY_OK": ("soft", "pre_done"),
+EXPECTED_GATES = {
+    "CONTEXT_APPROVED": ("/arch", "hard", "pre_implementation", ["roadmap_containers"]),
+    "CONTAINERS_APPROVED": ("/arch", "hard", "pre_implementation", ["roadmap_part_specification"]),
+    "SPEC_APPROVED": ("/arch", "hard", "pre_implementation", ["roadmap_part_code"]),
+    "ARCH_APPROVED": ("/arch", "hard", "pre_implementation", [
+        "new_service", "new_dependency", "schema_change", "cross_boundary", "public_api"]),
+    "SECOPS_APPROVED": ("/secops", "hard", "pre_implementation", [
+        "auth", "secrets", "pii", "file_upload", "external_input", "network", "crypto"]),
+    "DESIGN_APPROVED": ("/ui", "soft", "pre_implementation", ["visual_change", "new_screen"]),
+    "APPROVAL_GATE": ("/verify", "hard", "pre_implementation", ["track:full"]),
+    "CODE_REVIEWED": ("/rev", "hard", "pre_done", ["track:standard", "track:full"]),
+    "PERF_OK": ("/perf", "soft", "pre_done", ["perf_budget", "hot_path"]),
+    "VERIFIED": ("/verify", "hard", "pre_done", ["track:full"]),
+    "RELIABILITY_OK": ("/sre", "soft", "pre_done", ["prod_deploy", "slo", "new_service"]),
 }
 
 
-@pytest.mark.parametrize("path", WORKFLOW_FILES)
-def test_each_shipped_gate_has_the_documented_refusal_and_phase(path):
+def shipped_gates(path):
     import yaml
 
-    gates = yaml.safe_load((REPO_ROOT / path).read_text(encoding="utf-8"))["gates"]
+    return yaml.safe_load((REPO_ROOT / path).read_text(encoding="utf-8"))["gates"]
 
-    assert {name: (gate["refusal"], gate["phase"]) for name, gate in gates.items()} == EXPECTED_PHASES
+
+@pytest.mark.parametrize("path", WORKFLOW_FILES)
+def test_each_shipped_gate_has_the_documented_owner_refusal_phase_and_triggers(path):
+    shipped = {
+        name: (gate["owner"], gate["refusal"], gate["phase"], gate["trigger"])
+        for name, gate in shipped_gates(path).items()
+    }
+
+    assert shipped == EXPECTED_GATES
