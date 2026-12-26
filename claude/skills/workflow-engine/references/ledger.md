@@ -38,6 +38,7 @@ A map keyed by ticket id.
 
 - `required_gates`: written by the engine when it classifies the ticket — every triggered gate plus the preset's `always_required` gates. `refusal`, `owner` and `phase` are copied verbatim from `workflow.yaml` (`SECOPS_APPROVED` is `hard` whenever a security trigger fired). `phase` is `pre_implementation` (must be passed before code is committed or pushed) or `pre_done` (must be passed before the ticket is Done).
 - `gates`: the decisions. `state` is `passed` | `pending` | `rejected`. A required gate with no entry here counts as unmet.
+- A gate that approves one version (`CONTEXT_APPROVED`, `CONTAINERS_APPROVED`, `SPEC_APPROVED`) names the part and the version in `note`. The change that alters what was approved sets it back in every open ticket that carries it: `{ "state": "pending", "by": null, "at": null, "note": "billing 1.1.0; 1.0.0 was approved 2026-06-04" }`. The hook reads `state` and not the version, so an approval left at `passed` would release the next version too.
 - `qa`: the recorded QA outcome (`outcome`, `by`, `at`, `evidence`) — `/verify` reads this as proof the `/qa` step actually ran before it sets `VERIFIED`.
 - Every gate decision is appended with `by` (the agent) and `at` (ISO-8601). Soft-gate skips go in `skips[]` with a `reason`; a skip never clears a `hard` gate.
 
@@ -59,7 +60,7 @@ The ledger can be committed with the change, which makes gate history diffable i
 
 ## The commit gate hook
 
-When installed as the Claude Code plugin, the plugin blocks `git commit`, `git push` and `gh pr create` while the active ticket has an unmet hard pre-implementation gate (`ARCH_APPROVED`, `SECOPS_APPROVED`, `APPROVAL_GATE`). Review and verification gates (`CODE_REVIEWED`, `VERIFIED`), soft gates, and everything in Cursor, Kiro and VS Code remain instructions. It is a guardrail against forgetting, not a security boundary: `bash -c`, `eval`, aliases, other commit-creating commands and editing the ledger bypass it, and a missing `python3`, a crash or a timeout lets the command through.
+When installed as the Claude Code plugin, the plugin blocks `git commit`, `git push` and `gh pr create` while the active ticket has an unmet hard pre-implementation gate (`ARCH_APPROVED`, `SECOPS_APPROVED`, `APPROVAL_GATE`, and the three roadmap gates). Review and verification gates (`CODE_REVIEWED`, `VERIFIED`), soft gates, and everything in Cursor, Kiro and VS Code remain instructions. It is a guardrail against forgetting, not a security boundary: `bash -c`, `eval`, aliases, other commit-creating commands and editing the ledger bypass it, and a missing `python3`, a crash or a timeout lets the command through.
 
 - The hook reads the active-ticket file, then `required_gates` and `gates` for that ticket. A required gate whose `state` is anything but `passed` is unmet.
 - It blocks when the ledger or the active-ticket file is malformed (unreadable, empty, not valid JSON, over 1 MiB, wrong shape) or when the active ticket is missing from the ledger, and the reason names the file and the problem — never its content.

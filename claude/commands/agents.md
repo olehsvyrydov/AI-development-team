@@ -37,6 +37,7 @@ These are process skills rather than roles. They are picked up automatically fro
 |---|---|
 | `workflow-engine` | Any development task, and before every handoff — decides which gates apply |
 | `fid-lifecycle` | Moving work between Backlog → investigation → design doc/epic → tickets → Done; creating an epic; adding a ticket to an existing epic |
+| `product-roadmap` | A product made of several parts: creating or changing its roadmap, going down a level from context to code, "where are we and what is next", ending a session that worked on a part |
 | `verify-landed` | After any behaviour-changing edit, and before claiming a finding fixed or a criterion met |
 | `review-tier` | Before spending a multi-agent code review — decides how much review to buy and scopes it |
 | `model-selection` | Before launching subagents or a workflow; whenever about to spend a strong model on volume |
