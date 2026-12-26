@@ -72,7 +72,9 @@ a check answer wrongly without an error.
    | anything | the project's gates, conformance, coverage of each changed class |
 
 4. **Take stock** of tools and sources with the inventory of `review-toolbox.md`. A host's check that is red
-   or missing goes into the plan; once the plan is shown, the gates are the first thing run.
+   or missing goes into the plan; once the plan is shown, the gates are the first thing run. Where a check
+   rests on knowledge the review lacks, `asking-for-knowledge.md` says where to look and when to ask another
+   agent.
 5. **Suggest the run**: the model and the effort, below.
 6. **Show the plan**, then go on or stop as the last section says.
 
@@ -111,6 +113,7 @@ toolkit advice at the end of the review, unless the review stops for that tool.
 - **Checks:** <one line each: what is checked, with which tool or source>
 - **Left out:** <what, and why>
 - **About the change as a whole:** <a merged base, a red or missing check of the host, earlier rounds>
+- **Knowledge:** <what will be read or asked: a reference of the plugin, a source, one question to an agent>
 - **Advised additions:** <tool or source>: <what it would add to this review>
 - **Asked for and not possible here:** <what, and what would make it possible>
 

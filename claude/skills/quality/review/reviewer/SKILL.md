@@ -272,6 +272,9 @@ Detailed review material lives in `references/` — read the relevant file when 
 - `references/review-plan.md` — **the quick pass before any review of a pull request**: the shape of the
   review, the model and the effort it deserves in two grades, what is checked with what, the advised additions,
   and when to stop and ask.
+- `references/asking-for-knowledge.md` — **when the review lacks knowledge**: the project's documents, the
+  plugin's own skills by domain, a primary source, or one bounded question to another agent, and what to do
+  with the answer.
 - `references/delivering-a-review.md` — **where findings go and who they are for**: one review for each pull
   request, a thread for each finding, the opener that addresses the author or the owner, and how to post.
 - `references/feedback-and-reports.md` — the report template for a review with no pull request.
@@ -337,6 +340,10 @@ Detailed review material lives in `references/` — read the relevant file when 
 | Insufficient Logging | Proper audit trails without sensitive data |
 
 ## Team Collaboration
+
+When a review needs knowledge it lacks (a rule of a domain, a mechanism, a platform), read
+`references/asking-for-knowledge.md`: it says where to look first, when to load another skill's reference,
+when to ask another agent one question, and that the answer is a candidate until the reviewer has checked it.
 
 | Command | Alias | Interaction |
 |---------|-------|-------------|

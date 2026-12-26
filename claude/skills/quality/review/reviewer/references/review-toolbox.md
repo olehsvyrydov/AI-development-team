@@ -183,7 +183,8 @@ repository. The Java wiring is in `../../../../development/languages/java/refere
 ## Sources
 
 A dimension rests on a source as much as on a tool. Name the sources in the review plan, read each before
-judging the dimension it grounds, and advise the ones that could not be read.
+judging the dimension it grounds, and advise the ones that could not be read. `asking-for-knowledge.md` has
+the order in which to look, the plugin's own knowledge by domain, and how to ask another agent.
 
 | Dimension | Sources |
 |---|---|
