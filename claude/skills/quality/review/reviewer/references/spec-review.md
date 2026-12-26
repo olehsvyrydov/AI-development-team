@@ -70,6 +70,21 @@ of rules): first those for which another requirement or document states a differ
 scenarios leave a case of the sentence unshown. Stop after three in a row that confirm nothing, or at ten in
 an ordinary review; a deep review walks every requirement that restricts. Say how many were walked.
 
+## A specification of a user interface or of an API
+
+It is reviewed with the same dimensions. These rows are where such a text most often stays silent:
+
+| Ask | Evidence that settles it |
+|---|---|
+| Does every screen and every request have its states: loading, empty, partial, failed, offline, signed out? | The screens beside the states, with the cell that is empty |
+| Is the message for each invalid input and for each error of the API stated, with what the user can do next? | The errors the API can return beside the text that is shown |
+| Is accessibility required in terms that can be tested: the level, keyboard operation, focus order, names, contrast? | The requirement, or its absence |
+| What happens on a small screen, at twice the text size, with long text, in a right-to-left language, with a plural? | The rule for each |
+| Does a budget for speed name its measure and its device? | The number, with its unit and where it is measured |
+| Which data leaves for analytics or a third party, and under which consent? | The requirement beside each outgoing call |
+| For an API: is every operation's failure, limit, paging, repeat-safety and authorisation stated? Is a change compatible with clients already released? | The description linted, and compared with the released one for breaking changes, with the tools of `review-toolbox.md` |
+| For a mobile client: a permission refused, an app one release behind, a deep link? | The scenario for each |
+
 ## Mechanical traces
 
 Run from the folder of the change. Each line stands alone, so that a shell which forgets variables between

@@ -66,6 +66,7 @@ a check answer wrongly without an error.
    | state reached from more than one thread | the second half of that lens; a race detector or a stress run |
    | a refusal, a limit, a restriction | mutation of the enforcing lines; each refusal beside its symbol and its test |
    | a public interface, or a port that others implement | documentation, usability, modularity, with `lens-design.md` |
+   | a user interface, or JavaScript on a server | what reaches the page, states, accessibility, a speed budget, the event loop, with `lens-frontend.md` |
    | a stored or wire format, an identifier | compatibility: what reads old data, and what an older instance does with new |
    | a setting | configuration |
    | a build, lock or workflow file; a new dependency | buildability; known vulnerabilities and licences |

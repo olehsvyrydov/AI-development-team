@@ -295,6 +295,7 @@ Detailed review material lives in `references/` — read the relevant file when 
 **Language-specific review** — `/rev` reviews any stack; load the matching reference for tooling and idioms:
 - `references/backend-review.md` — backend (Java/Kotlin): SpotBugs, Checkstyle, SonarQube.
 - `references/frontend-review.md` — frontend (TypeScript/React): ESLint, accessibility.
+- `references/lens-frontend.md` — the browser, React, Angular, Vue, Node.js as a server and React Native: questions with the evidence for each. `references/node-diagnostics.md` — the Node.js and TypeScript commands as typed: profiles, the event loop, memory, coverage, the compiler and the linter as a review imposes them, the lock file.
 - `references/php-review.md` — PHP/Laravel: Psalm/PHPStan, Laravel idioms.
 - `../../../development/languages/rust/references/rust-review.md` — Rust: clippy gates, cargo-audit/cargo-deny, unsafe audit, failure-table-vs-tests check.
 - `../../../development/languages/sql/references/sql-review.md` — SQL & migrations: sqlfluff/squawk, injection greps, lock-aware DDL, EXPLAIN discipline.

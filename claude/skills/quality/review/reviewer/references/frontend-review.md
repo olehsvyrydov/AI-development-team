@@ -188,6 +188,13 @@ This agent can visually verify accessibility and code quality using Playwright:
 4. Resize to mobile -> Verify touch targets
 5. Check console for accessibility warnings
 
+## Related references
+
+- `lens-frontend.md`: the questions for a change to a user interface or to JavaScript on a server, by area:
+  the browser, rendering and speed, state and effects for React, Angular and Vue, accessibility, TypeScript,
+  Node.js as a server, React Native, tests.
+- `node-diagnostics.md`: the Node.js and TypeScript commands as typed.
+
 ## Related Skills
 
 - **frontend-developer**: React/TypeScript best practices

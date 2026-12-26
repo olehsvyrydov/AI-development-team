@@ -75,7 +75,7 @@ docker images --format '{{.Repository}}:{{.Tag}}' 2>/dev/null |
 | Stack | Tools |
 |---|---|
 | JVM | JMH with `-prof gc` (time and bytes for each call) when its jars are in a local cache; otherwise a hand-written loop (`jvm-diagnostics.md`) |
-| JS and TS | `vitest bench`, tinybench, mitata |
+| JS and TS | `vitest bench`, tinybench, mitata; a hand-written loop and the delay of the event loop (`node-diagnostics.md`) |
 | Python | pytest-benchmark, pyperf |
 | Go | `go test -bench . -benchmem`, benchstat to compare two runs |
 | Rust | criterion, divan |
@@ -88,7 +88,7 @@ Worth advising when the change touches a path with a stated budget and only a ha
 | Stack | Tools |
 |---|---|
 | JVM | Flight Recorder read with `jfr view` or JDK Mission Control; async-profiler (`asprof`) for flame graphs of CPU, wall clock, allocation and locks |
-| JS and TS | `node --cpu-prof`, clinic.js, 0x; the browser's performance panel |
+| JS and TS | `node --cpu-prof`, read as `node-diagnostics.md` shows; clinic.js, 0x; the browser's performance panel |
 | Python | py-spy, scalene |
 | Go | pprof |
 | Rust and native | cargo-flamegraph, samply, perf |
@@ -100,7 +100,7 @@ Worth advising when a measurement misses its bound and reading does not say why.
 | Stack | Tools |
 |---|---|
 | JVM | the thread's allocated-bytes counter; Flight Recorder allocation views; `jcmd GC.class_histogram`; a heap dump read with Eclipse MAT; JOL for the layout of one object; native memory tracking; the GC log |
-| JS and TS | heap snapshots (`node --heapsnapshot-signal`), the browser's memory panel |
+| JS and TS | `node --heap-prof`, what stays after a collection, heap snapshots (`node-diagnostics.md`); the browser's memory panel |
 | Python | memray, tracemalloc |
 | Go | pprof heap profile |
 | Rust and native | heaptrack, valgrind massif, dhat |
@@ -136,7 +136,7 @@ advising when the change enforces refusals: it mutates every line, where the scr
 | Stack | Tools |
 |---|---|
 | JVM | SpotBugs with FindSecBugs, PMD, Error Prone, NullAway; detekt for Kotlin (`backend-review.md`) |
-| JS and TS | `tsc --noEmit` in strict mode, ESLint with typescript-eslint (`frontend-review.md`) |
+| JS and TS | `tsc --noEmit` with the strict flags, ESLint with the rules a review imposes (`node-diagnostics.md`, `frontend-review.md`) |
 | Python | ruff, mypy or pyright, bandit |
 | Go | `go vet`, staticcheck, gosec |
 | Rust | clippy (`../../../../development/languages/rust/references/rust-review.md`) |
