@@ -66,8 +66,8 @@ described on both pages.
 ### New feature
 
 1. Check the designs and the module page: does a design for this exist, was it rejected before, and why?
-2. Take the next FID number from the design log. Short form for a feature within one part, full form when it crosses parts,
-   touches money, personal data or access.
+2. Take the next FID number from the design log. Full form when the feature crosses parts, touches money, personal data
+   or access, takes new input, brings in a new outside party, or takes more than about a week. Short form for every other.
 3. Write behaviour first: actors, scenarios, refusals, failures. Then the technical part. Then the test plan beneath it.
 4. Decisions that outlive the feature become ADRs; the design links to them.
 5. Status `In review`. **Ask** for approval, naming the version. The epic and the tickets follow `fid-lifecycle`.

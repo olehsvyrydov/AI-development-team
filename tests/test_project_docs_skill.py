@@ -121,6 +121,28 @@ def test_an_action_that_is_hard_to_undo_is_asked_for(action: str) -> None:
     assert action.lower() not in alone.lower()
 
 
+FULL_FORM_WHEN = (
+    "crosses parts, touches money, personal data or access, takes new input, brings in a new outside party, "
+    "or takes more than about a week"
+)
+
+
+def on_one_line(path: Path) -> str:
+    return " ".join(path.read_text(encoding="utf-8").split())
+
+
+@pytest.mark.parametrize(
+    "file",
+    [
+        "project-docs/references/templates/design.md",
+        "project-docs/references/scenarios.md",
+        "quality/verify/references/project-docs-design.md",
+    ],
+)
+def test_template_scenario_and_audit_ask_for_the_full_form_in_the_same_cases(file: str) -> None:
+    assert FULL_FORM_WHEN in on_one_line(SKILLS / file)
+
+
 def design_forms() -> tuple[str, str]:
     template = (SKILL_DIR / "references" / "templates" / "design.md").read_text(encoding="utf-8")
     full, short = template.split("## Short form", 1)

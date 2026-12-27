@@ -6,7 +6,8 @@ sections 1 to 6: write it first and have it read before the second half is writt
 
 ## Full form
 
-For a feature that crosses parts, touches money, personal data or access, or takes more than about a week.
+For a feature that crosses parts, touches money, personal data or access, takes new input, brings in a new outside party, or takes
+more than about a week.
 
 ```markdown
 # FID-{nnn} {Feature}
@@ -91,7 +92,7 @@ The epic, its tickets and when their list is updated follow `fid-lifecycle`.
 
 ## Short form
 
-For a feature inside one part with nothing sensitive in it.
+For every other feature.
 
 ```markdown
 # FID-{nnn} {Feature}

@@ -18,7 +18,9 @@ labels.
 | 11 | Open questions | Each has a person and a date. A question that decides behaviour in "What happens" or "What it refuses" is still open: fail |
 | 12 | Reviews and approval | The reviews that the triggers call for are there. "Approved" stands with a person, a version and a date, and it is this version |
 
-Short form: 1 to 5, 7 and 9 to 12. New input, access, data or an outside party in it means that the full form is needed: fail.
+Short form: every part except Rules and data, and Security and personal data. It fails when the feature crosses parts, touches
+money, personal data or access, takes new input, brings in a new outside party, or takes more than about a week: that calls for
+the full form.
 
 **Left-over placeholders:** any `{…}` from the template, `TBD`, `TODO`, `…` alone in a cell. An `Open:` line with a name is an answer, not a
 placeholder.
