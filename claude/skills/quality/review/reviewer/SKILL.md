@@ -298,6 +298,7 @@ Detailed review material lives in `references/` — read the relevant file when 
 - `references/lens-frontend.md` — the browser, React, Angular, Vue, Node.js as a server and React Native: questions with the evidence for each. `references/node-diagnostics.md` — the Node.js and TypeScript commands as typed: profiles, the event loop, memory, coverage, the compiler and the linter as a review imposes them, the lock file.
 - `references/php-review.md` — PHP/Laravel: Psalm/PHPStan, Laravel idioms.
 - `references/python-review.md` — Python: the language's traps, types, concurrency, input that is interpreted, Django and FastAPI, packaging. `references/python-diagnostics.md` — the commands as typed: profiles, growth of time with input, allocations, development mode, a thread race made likely, coverage, property tests, ruff, mypy, bandit, the audit of pinned dependencies.
+- `references/go-review.md` — Go: goroutines and channels, contexts and time-outs, errors, slices and maps, interfaces, input, modules. `references/go-diagnostics.md` — the commands as typed: the race detector, goroutines that never end, benchmarks compared, CPU and memory profiles, escape analysis, fuzzing, coverage, staticcheck, govulncheck, modules.
 - `../../../development/languages/rust/references/rust-review.md` — Rust: clippy gates, cargo-audit/cargo-deny, unsafe audit, failure-table-vs-tests check.
 - `../../../development/languages/sql/references/sql-review.md` — SQL & migrations: sqlfluff/squawk, injection greps, lock-aware DDL, EXPLAIN discipline.
 

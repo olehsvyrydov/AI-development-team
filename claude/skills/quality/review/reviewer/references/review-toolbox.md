@@ -77,7 +77,7 @@ docker images --format '{{.Repository}}:{{.Tag}}' 2>/dev/null |
 | JVM | JMH with `-prof gc` (time and bytes for each call) when its jars are in a local cache; otherwise a hand-written loop (`jvm-diagnostics.md`) |
 | JS and TS | `vitest bench`, tinybench, mitata; a hand-written loop and the delay of the event loop (`node-diagnostics.md`) |
 | Python | `python -m timeit` on two input sizes (`python-diagnostics.md`); pytest-benchmark, pyperf |
-| Go | `go test -bench . -benchmem`, benchstat to compare two runs |
+| Go | `go test -bench . -benchmem`, benchstat to compare two runs (`go-diagnostics.md`) |
 | Rust | criterion, divan |
 | Any | hyperfine for a command; k6, wrk or vegeta for a service; `EXPLAIN (ANALYZE, BUFFERS)` for a query; Lighthouse for a page |
 
@@ -90,7 +90,7 @@ Worth advising when the change touches a path with a stated budget and only a ha
 | JVM | Flight Recorder read with `jfr view` or JDK Mission Control; async-profiler (`asprof`) for flame graphs of CPU, wall clock, allocation and locks |
 | JS and TS | `node --cpu-prof`, read as `node-diagnostics.md` shows; clinic.js, 0x; the browser's performance panel |
 | Python | `cProfile` with `pstats`, py-spy (`python-diagnostics.md`); scalene |
-| Go | pprof |
+| Go | pprof on a benchmark's CPU profile (`go-diagnostics.md`) |
 | Rust and native | cargo-flamegraph, samply, perf |
 
 Worth advising when a measurement misses its bound and reading does not say why.
@@ -102,7 +102,7 @@ Worth advising when a measurement misses its bound and reading does not say why.
 | JVM | the thread's allocated-bytes counter; Flight Recorder allocation views; `jcmd GC.class_histogram`; a heap dump read with Eclipse MAT; JOL for the layout of one object; native memory tracking; the GC log |
 | JS and TS | `node --heap-prof`, what stays after a collection, heap snapshots (`node-diagnostics.md`); the browser's memory panel |
 | Python | `tracemalloc` snapshots compared (`python-diagnostics.md`); memray |
-| Go | pprof heap profile |
+| Go | pprof on a memory profile, by function and by line; escape analysis (`go-diagnostics.md`) |
 | Rust and native | heaptrack, valgrind massif, dhat |
 
 **What is a running JVM doing?** `jcmd` and `jstat` answer from the command line what jconsole and VisualVM
@@ -113,7 +113,7 @@ show in a window, and Flight Recorder keeps the record. The commands are in `jvm
 | Stack | Tools |
 |---|---|
 | JVM | jcstress for the memory model; Lincheck for linearisability; `jcmd Thread.print` names a deadlock; Flight Recorder views `contention-by-site` and `pinned-threads` |
-| Go | `go test -race` |
+| Go | `go test -race`; a count of goroutines before and after; the dump of a running process (`go-diagnostics.md`) |
 | Rust | loom, Miri, the thread sanitizer |
 | Native | the thread sanitizer |
 
@@ -138,7 +138,7 @@ advising when the change enforces refusals: it mutates every line, where the scr
 | JVM | SpotBugs with FindSecBugs, PMD, Error Prone, NullAway; detekt for Kotlin (`backend-review.md`) |
 | JS and TS | `tsc --noEmit` with the strict flags, ESLint with the rules a review imposes (`node-diagnostics.md`, `frontend-review.md`) |
 | Python | ruff with the review's rule sets, mypy or pyright, bandit (`python-diagnostics.md`, `python-review.md`) |
-| Go | `go vet`, staticcheck, gosec |
+| Go | `go vet`, staticcheck, gosec (`go-diagnostics.md`, `go-review.md`) |
 | Rust | clippy (`../../../../development/languages/rust/references/rust-review.md`) |
 | SQL | squawk, sqlfluff (`../../../../development/languages/sql/references/sql-review.md`) |
 | Any | Semgrep with a named rule set; CodeQL with its security suite; SonarQube, which needs a server and a token and also follows trends across changes |
