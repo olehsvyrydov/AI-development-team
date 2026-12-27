@@ -555,6 +555,9 @@ GUARDED_COMMANDS_BESIDE_A_HASH = [
     "echo \\# don't && git push",
     "echo \"a \\\" # b\" && git push # don't",
     "# don't stop here \\\ngit push",
+    "gh issue comment 5 --body \"Done.\nRefs #12\" && git push  # don't forget the tag",
+    "echo ${l%% #*} && git push # don't",
+    "echo $'it\\'s #5' && git push",
 ]
 
 

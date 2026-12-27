@@ -47,6 +47,7 @@ USER_DECISION = (
 
 PUNCTUATION = "();<>|&\n"
 COMMENT_MAY_FOLLOW = frozenset(" \t;&|()")
+COMMAND_MAY_FOLLOW = re.compile(r"[;&|(`]")
 QUOTING_STATES = frozenset({"'", '"', "\\"})
 SEPARATOR_OPERATORS = frozenset({";;", "&&", "||", "|&", ";", "&", "|", "(", ")", "\n"})
 REDIRECTION_OPERATORS = frozenset(
@@ -160,6 +161,11 @@ def without_comments(command: str) -> str:
     return "\n".join(line_without_comment(line) for line in command.split("\n"))
 
 
+def names_a_command(text: str) -> bool:
+    separator = COMMAND_MAY_FOLLOW.search(text)
+    return bool(separator and GIT_OR_GH_WORD.search(text, separator.end()))
+
+
 def line_without_comment(line: str) -> str:
     if "#" not in line:
         return line
@@ -173,7 +179,7 @@ def line_without_comment(line: str) -> str:
             elif character == "\\" and quote == '"':
                 next(characters, None)
         elif character == "#" and at_word_start:
-            return line[:position]
+            return line if names_a_command(line[position:]) else line[:position]
         elif character == "\\":
             next(characters, None)
         elif character in "'\"":
