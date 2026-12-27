@@ -1701,9 +1701,7 @@ def test_the_whole_hook_cost_below_the_cap_does_not_grow_quadratically_with_repe
 
 
 def long_value_options(wrapper, commit_gate):
-    options = commit_gate.WRAPPER_OPTIONS_WITH_VALUE[wrapper] | commit_gate.PROCESS_SELECTING_OPTIONS.get(
-        wrapper, frozenset()
-    )
+    options = commit_gate.WRAPPER_OPTIONS_WITH_VALUE[wrapper]
     return sorted(option for option in options if option.startswith("--"))
 
 

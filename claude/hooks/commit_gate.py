@@ -92,9 +92,6 @@ WRAPPER_OPTIONS_WITH_VALUE = {
     "ionice": frozenset({"-c", "--class", "-n", "--classdata"}),
     "chronic": frozenset(),
 }
-PROCESS_SELECTING_OPTIONS = {
-    "ionice": frozenset({"-p", "--pid", "-P", "--pgid", "-u", "--uid"}),
-}
 WRAPPER_FLAG_LONG_OPTIONS = {
     "env": (
         "--ignore-environment", "--null", "--block-signal", "--default-signal",
@@ -122,7 +119,6 @@ WRAPPER_LONG_OPTIONS = {
     wrapper: tuple(flags) + tuple(sorted(
         option
         for option in WRAPPER_OPTIONS_WITH_VALUE[wrapper]
-        | PROCESS_SELECTING_OPTIONS.get(wrapper, frozenset())
         if option.startswith("--")
     ))
     for wrapper, flags in WRAPPER_FLAG_LONG_OPTIONS.items()
@@ -346,21 +342,13 @@ def canonical_long_option(wrapper: str, option: str) -> str:
     return matches[0] + equals + value
 
 
-def classify_option(
-    option: str, options_with_value: frozenset, process_selecting: frozenset
-) -> str:
-    name = option.split("=", 1)[0]
-    if name.startswith("--"):
-        if name in process_selecting:
-            return "process-selecting"
-        return "value" if option in options_with_value else "flag"
+def takes_the_next_word(option: str, options_with_value: frozenset) -> bool:
+    if option.startswith("--"):
+        return option in options_with_value
     for position, letter in enumerate(option[1:], 1):
-        flag = "-" + letter
-        if flag in process_selecting:
-            return "process-selecting"
-        if flag in options_with_value:
-            return "value" if position == len(option) - 1 else "flag"
-    return "flag"
+        if "-" + letter in options_with_value:
+            return position == len(option) - 1
+    return False
 
 
 def take_word(pending: deque) -> str:
@@ -391,7 +379,6 @@ def split_environment_string(value: str) -> list[str]:
 
 def skip_wrapper_options(wrapper: str, pending: deque) -> None:
     options_with_value = WRAPPER_OPTIONS_WITH_VALUE[wrapper]
-    process_selecting = PROCESS_SELECTING_OPTIONS.get(wrapper, frozenset())
     lone_dash_is_option = wrapper == "env"
     env_strings = 0
     while pending and pending[0].startswith("-") and (
@@ -409,11 +396,7 @@ def skip_wrapper_options(wrapper: str, pending: deque) -> None:
                     raise ValueError("too many nested env strings")
                 pending.extendleft(reversed(split_environment_string(split)))
                 continue
-        kind = classify_option(option, options_with_value, process_selecting)
-        if kind == "process-selecting":
-            pending.clear()
-            return
-        if kind == "value":
+        if takes_the_next_word(option, options_with_value):
             take_word(pending)
     for _ in range(WRAPPER_POSITIONALS.get(wrapper, 0)):
         take_word(pending)
