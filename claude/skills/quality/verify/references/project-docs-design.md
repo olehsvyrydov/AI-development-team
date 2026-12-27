@@ -15,14 +15,14 @@ labels.
 | 8 | Security and personal data | Input, access, data or outside party that is new is named with its review, or it says that none is new |
 | 9 | How we know it works | **Every flow and every refusal has a scenario.** Build the table flow or refusal → scenario and list what is missing |
 | 10 | Going live | The way back and the stop condition are there |
-| 11 | Open questions | Each has a person and a date. A question that decides behaviour in "What happens" or "What it refuses" is still open: fail |
-| 12 | Reviews and approval | The reviews that the triggers call for are there. "Approved" stands with a person, a version and a date, and it is this version |
+| 11 | Open questions | Each has a role that answers and a date. A question that decides behaviour in "What happens" or "What it refuses" is still open: fail |
+| 12 | Reviews and approval | The reviews that the triggers call for are there. "Approved" stands with the approver's title, a version and a date, and it is this version |
 
 Short form: every part except Rules and data, and Security and personal data. It fails when the feature crosses parts, touches
 money, personal data or access, takes new input, brings in a new outside party, or takes more than about a week: that calls for
 the full form.
 
-**Left-over placeholders:** any `{…}` from the template, `TBD`, `TODO`, `…` alone in a cell. An `Open:` line with a name is an answer, not a
+**Left-over placeholders:** any `{…}` from the template, `TBD`, `TODO`, `…` alone in a cell. An `Open:` line with the role that answers is an answer, not a
 placeholder.
 
 **Same names everywhere:** actors, states, data and refusal numbers are the same in the flows, the refusals, the exchanges, the

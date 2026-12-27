@@ -28,7 +28,7 @@ the licences that are named; "see site" means: look there before you copy.
 1. Take the headings that answer a question somebody has. Drop the rest; an unanswered heading is noise on every page made from
    it.
 2. Add the status line of this skill, and the parts most templates lack: refusals and failures, what is out of scope, open
-   questions with a name.
+   questions with the role that answers.
 3. Write it in your own words where the licence forbids changed copies (ND), keep the attribution where it asks for it (BY),
    and pass on the same licence where it demands that (SA).
 4. Used a second time with success: propose it as a project template, and link it from "How we work".

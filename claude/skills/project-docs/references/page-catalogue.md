@@ -105,7 +105,7 @@ the client, and the notes of joint meetings. Links to tickets and code only wher
   Five pages; open questions stand on Home until there are more than five of them. Everything else waits for its "From" event.
 - **A small team, several parts**: add the map, a page per part, designs, releases, one runbook, How we work.
 - **Clients, several teams or a regulator**: add data protection, quality targets, test plans, incidents and the approvals
-  with names and dates on designs, decisions and releases.
+  with titles and dates on designs, decisions and releases.
 
 An empty page is worse than a missing one: it tells the reader that someone took care of the subject. Create a page when there
 is something true to put on it.

@@ -19,7 +19,7 @@ step marked **ask** waits for the user's answer.
    needs their word.
 2. Write the docs card into the project's agent instructions.
 3. Choose the size in "Right-sizing" of the [page catalogue](page-catalogue.md) and create only those pages, Home first.
-4. Fill them from what the user said and what the code shows. The rest goes to Open questions, each with a name.
+4. Fill them from what the user said and what the code shows. The rest goes to Open questions, each with the role that answers it.
 5. Record the first decisions that were already made, the platform and the storage for example, as ADRs with their real dates.
 
 **Ends when** a reader of Home can say what the product is, what is now and what is next, no page is an empty template, and
@@ -74,7 +74,7 @@ described on both pages.
 6. The design changes after its approval: raise the version, list what changed, status back to `In review`, **ask** again. Work on
    the part that changed waits. A correction that leaves the meaning as it was keeps the approval.
 
-**Ends when** every goal has a scenario that proves it, every refusal has a test, every open question has a name, and the log
+**Ends when** every goal has a scenario that proves it, every refusal has a test, every open question has a role that answers it, and the log
 shows the design.
 
 ### Decision
@@ -133,7 +133,7 @@ time, write the project's meaning on the section page of 7. Releases:
 5. At the end write the result: go on, repeat, or stop, measured against the end condition written before the start. **Ask**
    for the decision, then set `Ended (2.0.0-beta.2)` or `Ended (stopped)`. A stage that failed keeps its page and its numbers.
 
-**Ends when** the page carries the decision with name and date, and the next version's page links to it. Handing a build to
+**Ends when** the page carries the decision with the approver's title and the date, and the next version's page links to it. Handing a build to
 testers (`In test`) and releasing it are both the approver's decisions: a release candidate stays a candidate until then.
 
 ### Release

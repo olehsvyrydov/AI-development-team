@@ -132,7 +132,7 @@ The body is an HTML fragment. These cover all templates of the skill:
 - Line breaks in a code block are real line breaks; a typed `\n` stays visible. The first row of a table is its header only when its
   cells are `<th>`.
 - A table does not go into a panel. Keep `data-colwidth`, `data-local-id` and comment anchors of a page you edit.
-- A mention needs a real account id. Do not invent ids of people, media or comments.
+- A mention puts a person's name on the page: write the role. Do not invent ids of media or comments.
 - A log that builds itself: put number, status and date of each record into a content properties block (`bodied-extension`, key
   `details`, a two-column table inside), and the report (`extension`, key `detailssummary`, parameters `cql` and `headings`) on the
   section page, with `cql` = `ancestor = {section id}`. Look at the result in the browser once; until it has been seen working,

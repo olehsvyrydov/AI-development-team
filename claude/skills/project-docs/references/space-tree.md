@@ -71,4 +71,6 @@ numbers in every space let a person who knows one find their way in all.
 
 ## People
 
-Owners are roles; the approver is a person, written by title. When a name is needed, use the wiki's own mention, and keep phone numbers and private addresses out. Contacts for emergencies live in the on-call tool, and the page links to it.
+People appear by role or title, the approver included, and never by name. A mention shows a name as well, so it stays off the
+page. Names, telephone numbers and addresses live in the tool that needs them, the on-call tool for example, and the page links
+to it.
