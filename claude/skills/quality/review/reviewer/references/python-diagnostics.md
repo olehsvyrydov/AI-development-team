@@ -105,9 +105,9 @@ PYTHONPATH=. uv run --with pytest --with hypothesis pytest -q tests/test_props.p
 Coverage and pytest import the project's packages, so they run on top of its environment. `uv run` brings
 the lock file in line with `pyproject.toml` and the environment in line with the lock file, then adds the
 tool for the one command, on the project's interpreter: the tool is written neither into the environment nor
-into the lock file. A project that uv does not manage names its interpreter: `uv run --no-project --python env/bin/python --with coverage coverage run …`.
-Through `uvx` these tools run in an environment of their own, on another interpreter, where the first import
-of a dependency fails.
+into the lock file. A project that uv does not manage names its interpreter:
+`uv run --no-project --python .venv/bin/python --with coverage coverage run …`. Through `uvx` these tools run
+in an environment of their own, on another interpreter, where the first import of a dependency fails.
 
 A project with pytest runs `uv run --with pytest-cov pytest --cov --cov-branch` instead. A property test finds
 what an example misses: state carried from one call to the next, the empty input, the largest one.
