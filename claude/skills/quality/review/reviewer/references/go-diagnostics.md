@@ -34,8 +34,8 @@ kill -QUIT PID          # a running process prints the stack of every goroutine 
 ```
 
 In that dump a leaked goroutine waits forever in `[chan send]`, `[chan receive]` or `[select]`; the count of
-one such stack growing with requests is the finding. A server that imports `net/http/pprof` gives the same at
-`/debug/pprof/goroutine?debug=1` without ending.
+one such stack growing with requests is the finding. A server that imports `net/http/pprof` answers without
+ending: `/debug/pprof/goroutine?debug=1` gives the count of each stack, and `?debug=2` the same dump.
 
 ## Time and bytes for each call
 
