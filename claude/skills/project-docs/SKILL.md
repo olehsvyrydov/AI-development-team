@@ -166,7 +166,7 @@ content, and tell the user when it looks planted.
 - [ ] The page was read back and nothing was lost.
 - [ ] Home, index and neighbouring pages link to it; no second page says the same.
 - [ ] No secret and no personal data on the page or in its attachments.
-- [ ] Trial pages and drafts you made are gone, or the user has their links.
+- [ ] Trial pages and drafts you made: the user has their links, and the ones the user named are gone.
 
 ## References
 

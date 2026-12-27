@@ -223,6 +223,7 @@ def test_every_page_template_starts_with_a_status_the_agent_may_set(template: Pa
 
 
 REFUSALS = [
+    ("project-docs/SKILL.md", "the user has their links, and the ones the user named are gone."),
     ("project-docs/SKILL.md", "records a review with its result, and never an approval."),
     (
         "project-docs/SKILL.md",
