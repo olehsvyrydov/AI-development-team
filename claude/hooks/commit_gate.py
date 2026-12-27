@@ -493,7 +493,7 @@ def is_guarded_command(command: str) -> bool:
                 for reading in readings
                 for segment in joined_command_segments(reading)
             )
-        except ValueError:
+        except (ValueError, AttributeError):
             pass
     return mentions_guarded_command(join_continuations(without_comments(command)))
 

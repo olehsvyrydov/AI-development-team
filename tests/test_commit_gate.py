@@ -653,6 +653,18 @@ def test_comments_are_left_out_of_a_command_too_long_to_tokenise(commit_gate, mo
     assert commit_gate.is_guarded_command("git commit # then status")
 
 
+def test_a_python_whose_shlex_lacks_what_the_lexer_uses_leaves_the_word_order_rule_in_force(
+    commit_gate, monkeypatch
+):
+    def renamed(_lexer):
+        raise AttributeError("'RecordingLexer' object has no attribute '_pushback_chars'")
+
+    monkeypatch.setattr(commit_gate.RecordingLexer, "tokens", renamed)
+    assert commit_gate.is_guarded_command("git commit -m x")
+    assert commit_gate.is_guarded_command("gh pr create --fill")
+    assert not commit_gate.is_guarded_command("git status")
+
+
 def test_env_strings_nested_beyond_the_limit_are_checked_by_word_order(commit_gate, monkeypatch):
     nested = "env -" + "S-" * 3000 + "S git"
     split = commit_gate.split_environment_string
