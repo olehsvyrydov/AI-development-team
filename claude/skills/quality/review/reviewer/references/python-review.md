@@ -16,7 +16,7 @@ list of candidates.
 |---|---|
 | Is a default argument a list, a dict, a set or an object, shared by every call? | Two calls in a row, the second seeing the first; the lint rule |
 | Does a closure or a lambda made in a loop read the loop variable later? | The callbacks, all returning the last value |
-| Does `except:` or `except Exception:` swallow what it catches, `KeyboardInterrupt` and cancellation included? Is the cause kept when another error is raised? | The failure injected, and what the caller sees |
+| Does `except:` or `except BaseException:` swallow `KeyboardInterrupt` and cancellation? Does `except Exception:` swallow a failure its caller needed? Is the cause kept when another error is raised? | The failure injected, and what the caller sees |
 | Is a resource closed on every path: a file, a socket, a lock, a transaction? | `with`, or the warning of development mode |
 | Is `is` used to compare values, or `==` to compare with `None`? Is a float compared for equality, or money held in one? | The case that differs |
 | Does a function change an argument its caller still uses, or return a view of internal state? | The caller's value after the call |
