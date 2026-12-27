@@ -50,9 +50,9 @@ Status: Current · Owner: Product owner · Verified: {date} with {role}
 |---|---|---|
 
 ## Goals
-| Goal | Measure | Today | Target | Read from |
-|---|---|---|---|---|
-| {result for a person or the business, not a feature} | {number} | {value, date} | {value, by when, or Open} | {report, query} |
+| No. | Goal | Measure | Today | Target | Read from |
+|---|---|---|---|---|---|
+| G1 | {result for a person or the business, not a feature} | {number} | {value, date} | {value, by when, or Open} | {report, query} |
 
 ## Not goals
 - {something a reasonable person would expect and will not get, and why}
@@ -65,7 +65,7 @@ Status: Current · Owner: Product owner · Verified: {date} with {role}
 |---|---|---|
 ```
 
-A goal without a measure is a wish: write the measure, or write `Open: how do we see this?`.
+Parts, designs and roadmap rows name the goal they serve by its number. A goal without a measure is a wish: write the measure, or write `Open: how do we see this?`.
 
 ## People and roles
 

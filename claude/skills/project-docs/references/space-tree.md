@@ -14,6 +14,8 @@ concludes that nobody lives here.
 |---|---|---|
 | Section | Number, full stop, name | `4. Modules` |
 | Part | Two-digit roadmap number, name | `07 Orders` |
+| Goal | `G` and a number, from the product overview | `G2` |
+| Container, exchange | `C` or `X` and a number, inside the system overview | `C2 Main application`, `X3` |
 | Design | `FID-` and three digits, name | `FID-012 Returns` |
 | Decision | `ADR-` and three digits, what was decided | `ADR-007 One database per module` |
 | Release | The exact version | `2.0.0-beta.1` |
@@ -29,6 +31,13 @@ concludes that nobody lives here.
 - Many wikis allow a title only once in a space. Titles such as "Overview" collide; "Orders: overview" does not.
 - Titles are plain text. `&`, `<` and quotation marks are typed as they are.
 
+## Words the space already uses
+
+A space that says "Agreed" for Accepted and "Replaced" for Superseded, or says it in another language, keeps its words. The docs card
+lists them: `Statuses: Accepted = "Agreed", Superseded = "Replaced"`. The rule about who may set them stays the same. Where "Agreed"
+is the word for Accepted, the note about an earlier agreement under a proposed decision reads `Settled on {date}: {source}`, so that
+nobody takes it for the approval.
+
 ## A page or a folder
 
 Give a section a page when it needs an index, a rule or an introduction, which is nearly always the case for 5, 6 and 7: the
@@ -41,7 +50,8 @@ can build it from the pages themselves, let it: a list kept by hand is out of da
 ## Wiki pages for a docs folder
 
 Same tree, as folders: `docs/README.md` is Home, `docs/6-decisions/README.md` is the log, `docs/4-modules/07-orders.md` is a
-part. The status line and the kinds are the same. Moving to a wiki later: scenario "Move the documents to a wiki" in
+part. The main page of a section is the `README.md` of its folder: the product overview in 1, the map in 2, the system overview in 3,
+the logs in 5 and 6. The status line and the kinds are the same. Moving to a wiki later: scenario "Move the documents to a wiki" in
 [scenarios.md](scenarios.md).
 
 ## Several languages

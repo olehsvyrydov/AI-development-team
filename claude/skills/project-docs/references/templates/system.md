@@ -1,6 +1,8 @@
-# Templates: system overview, module, quality targets, personal data
+# Templates: system overview, module, target, quality targets, personal data
 
 ## System overview
+
+Levels 1 and 2 of [context-to-code.md](../context-to-code.md), on one page. A part of the template that does not apply goes away.
 
 ```markdown
 # System overview
@@ -9,41 +11,88 @@ Status: Current · Owner: Architect · Verified: {date} against {version}
 
 {What the system does and the two or three ideas its shape rests on.}
 
-## Context: who and what is outside
-| Who or what | Uses it for, gives, gets | Through | When it is not there |
+## Level 1: who uses it and what it meets
+State: {Proposed or Approved}, version {1.0} · Approved by: {the approver, by title, date, or: not yet}
+
+Goals it serves: {numbers and names, with a link to 1. Product}
+
+### People
+| Who | Goals | What they do here | What they never see |
 |---|---|---|---|
-| Payment provider | We send an amount, get an answer | HTTPS, their API v3 | Orders wait as "unpaid", 24 hours at most |
+| Customer | G1, G2 | Orders, sends goods back | Orders of others, internal notes |
+| Recipient of a gift (never signs in) | G1 | Name and address are kept for the delivery | Everything else |
 
-{Context diagram, and the same content in the table above.}
+### Outside systems
+| System | Goals | Comes in | Goes out | Through | When it is silent | Runs since |
+|---|---|---|---|---|---|---|
+| Payment provider | G1 | Paid or refused | Amount, order number | HTTPS, their API v3 | Orders wait as "unpaid", 24 hours at most | 1.0 |
 
-## Containers: what runs
-| Container | Does | Built with | Module pages |
-|---|---|---|---|
+{Context drawing}
 
-## Who owns which data
+## Level 2: what runs and what passes
+State: {Proposed or Approved}, version {1.0} · Approved by: {the approver, by title, date, or: not yet}
+
+### Containers
+| No. | Container | Does | Must never | What prevents it | Built with | Runs since |
+|---|---|---|---|---|---|---|
+| C2 | Main application | Orders and returns | Open a file a customer sent | C3 opens it; C2 gets checked values only | {language, version} | 1.0 |
+
+### Parts
+| No. | Part | Question it answers | Goals | Runs in | Runs since | Page |
+|---|---|---|---|---|---|---|
+| 08 | Returns | May this come back, and what does the customer get? | G2 | C2 | planned | {link} |
+
+### Exchanges
+| No. | From → to | What passes, in which form | Kind | When it fails | Contract | Runs since |
+|---|---|---|---|---|---|---|
+| X3 | 08 Returns → 07 Orders | "Return accepted", JSON | Event, may arrive twice | Repeated for 24 hours, then an alert | {link} | planned |
+| X4 | 08 Returns → 07 Orders | Order number; back come date and amount paid | Call inside C2 | The return is refused, "try again later" | {link} | planned |
+
+{Container drawing}
+
+### Who owns which data
 | Data | Owner | Who else reads it, and how | Kept for |
 |---|---|---|---|
-| Order | 07 Orders | 08 Returns, through its API | 7 years |
+| Order | 07 Orders | 08 Returns, through X4 (planned) | 7 years |
 
 One owner for each row. Two parts that write the same data are a decision to be made, not a row.
 
-## Exchanges
-| From → to | What passes | Kind | When it fails | Described in |
-|---|---|---|---|---|
-| 08 Returns → 07 Orders | "Return accepted" | Event, may arrive twice | Repeated for 24 hours, then an alert | both module pages |
+### The main path, end to end
+| Step | Who or what | When it fails, and who sees it | Undone by |
+|---|---|---|---|
+| 3. The money goes back (planned) | 08 Returns, payment provider | "Refund pending", tried for 24 hours, then on the list of the accounts team | Cannot be undone, so it comes last |
 
-## Rules that hold everywhere
+### Where a stranger is stopped
+| Border | What is trusted | What stops an attack |
+|---|---|---|
+| A file a customer sends | Bytes only | Opened in C3, which has no way out and no access to orders |
+
+### Sizes it is built for
+| Need | Number | Source, or "assumed" |
+|---|---|---|
+| Orders on the busiest day | 2,000 | Sales report of {date} |
+
+### Rules that hold everywhere
 {login, access, errors, logging, time zones, money, languages: one line each, with a link to the decision}
 
-## Deployment
+### Deployment
 {where it runs, in which regions, how a change gets there; details in 8. Operations}
 
-## Weak points we know
+### Weak points we know
 | What | What it can do to us | What we plan |
 |---|---|---|
+
+Retired numbers: {C4 since 2.0.0, X7 since 2.1.0, or: none}
 ```
 
-Levels 1 and 2 of the C4 model are enough for most readers. How to draw them: the diagrams reference of the solution architect skill.
+- **Two levels, two states.** Each level has its own version, and an approval or a gate names the version of the level. The status
+  line on top speaks of the whole page: `Proposed` until both are approved, then `Approved`, and `Current` when the first row runs.
+- **"Runs since"** holds the version, or "planned". A new row on a running system is "planned" too: the page stays `Current`, and
+  the level it changes goes back to `Proposed` with a higher version until the row is approved.
+- **Exchanges** join parts, containers, outside systems or people. At level 1 they are named in words, at level 2 each gets a number.
+  An exchange stands on the page of each part it joins. One that all parts use, signing in for example, stands on the page of the
+  part that offers it, and the others name its number.
+- **Numbers of what was removed** go to the last line, so that nobody hands them out again.
 
 ## Module
 
@@ -54,6 +103,16 @@ Status: Current · Owner: {role} · Verified: {date} against {version}
 
 {What this part does for whom, in two sentences. What it leaves to others, with links to them.}
 
+## At a glance
+| | |
+|---|---|
+| Question it answers | May this come back, and what does the customer get? |
+| Goals | G2 |
+| Runs in | C2 |
+| Needs | 07 Orders |
+| Is needed by | 11 Accounts |
+| What proves that it works | A return without an order is refused; the same return twice pays once |
+
 ## What it does
 {Each behaviour as it works today, in the words of the person who uses it. One heading each, so that a link can point to it.}
 
@@ -62,13 +121,22 @@ Status: Current · Owner: {role} · Verified: {date} against {version}
 |---|---|---|
 | A return without an order number | "We cannot find this order", nothing is stored | ADR-009 |
 
+## What it must never do
+| Never | What prevents it: name in the code, test |
+|---|---|
+| Pay back more than was paid | `RefundLimit`, test `refund_above_paid_is_refused` |
+
 ## Data it owns
 | Data | Contains personal data | Kept for | Deleted how |
 |---|---|---|---|
 
+{Things and relations, when there are more than two: drawing or link to "Domain and contexts"}
+
 ## Exchanges
-| With | Gives / gets | When the other side fails |
-|---|---|---|
+| No. | With | Gives / gets | When the other side fails |
+|---|---|---|---|
+
+{Drawing of the inside of this part, when it has more than two or three pieces}
 
 ## States and rules
 {the life of its main object: state, what leads out of it, who may do it}
@@ -77,14 +145,56 @@ Status: Current · Owner: {role} · Verified: {date} against {version}
 | Setting or limit | Value | What happens beyond it |
 |---|---|---|
 
+## Planned
+| Step | What is built | What proves it | State, link |
+|---|---|---|---|
+| 08.2 | Returns of a part of an order | The rest of the order can still come back later | Approved, FID-014 |
+
 ## Known gaps
 {what users may expect and does not work, with a link to the ticket or roadmap row}
 
 ## More
-Code: {link} · API reference: {link} · Designs: {links} · Decisions: {links} · Runbook: {link}
+Code: {link} · Contract, API reference: {link} · Specification: {link} · Designs: {links} · Decisions: {links} · Runbook: {link}
 ```
 
-The page describes what runs. What is agreed and not built stands under a heading "Planned" with a link to its design.
+The page describes what runs, and "Planned" holds what is agreed and not built.
+
+**A part that is not built yet** has a short page from level 2 on: `Status: Proposed · Owner: Architect · Date: {date} · Version: 0.1`,
+the first paragraph, "At a glance", what it must never do with the guard that is planned, data and exchanges. It is approved
+together with level 2. Level 3 is its specification, a page beneath it with a status of its own; the steps of the specification then
+fill "Planned". The rest is written when it runs.
+
+## Target of a rebuilt system
+
+```markdown
+# Target: {what will be different}
+
+Status: Proposed · Owner: Architect · Date: {date} · Version: 0.1
+
+**Why:** {what today's system costs us, in numbers, with a link to the system overview; the goal}
+**What stays as it is:** {…}
+
+## What changes
+| Today | Target | Because |
+|---|---|---|
+
+{Levels 1 and 2 of the target: the tables of the system overview, with the rows that differ. Drawing.}
+
+## The way there
+| Step | What moves | Both run until | How the data is moved and compared | Way back, and until when | Done when | Done on |
+|---|---|---|---|---|---|---|
+
+**We stop or turn back when:** {result, written before the first step}
+
+## Approval
+| Level | State, version | Approved by |
+|---|---|---|
+| 1. Context | {Proposed or Approved, version 1.0; or: unchanged} | {the approver, by title, date, or: not yet} |
+| 2. Containers | {Proposed or Approved, version 1.0} | {the approver, by title, date, or: not yet} |
+```
+
+Each step can stay the last one for a while without harm. After the last step the status is `Reached on {date}`, and the page is a
+record. Of the two pages only the system overview is ever `Current`.
 
 ## Quality targets
 

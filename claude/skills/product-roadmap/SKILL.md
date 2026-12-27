@@ -82,5 +82,6 @@ finished work supports it; otherwise the order stands alone.
 - [ ] Versions in several languages hold the same rows.
 - [ ] Everything called "later" anywhere in the product's documents has a row.
 
-The pages the map links to, their places and templates, belong to `project-docs`. Bookkeeping of single tickets under a part belongs to `fid-lifecycle`; the map links to the epic and leaves the status of the
+The pages the map links to, their places and templates, belong to `project-docs`; what each level holds and how parts are found is
+in its `references/context-to-code.md`. Bookkeeping of single tickets under a part belongs to `fid-lifecycle`; the map links to the epic and leaves the status of the
 tickets to the tracker.

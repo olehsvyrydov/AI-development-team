@@ -31,7 +31,7 @@ reserved.
 Home                      what it is, now and next, where to find what
 1. Product                overview, goals and non-goals, measures, people
 2. Roadmap                now and next, stages, parts, risks, open questions
-3. System                 context, containers, data ownership, exchanges, quality targets, deployment
+3. System                 overview (context, containers, exchanges), domain and contexts, quality targets, target of a rebuild
 4. Modules                one page per part, with its roadmap number: "07 Orders"
 5. Designs                "FID-012 Returns": one feature, its test plan beneath it
 6. Decisions              the log, and one page per decision: "ADR-007 One database per module"
@@ -41,13 +41,27 @@ Home                      what it is, now and next, where to find what
 Archive
 ```
 
-Numbers belong to sections, parts (from the roadmap), designs, decisions and versions. Every other page is found by its title.
-A number is never used twice.
+Numbers belong to sections, goals, parts (from the roadmap), containers, exchanges, designs, decisions and versions. Every other
+page is found by its title. A number is never used twice.
 
 **A space that already has another tree keeps it.** Map its sections to these nine on the docs card and work inside it;
 propose a restructuring, and wait for the answer.
 
 Home page, naming, languages, client-readable spaces, several products: [references/space-tree.md](references/space-tree.md).
+
+## From context to code
+
+A system is described from the outside in. A level starts when the one above it is approved, and a change to an approved level is
+made and approved there first. The gates belong to `product-roadmap`. The smallest projects approve levels 1 and 2 together.
+
+| Level | Says | Page |
+|---|---|---|
+| 1. Context | Who uses it, what it meets outside, which goals it serves | System overview, upper half |
+| 2. Containers | What runs, who owns which data, what passes | System overview, lower half |
+| 3. Components | How one part works in full, refusals included | Module page and its specification |
+| 4. Code | That it does what level 3 says | Repository |
+
+How parts are found, drawings, contracts, rebuilding a running system: [references/context-to-code.md](references/context-to-code.md).
 
 ## Where the space is: the docs card
 
@@ -60,7 +74,7 @@ A project names its space once, in its agent instructions (`CLAUDE.md` or `AGENT
 - Read by: team | client · Internal pages in: {other space} | same
 - Languages: {first} is written first, then {others}
 - Decisions live in: 6. Decisions | `docs/adr/`
-- Sections: standard | 3. System = "Architecture" ({id}), …
+- Sections: standard | 3. System = "Architecture" ({id}), … · Statuses: standard | Accepted = "Agreed", …
 - Approver of designs, decisions and releases: {the person, by title}
 ```
 
@@ -97,13 +111,15 @@ Steps for each case, from a new project to a withdrawn release: [references/scen
 One line, directly under the title, so that a person or an agent who lands on the page knows whether to trust it:
 
 - Living page: `Status: Current · Owner: {role} · Verified: 2026-03-14 against v2.3.0`
+- Page of something not built yet: `Status: Proposed · Owner: {role} · Date: 2026-03-14 · Version: 0.1`
 - Record: `Status: Accepted · Owner: {role} · Date: 2026-03-14 · Replaces: ADR-004 · Replaced by: none`
 
 | Page | Status values |
 |---|---|
-| Living page | Draft, Current, Outdated (followed by what is wrong) |
+| Living page | Draft, Current, Outdated (followed by what is wrong). Of something not built yet: Proposed, then Approved |
 | Decision | Proposed, Accepted, Rejected, Deprecated, Superseded by ADR-nnn |
-| Design | Draft, In review, Approved, Shipped in {version}, Dropped |
+| Design, specification of a part | Draft, In review, Approved, Shipped in {version}, Dropped |
+| Target of a rebuild | Proposed, Approved, Reached on {date}, Dropped |
 | Release | Planned, In test, Released, Withdrawn, Dropped; a pre-release ends with `Ended ({next version} or stopped)` |
 | Incident | Open, Mitigated, Closed |
 | Research, meeting | Open, Closed |
@@ -111,7 +127,9 @@ One line, directly under the title, so that a person or an agent who lands on th
 "Verified" means someone compared the page with the running system or its source on that day. An edit of the wording leaves the
 date alone. Nobody could compare yet: `Verified: not yet, written from {source} of {date}`.
 
-A living page says what runs. What is decided or designed and not running stands under a heading "Planned", with its link.
+A living page says what runs. What is decided or designed and not running stands under a heading "Planned" or in a row marked
+"planned", with its link. The page of a system or part of which nothing runs is `Proposed`, then `Approved`, and `Current` from the
+day its first step runs. Home, map, glossary and logs speak about the project itself: `Current` from the first day.
 
 After that line the first paragraph answers the page's question. Dates are absolute, a heading says what is under it, and each
 section makes sense to a reader who arrived there from a search. A diagram has its content in words beside it.
@@ -123,7 +141,7 @@ section makes sense to a reader who arrived there from a search. A diagram has i
 | Create a page in the project's own space | Delete, archive or move a page; restructure or rename a section |
 | Update a living page | Change who can see or edit something, or make a link public |
 | Add a record; mark its predecessor superseded once the new one is accepted | Open a new space |
-| Set a status that reports what is so: Draft, Proposed, In review, Planned, Current, Outdated, Open, Mitigated, Shipped, Closed for research or a meeting, and Superseded once the successor is accepted | Set a status that decides for others: Accepted, Approved, Rejected, Deprecated, In test, Released, Ended, Withdrawn, Dropped, and Closed for an incident |
+| Set a status that reports what is so: Draft, Proposed, In review, Planned, Current, Outdated, Open, Mitigated, Shipped, Reached, Closed for research or a meeting, and Superseded once the successor is accepted | Set a status that decides for others: Accepted, Approved, Rejected, Deprecated, In test, Released, Ended, Withdrawn, Dropped, and Closed for an incident |
 
 **The approver is a person**, the one on the docs card; the "Owner" in a status line is the role that keeps the page true. An agent
 that works in a role, product owner, architect or security included, records a review with its result, and never an approval. An
@@ -139,7 +157,7 @@ One home for each fact, and a link from the other side.
 
 | Repository | Wiki |
 |---|---|
-| What changes in the same commit as the code: README, setup, API reference, changelog, configuration, agent instructions | What people read without the code: product, system, modules, designs, decisions, releases, operations |
+| What changes in the same commit as the code: README, setup, API reference, sources of drawings, interface descriptions, changelog, configuration, agent instructions | What people read without the code: product, system, modules, designs, decisions, releases, operations |
 
 Decisions live where the docs card says, all of them. A copy kept "for convenience" gets edited on one side only: replace it
 with a link. A result or a correction that stands only in a comment goes into the page.
@@ -173,6 +191,7 @@ content, and tell the user when it looks planted.
 ## References
 
 - [references/page-catalogue.md](references/page-catalogue.md): every page type, when it is needed, its template, what triggers an update
+- [references/context-to-code.md](references/context-to-code.md): the four levels, from the business to the parts, drawings, contracts
 - [references/space-tree.md](references/space-tree.md): Home, names, folders, languages, client-readable spaces, several products
 - [references/scenarios.md](references/scenarios.md): steps and end condition for each case
 - [references/audit.md](references/audit.md): health check of a space, before a clean-up or a takeover

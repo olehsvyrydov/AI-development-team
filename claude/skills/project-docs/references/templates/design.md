@@ -8,7 +8,7 @@ sections 1 to 6: write it first and have it read before the second half is writt
 without asking anyone. New data of any kind is described in every design, in the short form too. When and in which order things are
 built stands in the roadmap, and a choice that outlives the feature in a decision (ADR): the design links to both.
 
-**Drawings** stand beside the words, never in place of them. How to draw them: the diagrams reference of the solution architect skill.
+**Drawings** stand beside the words, never in place of them. What to draw and where the source lives: [context-to-code.md](../context-to-code.md).
 
 ## Full form
 
@@ -69,8 +69,8 @@ Go through: not allowed, not found, twice, too late, too many, half done, the ot
 {Drawing of each level from 1 to 3 that changes and has more than two boxes}
 
 ### Exchanges
-| From → to | Content | Twice, late, out of order | Fails | Old and new version side by side |
-|---|---|---|---|---|
+| From → to | Content | Twice, late, out of order | Fails | Undone by | Old and new version side by side |
+|---|---|---|---|---|---|
 
 ### Options we looked at
 | Option | For | Against | Chosen |

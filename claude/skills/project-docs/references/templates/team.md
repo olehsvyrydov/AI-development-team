@@ -77,10 +77,15 @@ Still there: {whom to ask, what to send}
 Status: Open | Closed · Owner: {role} · Date: {date} · For: {the decision that waited for it}
 
 **Answer:** {in two sentences, and how sure we are}
+**Question and pass mark, written before the first run:** {for a trial: which result means yes, which means no}
 **How we looked:** {sources, trials, numbers, what we did not look at}
+**Checked against:** {a second source that does not copy the first, or: only one source}
 **What we found:** {facts with their source, apart from what we conclude}
 **What follows:** {ADR, design, ticket, or nothing, and why}
 ```
+
+A rule that depends on data is tried on real data before it goes into a specification. The result is written down when it is "no" as
+well: it saves the next person the same trial.
 
 ## Sources
 

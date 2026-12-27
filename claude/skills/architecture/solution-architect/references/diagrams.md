@@ -139,9 +139,9 @@ C4Context
     System_Ext(payment, "Stripe", "Payment processing")
     System_Ext(shipping, "ShipStation", "Shipping")
 
-    Rel(customer, ecommerce, "Uses", "HTTPS")
-    Rel(ecommerce, payment, "Processes payments")
-    Rel(ecommerce, shipping, "Ships orders")
+    Rel(customer, ecommerce, "Searches, orders", "HTTPS")
+    Rel(ecommerce, payment, "Amount, order number", "HTTPS")
+    Rel(ecommerce, shipping, "Address, parcel size", "HTTPS")
 ```
 
 #### 7. Gantt Diagram
@@ -222,7 +222,7 @@ The C4 model provides a hierarchical approach to visualizing software architectu
 | 3 | Component | Developers | Internal structure | Medium |
 | 4 | Code | Developers | Classes, interfaces | Low |
 
-**Best Practice**: Most teams only need Levels 1 and 2. Use Level 3 for complex components. Level 4 is rarely needed (use IDE).
+**Best Practice**: Every system has levels 1 and 2. A part that is designed before it is built gets level 3. Level 4 is rarely drawn (use the IDE). When each level is approved, which page holds it and where the source of the drawing lives: `project-docs/references/context-to-code.md`.
 
 ### Level 1: System Context Diagram
 
@@ -242,10 +242,10 @@ C4Context
     System_Ext(email, "Email Service", "Sends transactional emails")
 
     Rel(customer, ecommerce, "Browses, purchases")
-    Rel(admin, ecommerce, "Manages")
-    Rel(ecommerce, payment, "Processes payments via")
-    Rel(ecommerce, shipping, "Ships orders via")
-    Rel(ecommerce, email, "Sends emails via")
+    Rel(admin, ecommerce, "Products, prices, order status")
+    Rel(ecommerce, payment, "Amount, order number", "HTTPS")
+    Rel(ecommerce, shipping, "Address, parcel size", "HTTPS")
+    Rel(ecommerce, email, "Address, text of the message", "HTTPS")
 ```
 
 ### Level 2: Container Diagram
@@ -273,17 +273,17 @@ C4Container
 
     System_Ext(payment, "Payment Gateway", "")
 
-    Rel(customer, spa, "Uses", "HTTPS")
-    Rel(customer, mobile, "Uses", "HTTPS")
-    Rel(spa, api, "Calls", "HTTPS/JSON")
-    Rel(api, catalog, "Routes to", "gRPC")
-    Rel(api, orders, "Routes to", "gRPC")
-    Rel(api, users, "Routes to", "gRPC")
-    Rel(orders, kafka, "Publishes events", "Kafka Protocol")
-    Rel(orders, payment, "Processes payment", "HTTPS")
-    Rel(catalog, elastic, "Searches", "HTTPS")
-    Rel(users, postgres, "Reads/Writes", "TCP")
-    Rel(orders, postgres, "Reads/Writes", "TCP")
+    Rel(customer, spa, "Searches, orders", "HTTPS")
+    Rel(customer, mobile, "Searches, orders", "HTTPS")
+    Rel(spa, api, "Search terms, orders", "HTTPS/JSON")
+    Rel(api, catalog, "Search terms", "gRPC")
+    Rel(api, orders, "Order to place or cancel", "gRPC")
+    Rel(api, users, "Sign-in, profile changes", "gRPC")
+    Rel(orders, kafka, "Order events, JSON", "Kafka Protocol")
+    Rel(orders, payment, "Amount, order number", "HTTPS")
+    Rel(catalog, elastic, "Search query, JSON", "HTTPS")
+    Rel(users, postgres, "Profiles", "SQL")
+    Rel(orders, postgres, "Orders", "SQL")
 ```
 
 ### Level 3: Component Diagram
@@ -307,14 +307,14 @@ C4Component
     ContainerQueue(kafka, "Kafka", "", "")
     System_Ext(payment, "Payment Gateway", "")
 
-    Rel(controller, service, "Uses")
-    Rel(service, saga, "Triggers")
-    Rel(service, validator, "Validates with")
-    Rel(service, repo, "Persists via")
-    Rel(saga, publisher, "Publishes events")
-    Rel(repo, postgres, "Reads/Writes")
-    Rel(publisher, kafka, "Sends to")
-    Rel(saga, payment, "Calls")
+    Rel(controller, service, "Order to place or cancel")
+    Rel(service, saga, "Accepted order")
+    Rel(service, validator, "Order to check")
+    Rel(service, repo, "Order to store or read")
+    Rel(saga, publisher, "Order paid, order cancelled")
+    Rel(repo, postgres, "Orders", "SQL")
+    Rel(publisher, kafka, "Order events, JSON")
+    Rel(saga, payment, "Amount, order number")
 ```
 
 ### Supplementary Diagrams
@@ -333,7 +333,8 @@ Beyond the four levels, C4 supports:
 2. **Add a key/legend**: Explain colors, shapes, line styles
 3. **Keep diagrams focused**: One responsibility per diagram
 4. **Update regularly**: Diagrams should match reality
-5. **Use tools**: Structurizr DSL, PlantUML, Mermaid for "diagrams as code"
+5. **Label every arrow** with what passes and how ("amount, order number", "HTTPS/JSON"); "uses" says nothing
+6. **Use tools**: Structurizr DSL, PlantUML, Mermaid for "diagrams as code"
 
 ---
 

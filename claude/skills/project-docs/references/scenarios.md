@@ -9,7 +9,8 @@ step marked **ask** waits for the user's answer.
 | [Take over a space](#take-over-a-space) | [New feature](#new-feature) | [Release](#release) | [An answer arrives](#an-answer-arrives) |
 | [Move the documents to a wiki](#move-the-documents-to-a-wiki) | [Decision](#decision) | [Withdrawn release](#withdrawn-release) | [A new source arrives](#a-new-source-arrives) |
 | [Project retired](#project-retired) | [Reversed decision](#reversed-decision) | [Feature shipped](#feature-shipped) | [Two writers at once](#two-writers-at-once) |
-| | [Part dropped](#part-dropped) | [Incident](#incident) | [The wiki cannot be reached](#the-wiki-cannot-be-reached) |
+| [Rebuild a system that runs](#rebuild-a-system-that-runs) | [Part dropped](#part-dropped) | [Incident](#incident) | [The wiki cannot be reached](#the-wiki-cannot-be-reached) |
+| | [System, level by level](#system-level-by-level) | | |
 
 ## Starting and taking over
 
@@ -44,6 +45,21 @@ the user has the list of open questions.
 
 **Ends when** every file on the list is accounted for and no fact is editable in two places.
 
+### Rebuild a system that runs
+
+1. Describe what runs today on the system overview, from the code and from the people who use it, status `Current`: levels 1 and 2,
+   and under "Weak points we know" what it costs, in numbers. A system that runs and was never described gets this step alone:
+   **ask** the approver to confirm its two levels.
+2. Write the target on a page of its own, with the way there and the result at which you stop. **Ask** for its approval, naming the
+   version: level 1 first where it changes, then level 2. Until then nothing is built.
+3. One step at a time. The specification or design of a part that changes is approved first (level 3). Moved data is compared on both
+   sides before the old side is switched off, and the way back has been tried.
+4. After each step the system overview and the module pages say what runs now, and the target page gets the date under "Done on".
+   Rows that come from the approved target are approved already: the level on the overview names the version of the target.
+5. What is no longer used: "Part dropped". After the last step the target is `Reached on {date}`.
+
+**Ends when** the system overview describes the target, the target page is a record, and nothing of the old system runs unnoticed.
+
 ### Project retired
 
 1. Write on Home, on top: retired, since when, why, what replaces it, who answers questions, where data and code went.
@@ -54,12 +70,33 @@ the user has the list of open questions.
 
 ## Building
 
+### System, level by level
+
+A new system. One that runs already is described as it is: "Rebuild a system that runs", step 1. What each level holds, and what to
+do when several levels were asked for in one go: [context-to-code.md](context-to-code.md).
+
+1. Level 1 on the system overview: the goals first, from the product overview or proposed there; the people, those included who
+   never sign in but whose data is kept; the outside systems. State `Proposed`. **Ask** for approval, naming the version, and wait
+   for the answer.
+2. Level 2: first the contexts, then parts, containers, data owners and exchanges. With a roadmap, a second person or a second part
+   also a short page for each part. **Ask** again; in the smallest projects this is one question for levels 1 and 2.
+3. Level 3, one part at a time in the order of the roadmap: its specification in full. **Ask** for each part. Without a roadmap:
+   a design for each feature, see "New feature".
+4. Level 4: code and tests. The first step runs: the page of the part and the system overview become `Current`, "Runs since" gets
+   the version, see "Feature shipped".
+5. An approved level turns out wrong: change that level and raise its version; it goes back to `Proposed`, a specification to
+   `In review`. **Ask** again, then go down. Work that rests on it waits.
+
+**Ends when** each level carries its approval, every goal leads to a part and every part to a goal, every exchange stands on the pages
+of the parts it joins, and every part runs or has a line that says when it comes.
+
 ### New part
 
 1. Take its number and name from the roadmap (`product-roadmap`); without a roadmap, the next free number under 4. Modules.
 2. Create its page from the module template. What is not built yet carries "Planned", with a link to its design.
-3. Update the system overview: the container, the data it owns, each exchange on **both** sides. With a roadmap this may touch what
-   was approved at a higher level, and then its gate goes back to pending (`product-roadmap`).
+3. Update the system overview: the container, the data it owns, each exchange on **both** sides, marked "planned" until they run. This
+   changes level 2, and level 1 when a new outside system comes with it: its state goes back to `Proposed`, with a roadmap its gate
+   to pending (`product-roadmap`). **Ask** for approval.
 
 **Ends when** the part has the same number and name on its page, in the roadmap and in the repository, and every exchange is
 described on both pages.
@@ -112,8 +149,11 @@ A fact in an old record turns out to have been wrong: leave the text, and add un
 ### Part dropped
 
 1. The roadmap row says dropped, when, why, and what replaced it.
-2. **Ask** before archiving the page. Until then its status line says `Outdated: dropped on {date}, see {link}`.
-3. Remove it from the system overview, and its exchanges from the pages of its neighbours.
+2. It has been running: **ask** for the last day, and for what happens to its data, with a list by role of who still uses it. After
+   the yes tell them the last day, move the data or write how long it is kept, and switch it off. **Ask** again before data is
+   deleted.
+3. **Ask** before archiving the page. Until then its status line says `Outdated: dropped on {date}, see {link}`.
+4. Remove it from the system overview, and its exchanges from the pages of its neighbours. Their numbers go to "Retired numbers".
 
 **Ends when** no living page counts on the part, and its number is marked as used.
 
