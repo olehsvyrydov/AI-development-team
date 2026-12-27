@@ -122,6 +122,8 @@ uvx bandit -q -r . -f txt
 | `ASYNC` | a blocking call inside `async def`, such as `time.sleep` or a synchronous request |
 | `E`, `F`, `PLE` | a bare `except`, an undefined name, an unused import |
 
+A project's `per-file-ignores` still apply; `--isolated` runs without its configuration.
+
 Without `--strict`, mypy checks the functions that have annotations: it finds an `Optional` value used without
 a check, also one that a dependency returns. For that it resolves the project's imports, so it runs on top of
 the project's environment like the test tools, or is told the interpreter:
