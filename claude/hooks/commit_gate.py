@@ -24,7 +24,7 @@ from typing import Iterator, NamedTuple
 LEDGER_FILE = ".workflow-state.json"
 ACTIVE_TICKET_FILE = Path(".aidevteam") / "state" / "active-ticket.json"
 MAX_FILE_BYTES = 1024 * 1024
-MAX_TOKENISED_COMMAND_CHARACTERS = 64 * 1024
+MAX_TOKENISED_COMMAND_CHARACTERS = 32 * 1024
 MAX_ENV_STRINGS = 10
 MAX_REASON_CHARACTERS = 2000
 MAX_PATH_CHARACTERS = 200

@@ -1756,8 +1756,8 @@ def test_a_command_at_the_size_cap_is_still_tokenised(commit_gate):
 
 
 LONG_TOKEN_BUILDERS = {
-    "unterminated": lambda characters: "git push '" + "a " * (characters // 2),
-    "balanced": lambda characters: "git commit -m \"" + "a" * characters + "\"",
+    "unterminated": lambda characters: "git push '🚀" + "a " * (characters // 2),
+    "balanced": lambda characters: "git commit -m \"🚀" + "a" * characters + "\"",
 }
 
 
@@ -1777,7 +1777,7 @@ def test_the_worst_single_token_just_under_the_cap_costs_a_bounded_multiple_of_a
 
     ratio = fastest_seconds(commit_gate, long_token) / fastest_seconds(commit_gate, many_tokens)
 
-    assert ratio < 10
+    assert ratio < 2.5
 
 
 ABOVE_CAP_SHAPES = {
