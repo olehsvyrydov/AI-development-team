@@ -59,8 +59,9 @@ jobs:
 
   # The commit gate hook runs on whatever python3 the user has, and its lexer
   # rests on parts of shlex that Python does not document. When shlex changes
-  # them the hook fails open, silently, so it is tested on the oldest and the
-  # newest Python it is meant for. Move the newest one with each Python release.
+  # them the hook misreads some commands or falls back to its word-order rule,
+  # and nobody is told, so it is tested on the oldest and the newest Python it
+  # is meant for. Move the newest one with each Python release.
   # Ubuntu 24.04 by name: the images after it offer no Python 3.9.
   hook:
     name: Commit gate hook on Python ${{ matrix.python }}
@@ -88,6 +89,7 @@ jobs:
 
       - name: Test the hook
         run: python -m pytest -q tests/test_commit_gate.py
+
   plugin-validate:
     name: claude plugin validate
     runs-on: ubuntu-latest
