@@ -65,7 +65,9 @@ Status: Current · Owner: Product owner · Verified: {date} with {role}
 |---|---|---|
 ```
 
-Parts, designs and roadmap rows name the goal they serve by its number. A goal without a measure is a wish: write the measure, or write `Open: how do we see this?`.
+Parts, designs and roadmap rows name the goal they serve by its number. A goal that is reached or dropped keeps its row, with the
+date and the reason: its number is not handed out again. A goal without a measure is a wish: write the measure, or write
+`Open: how do we see this?`.
 
 ## People and roles
 

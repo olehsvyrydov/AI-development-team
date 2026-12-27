@@ -159,6 +159,7 @@ SENTENCES = [
     ("references/page-catalogue.md", "points, \"Where a stranger is stopped\", security"),
     ("references/page-catalogue.md", "such an event counts in every size: the first personal data brings the data protection page"),
     ("references/space-tree.md", "so that nobody takes it for the approval"),
+    ("references/templates/product.md", "A goal that is reached or dropped keeps its row, with the date and the reason: its number is not handed out again."),
     ("references/templates/design.md", "and what undoes it when data in several parts changes"),
     ("../quality/verify/references/project-docs-design.md", "Its gate is `SPEC_APPROVED`, set after the approver's yes."),
     ("../quality/verify/references/project-docs-design.md", "and, when data in several parts changes, what undoes it"),
