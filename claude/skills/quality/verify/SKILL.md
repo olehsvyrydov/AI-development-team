@@ -86,7 +86,8 @@ The file-based markdown path (1–3) is the default; the Confluence/Jira path (4
 ## A design made from the `project-docs` template
 
 Look at the headings first, or at the bold labels of a short one. A document with "Why", "What it refuses, and what goes wrong"
-and "How we know it works" is a functional design from `project-docs`; its section numbers mean something else than those of CP1 and CP2. Audit it, for `/verify proposal` and
+and "How we know it works" is a functional design from `project-docs`. A specification of a part has no "Why"
+and is audited in the same way. Their section numbers mean something else than those of CP1 and CP2. Audit it, for `/verify proposal` and
 `/verify devdoc` alike, with `references/project-docs-design.md` in their place. The numbered checks below stay for documents made
 from the Feature Proposal and Dev Feature Document templates.
 

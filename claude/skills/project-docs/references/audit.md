@@ -30,6 +30,8 @@ says what was left out.
 | **Many records on one page** | Several headings `ADR-…` or several versions | Medium |
 | **Accepted without a person** | Accepted, Approved or Released without a title or a date | Medium |
 | **Only in a comment** | A result, approval or correction that the page does not show | Medium |
+| **Half an exchange** | The system overview names an exchange that one of the two module pages does not know; data with two owners or none; a part without a goal | Medium, High when personal data or money passes |
+| **A drawing nobody can change** | A picture without its source; arrows that do not say what passes; names or numbers that no page has | Medium |
 | **Copies of repository documents** | "Edit there and publish here again" | Medium |
 | **No sign of trust** | No status, no owner, "Verified" older than the last release that touched the subject | Medium |
 | **Lost pages** | No link leads to them; they hang directly under the space; an index names its pages without linking them | Medium |

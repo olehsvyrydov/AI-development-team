@@ -748,8 +748,8 @@ C4Context
   System(system, "System Name", "Brief description")
   System_Ext(external1, "External System 1", "Description")
 
-  Rel(user, system, "Uses")
-  Rel(system, external1, "Integrates with")
+  Rel(user, system, "What the user gives and gets", "HTTPS")
+  Rel(system, external1, "Order number, amount", "HTTPS/JSON")
 ```
 
 ### Container Diagram (C4 Level 2)
@@ -766,9 +766,9 @@ C4Container
     ContainerDb(db, "Database", "PostgreSQL", "Data storage")
   }
 
-  Rel(user, web, "Uses", "HTTPS")
-  Rel(web, api, "Calls", "HTTPS/JSON")
-  Rel(api, db, "Reads/Writes", "JDBC")
+  Rel(user, web, "Searches, orders", "HTTPS")
+  Rel(web, api, "Search words, order lines", "HTTPS/JSON")
+  Rel(api, db, "Orders, customers", "JDBC")
 ```
 
 ---

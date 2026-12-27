@@ -31,12 +31,14 @@ A project with one part keeps "Now and next" on Home and needs no map.
 
 | Page | Question it answers | Kind | Owner | From | Update when | Template |
 |---|---|---|---|---|---|---|
-| System overview | What runs, who uses it, what does it talk to, who owns which data? | L | Architect | S | A container, an outside system or a data owner changes | [templates/system.md](templates/system.md) |
-| Quality targets | How fast, how available, how safe must it be? | L | Architect | M | A target is set, measured or missed | same |
+| System overview | Who uses it, what runs, what does it talk to, who owns which data (levels 1 and 2)? | L | Architect | S | A person, a goal, a container, an outside system, an exchange or a data owner changes; a planned row starts to run | [templates/system.md](templates/system.md) |
+| Domain and contexts | Which areas does the business have, where does a word change its meaning, which things exist and how do they belong together? | L | Business analyst and architect | Level 2 of a system with more than one part, or one word with two meanings | A context or a thing appears, is split or changes its owner | [templates/domain.md](templates/domain.md) |
+| Target of a rebuilt system | Where do we want to go from what runs today, and by which steps? | R once reached | Architect | A running system is replaced or taken apart | A step is done; the target changes, then its approval is asked again | [templates/system.md](templates/system.md) |
+| Quality targets | How fast, how available, how safe must it be? | L | Architect | M | A target is set, measured or missed | [templates/system.md](templates/system.md) |
 | Security and data protection | What do we protect, from whom, how; which personal data do we hold? | L | Security | First login, personal data or outside input | Data, access or an outside party changes | [threat model](../../operations/secops/secops-engineer/references/report-templates.md), data table in [templates/system.md](templates/system.md) |
-| Module | What does this part do now, what does it own, what does it refuse? | L | Developer of the part | M | A feature that touches it ships | same |
-| Part specification | Every use case of this part, with refusals and test scenarios (level 3 of the roadmap, `SPEC_APPROVED`) | R once built | Architect | The product has a roadmap with gates | A new version is needed: its gate goes back, see `product-roadmap` | Sections 3 to 9 of the full design in [templates/design.md](templates/design.md), as "07 Orders: specification" beneath the module page, or a link to the repository |
-| Interface or API | How do I call it? | L | Developer | First outside caller | The contract changes | Generated reference in the repository; the page links to it |
+| Module | What does this part do now, what does it own, what does it refuse? | L | Developer of the part | M, or level 2 of a roadmap | A feature that touches it ships; before that, a level is approved | [templates/system.md](templates/system.md) |
+| Part specification | Every use case of this part, with refusals and test scenarios (level 3 of the roadmap, `SPEC_APPROVED`) | R once built | Architect | The product has a roadmap with gates | A new version is needed: its gate goes back, see `product-roadmap` | "Specification of a part" in [templates/design.md](templates/design.md): Sections 3 to 9, 11 and 12 of the full design and its steps, as "07 Orders: specification" beneath the module page, or a link to the repository |
+| Interface or API | How do I call it, and what does it refuse? | L | Developer | A second part or an outside caller uses it | The contract changes, in the same commit | A file in the repository, see "Contracts between parts" in [context-to-code.md](context-to-code.md); the page links to it |
 
 ## 5. Designs and 6. Decisions
 
@@ -84,7 +86,7 @@ A project with one part keeps "Now and next" on Home and needs no map.
 ## When a client reads the space
 
 These belong in the internal space of the docs card: risks, open questions among yourselves, agreements in People and roles, weak
-points, security, environments, runbooks, incidents, on-call, test results, and section 9 except the glossary, how-tos meant for
+points, "Where a stranger is stopped", security, environments, runbooks, incidents, on-call, test results, and section 9 except the glossary, how-tos meant for
 the client, and the notes of joint meetings. Links to tickets and code only where the client can open them.
 
 ## Older names
@@ -102,8 +104,9 @@ the client, and the notes of joint meetings. Links to tickets and code only wher
 ## Right-sizing
 
 - **One person, one application**: Home, Product overview with goals on the same page, System overview, Decision log, Glossary.
-  Five pages; open questions stand on Home until there are more than five of them. Everything else waits for its "From" event.
-- **A small team, several parts**: add the map, a page per part, designs, releases, one runbook, How we work.
+  Five pages; open questions stand on Home until there are more than five of them. Everything else waits for its "From" event, and
+  such an event counts in every size: the first personal data brings the data protection page.
+- **A small team, several parts**: add the map, domain and contexts, a page per part, designs, releases, one runbook, How we work.
 - **Clients, several teams or a regulator**: add data protection, quality targets, test plans, incidents and the approvals
   with titles and dates on designs, decisions and releases.
 
