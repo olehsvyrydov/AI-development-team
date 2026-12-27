@@ -60,9 +60,11 @@ Default preset is `solo` (light path for one developer); `small-team` adds code 
 `git push` and `gh pr create` while the active ticket has an unmet hard pre-implementation gate
 (ARCH_APPROVED, SECOPS_APPROVED, APPROVAL_GATE, and the three roadmap gates). Review and verification gates (CODE_REVIEWED,
 VERIFIED), soft gates, and everything in Cursor, Kiro and VS Code remain instructions. It is a
-guardrail against forgetting, not a security boundary: `bash -c`, `eval`, aliases, other
-commit-creating commands and editing the ledger bypass it, and a missing `python3`, a crash or a
-timeout lets the command through. When a block names a gate, run its owner; clearing the active
+guardrail against forgetting, not a security boundary: `bash -c`, `eval`, aliases, wrapper
+programs other than `env`, `sudo`, `doas`, `exec`, `command`, `builtin`, `nohup`, `nice`,
+`ionice`, `timeout`, `time`, `stdbuf`, `chronic` and `xargs`, other commit-creating commands and
+editing the ledger bypass it, and a missing `python3`, a crash or a timeout lets the command
+through. When a block names a gate, run its owner; clearing the active
 ticket or marking a gate passed is the user's decision, so ask before editing the ledger.
 
 ## Process skills — not optional extras

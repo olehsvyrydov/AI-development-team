@@ -56,6 +56,133 @@ GUARDED_COMMANDS = [
     "{ git push; }",
     "while git push; do :; done",
     "git commit -m \"$(cat <<'EOF'\nSubject\n\nBody line\nEOF\n)\"",
+    ">/dev/null git commit -m x",
+    "2>&1 git push",
+    "2>/dev/null git push",
+    "&>log git push",
+    ">>log git commit",
+    "<input git commit",
+    "1>out 2>&1 git push",
+    "A=1 >/dev/null git push",
+    "sudo >/dev/null git push",
+    "git --no-advice commit",
+    "git --no-lazy-fetch push",
+    "git --attr-source HEAD commit",
+    "git --attr-source=HEAD commit",
+    "git -C x --attr-source HEAD --unknown-flag push",
+    "env -S \"git commit\"",
+    "env --split-string=\"git push\"",
+    "env --split-string \"git push\"",
+    "env -S\"git commit\"",
+    "env -i -S \"A=1 git commit\"",
+    "env -S \"env -S 'git push'\"",
+    "doas git commit",
+    "doas -u root git commit",
+    "doas -C /etc/doas.conf git push",
+    "ionice -c3 git commit",
+    "ionice -c 3 -n 5 git push",
+    "ionice -t git push",
+    "chronic git commit",
+    "chronic -e git push",
+    "chronic -ev git push",
+    "cat <<'EOF'\ngit push\nEOF",
+    "git -C \"my dir\" commit -m don't",
+    "git -C 'my dir' push origin don't",
+    "git -c 'user.name=A B' commit -m don't",
+    "git --git-dir=\"my dir/.git\" commit -m don't",
+    "git --no-advice -C \"my dir\" push don't",
+    "gh -R \"owner/repo\" pr create --title don't",
+    "git >/dev/null commit",
+    "git 2>&1 push",
+    "gh 2>/dev/null pr create",
+    "git -C x >log commit -m x",
+    "git -C x 3<>f push",
+    "git --no-advice &>f commit",
+    "env -iu X git push",
+    "env -iC dir git push",
+    "env -iuX git push",
+    "env --split 'git push'",
+    "env --s 'git push'",
+    "env --split-s=\"git push\"",
+    "env --unset X git push",
+    "env --unset=X git push",
+    "env --un X git push",
+    "env --chdir d git push",
+    "env --ch d git push",
+    "sudo -iu root git push",
+    "doas -nu root git push",
+    "doas -a style git push",
+    "doas -su root git push",
+    "doas -C conf -u root git push",
+    "ionice -c3 -t git push",
+    "git commit -m 'a;b'",
+    "doas git commit -m don't",
+    ">/dev/null git commit -m don't",
+    "2>&1 git push don't",
+    "ionice -c3 git commit -m don't",
+    "chronic git push don't",
+    "timeout 5 git push don't",
+    "nice -n 5 git push don't",
+    "stdbuf -oL git push don't",
+    "builtin git push don't",
+    "env -S 'git push' don't",
+    "env -S\"git push\" don't",
+    "git >/dev/null commit -m don't",
+    "git 2>&1 push don't",
+    "gh 2>/dev/null pr create --title don't",
+    "sudo --us root git commit",
+    "sudo --user=root git commit",
+    "timeout --sig KILL 5 git push",
+    "timeout --kill-a 3 5 git push",
+    "nice --adj 5 git commit",
+    "stdbuf --out L git commit",
+    "time --out f git commit",
+    "xargs --max-a 1 git push",
+    "ionice --classd 5 git push",
+    "env --uns X git push",
+    "git -C '>' commit",
+    "gh -R \"<\" pr create",
+    "git -C '2>&1' push",
+    "git -C \">\" push origin",
+    "timeout 60 >/tmp/log git push",
+    "nice -n 10 >/dev/null git commit",
+    "sudo -u 1000 >/dev/null git commit",
+    "git -C 2 >f commit",
+    "git push 2>&1",
+    "env - git commit",
+    "env -i - git commit",
+    "env - -i git push",
+    "git -C ';' commit",
+    "git -C '&&' push",
+    "gh -R '|' pr create",
+    "git -C \"||\" push",
+    "git -C '(' commit",
+    "git -C '&' push",
+    "git -C \";\" commit; ls",
+    "timeout -- 5 git push",
+    "env -- git commit",
+    "echo a;>/dev/null git commit -m x",
+    "cd x&&>/dev/null git push",
+    "(>/dev/null git commit -m x)",
+    "true||>/dev/null git push",
+    "echo $(>/dev/null git push)",
+    "echo x|>o git push",
+    "echo x|&>o git push",
+    "echo `>/dev/null git push`",
+    "echo a;<in git commit",
+    "echo a;2>&1 git push",
+    "echo a&&2>/dev/null git push",
+    "echo a&&(>/dev/null git push)",
+    "env -S \"-i git push\"",
+    "env -S \"-u X git push\"",
+    "env -S\"-C /tmp git commit\"",
+    "env -S \"--\" git push",
+    "env -S \"-S 'git push'\"",
+    "xargs --process-slot-var SLOT git push",
+    "git commit -m -h",
+    "git commit -m x",
+    "git push origin -h",
+    "/usr/bin/git commit",
 ]
 
 UNGUARDED_COMMANDS = [
@@ -74,6 +201,56 @@ UNGUARDED_COMMANDS = [
     "echo \"run git push later\"",
     "echo git push",
     "cat commit.md",
+    "git --no-pager log",
+    "git -C x diff",
+    "git --attr-source HEAD status",
+    "git --no-advice status",
+    "ls > git",
+    "cat file | grep git",
+    "echo hi >/dev/null",
+    "2>&1 git status",
+    ">/dev/null git log --grep commit",
+    "env -S \"echo git commit\"",
+    "env -S \"git status\"",
+    "doas ls",
+    "ionice -c3 ls",
+    "chronic ls",
+    "git -C \"my dir\" status -m don't",
+    "echo x > commit",
+    "git log --grep commit",
+    "git status >/dev/null",
+    "git >/dev/null status",
+    "git 2>&1 log --grep push",
+    "env -iu git push",
+    "ionice -c2 -p 1 git push",
+    "ionice -P 1 git push",
+    "ionice --pid 1 git push",
+    "ionice -tp 1 git push",
+    "ionice -u 1000 git push",
+    "ionice --pi 1 git push",
+    "sudo --ch x git push",
+    "git -C '>' status",
+    "git commit-graph write",
+    "git -C '>' log --grep commit",
+    "echo 'a; git push'",
+    "echo \"x && git commit\"",
+    "echo ';' git commit",
+    "echo '&&' git push",
+    "echo '|' git push",
+    "git -C ';' status",
+    "git --help commit",
+    "git -h commit",
+    "git --version",
+    "git -C x --help push",
+    "git --no-pager --help commit",
+    "echo a;>/dev/null git status",
+    "echo a&&>/dev/null echo git push",
+    "git commit -h",
+    "git commit --help",
+    "git push --help",
+    "git push -h",
+    "git -C x commit -h",
+    "git --no-pager push --help",
 ]
 
 DOCUMENTED_LIMITS_NOT_GUARDED = [
@@ -89,6 +266,8 @@ DOCUMENTED_LIMITS_NOT_GUARDED = [
     "git commit-tree HEAD^{tree}",
     "gh api -X POST repos/owner/repo/pulls",
     "echo \"$(git push)\"",
+    "watch git commit",
+    "unknown-wrapper git push",
 ]
 
 
@@ -111,98 +290,260 @@ def test_heredoc_body_text_that_looks_like_a_commit_is_guarded(commit_gate):
     assert commit_gate.is_guarded_command("cat <<EOF\ngit commit\nEOF")
 
 
+def test_quoted_heredoc_body_text_that_looks_like_a_push_is_guarded(commit_gate):
+    assert commit_gate.is_guarded_command("cat <<'EOF'\ngit push\nEOF")
+    assert commit_gate.is_guarded_command("cat <<\"EOF\"\ngit push\nEOF")
+    assert commit_gate.is_guarded_command("cat <<-EOF\n\tgit push\nEOF")
+
+
 @pytest.mark.parametrize(
-    "command",
+    "command, expected",
     [
-        "git commit -m \"unterminated",
-        "echo 'unterminated; gh pr create",
-        "git push origin \\",
-        "cd x && git push \"unterminated",
-        "(git commit -m 'unterminated",
-        "/usr/bin/git -C x commit -m \"unterminated",
-        "GIT_DIR=.git git push \"unterminated",
-        "sudo git push \"unterminated",
-        "gh -R owner/repo pr create --title \"unterminated",
-        "echo a\ngit commit \"unterminated",
+        ("2>&1 git push", [["git", "push"]]),
+        (">/dev/null git commit", [["git", "commit"]]),
+        ("git >/dev/null commit", [["git", "commit"]]),
+        ("git 2>&1 push", [["git", "push"]]),
+        ("git commit 3<>f", [["git", "commit"]]),
+        ("git &>f commit", [["git", "commit"]]),
+        ("git >> f commit", [["git", "commit"]]),
+        ("git <<< word push", [["git", "push"]]),
+        ("ls > git", [["ls"]]),
+        ("git -C 2 >f commit", [["git", "-C", "2", "commit"]]),
+        ("echo 2 > f", [["echo", "2"]]),
+        ("echo 2>f", [["echo"]]),
+        ("echo \"2\">f", [["echo", "2"]]),
+        ("git -C '>' commit", [["git", "-C", ">", "commit"]]),
+        ("git -C \"<\" commit", [["git", "-C", "<", "commit"]]),
+        ("echo a\\>b", [["echo", "a>b"]]),
+        ("echo x > commit", [["echo", "x"]]),
     ],
 )
-def test_unparseable_commands_fall_back_to_a_text_match(commit_gate, command):
+def test_redirections_and_their_targets_are_removed_from_every_segment(
+    commit_gate, command, expected
+):
+    assert commit_gate.command_segments(command) == expected
+
+
+UNPARSEABLE_GUARDED_COMMANDS = [
+    "git commit -m \"unterminated",
+    "echo 'unterminated; gh pr create",
+    "git push origin \\",
+    "cd x && git push \"unterminated",
+    "(git commit -m 'unterminated",
+    "/usr/bin/git -C x commit -m \"unterminated",
+    "GIT_DIR=.git git push \"unterminated",
+    "sudo git push \"unterminated",
+    "gh -R owner/repo pr create --title \"unterminated",
+    "echo a\ngit commit \"unterminated",
+    "A=b C=d git push \"unterminated",
+    "git -C \"my dir\" commit -m don't",
+    "git -C \"a\" -C \"b\" commit -m don't",
+    "git -c 'k=v w' push don't",
+    "if git commit -F - <<EOF\nit's\nEOF\nthen echo ok; fi",
+    "! git push origin main 'x",
+    "do git push; done 'x",
+    "GIT_AUTHOR_NAME='Jane Doe' git commit -F - <<EOF\nit's done\nEOF",
+    "TZ=UTC GIT_X=\"a b\" git commit 'x",
+    "git -C a\\ b commit 'x",
+    "git -C \"a;b\" commit -m don't",
+    "doas git commit -m don't",
+    ">/dev/null git commit -m don't",
+    "timeout 5 git push don't",
+    "env -S 'git push' don't",
+    "gh 2>/dev/null pr create --title don't",
+    "echo \"git push later\" don't",
+    "gh pr create 'x",
+    "gh --repo x pr new 'y",
+]
+
+
+def assert_cannot_be_tokenised(commit_gate, command):
+    with pytest.raises(ValueError):
+        commit_gate.joined_command_segments(commit_gate.join_continuations(command))
+
+
+def made_unterminated(commit_gate, command):
+    for closing in (command[-1], "'", '"'):
+        candidate = command[:-1] + closing
+        try:
+            commit_gate.joined_command_segments(commit_gate.join_continuations(candidate))
+        except ValueError:
+            return candidate
+    pytest.fail("could not make the command untokenisable")
+
+
+@pytest.mark.parametrize("command", UNPARSEABLE_GUARDED_COMMANDS)
+def test_every_unparseable_guarded_command_really_cannot_be_tokenised(commit_gate, command):
+    assert_cannot_be_tokenised(commit_gate, command)
+
+
+@pytest.mark.parametrize("command", UNPARSEABLE_GUARDED_COMMANDS)
+def test_a_command_that_cannot_be_tokenised_is_guarded_when_it_mentions_a_guarded_verb(
+    commit_gate, command
+):
     assert commit_gate.is_guarded_command(command)
 
 
 @pytest.mark.parametrize(
     "command",
     [
-        "git log --grep push \"unterminated",
         "git commit-tree HEAD^{tree} \"unterminated",
-        "echo git push \"unterminated",
-        "echo \"unterminated git push",
-        "git status && echo commit \"unterminated",
-        "gh pr view create \"unterminated",
+        "echo \"unterminated git status",
+        "echo 'unterminated gh pr view",
+        "git log --grep \"unterminated",
         "mygit push \"unterminated",
+        "git-commit-lint 'x",
+        "gitk --all commit-graph 'x",
+        "npm run git-commit-lint 'x",
+        "push git commit-graph 'x",
+        "commit git 'x",
+        "gh pr view 'x",
+        "gh create pr 'x",
+        "git_push 'x",
     ],
 )
-def test_the_text_fallback_only_matches_a_guarded_command_at_the_start_of_a_command(
+def test_the_text_fallback_requires_the_words_in_order_and_not_inside_longer_words(
     commit_gate, command
 ):
     assert not commit_gate.is_guarded_command(command)
-
-
-def test_an_assignment_prefixed_push_in_an_unparseable_command_is_guarded(commit_gate):
-    assert commit_gate.is_guarded_command("A=b C=d git push \"unterminated")
-    assert commit_gate.is_guarded_command("A=b=c=d git push \"unterminated")
 
 
 TIMING_FLOOR_SECONDS = 1e-3
 TIMING_RUNS = 5
 
 
-def fastest_seconds(commit_gate, command):
+def repeated_commands_within_the_cap(commit_gate, repeated, prefix="", suffix="", shrink=16):
+    large_count = (commit_gate.MAX_TOKENISED_COMMAND_CHARACTERS - len(prefix) - len(suffix)) // len(
+        repeated
+    )
+    small_count = large_count // shrink
+    return (
+        prefix + repeated * small_count + suffix,
+        prefix + repeated * large_count + suffix,
+    )
+
+
+def fastest_call_seconds(function, argument):
     best = float("inf")
     gc.disable()
     try:
         for _ in range(TIMING_RUNS):
             start = time.perf_counter()
-            commit_gate.is_guarded_command(command)
+            function(argument)
             best = min(best, time.perf_counter() - start)
     finally:
         gc.enable()
     return max(best, TIMING_FLOOR_SECONDS)
 
 
-@pytest.mark.parametrize(
-    "tail",
-    [
-        "git x '",
-        "git -C a -C b -C c x '",
-        "sudo env time command exec nohup xargs git x '",
-        "git --a --b --c --d x '",
-        "git --git-dir x --git-dir y --git-dir z x '",
-        "gh -R a -R b -R c pr view '",
-    ],
-)
-def test_the_text_fallback_does_not_backtrack_exponentially_on_repeated_words(commit_gate, tail):
-    for prefix in ("A=b=c=d=e ", "git ", "git -C a ", "sudo ", "-x ", "; ", "x=y "):
-        small = fastest_seconds(commit_gate, prefix * 10 + tail)
-        large = fastest_seconds(commit_gate, prefix * 40 + tail)
-        assert large / small < 1000, (prefix, tail)
+def fastest_seconds(commit_gate, command):
+    return fastest_call_seconds(commit_gate.is_guarded_command, command)
 
 
-def test_the_text_fallback_does_not_backtrack_exponentially_on_value_taking_git_options(
-    commit_gate,
+FALLBACK_REPEATED_INPUTS = [
+    ">&",
+    "git ",
+    "gh pr ",
+    "git x ",
+    "commit-graph ",
+    "-C \"a\" ",
+    "-C \"a;",
+    "--x=\"a;",
+    "git -C 'a;",
+    "git -C \"a\n",
+    "sudo git -C \"a;",
+    "sudo >\"a;git ",
+    "git >a ",
+]
+
+
+@pytest.mark.parametrize("repeated", FALLBACK_REPEATED_INPUTS)
+def test_the_text_fallback_cost_does_not_grow_quadratically_with_repeated_input(
+    commit_gate, repeated
 ):
-    small = fastest_seconds(commit_gate, "git " + "--git-dir " * 10 + "x '")
-    large = fastest_seconds(commit_gate, "git " + "--git-dir " * 40 + "x '")
+    small_command, large_command = repeated_commands_within_the_cap(
+        commit_gate, repeated, prefix="git ", suffix="'"
+    )
+    small_command = made_unterminated(commit_gate, small_command)
+    large_command = made_unterminated(commit_gate, large_command)
+    assert len(large_command) <= commit_gate.MAX_TOKENISED_COMMAND_CHARACTERS
 
-    assert large / small < 1000
+    small = fastest_seconds(commit_gate, small_command)
+    large = fastest_seconds(commit_gate, large_command)
+
+    assert large / small < 64
 
 
-@pytest.mark.parametrize("prefix", [";", "A=;", "(", "\n", "a=b ", "x/ "])
+FALLBACK_SEPARATOR_PREFIXES = [";", "A=;", "(", "\n", "a=b ", "x/ "]
+
+
+@pytest.mark.parametrize("prefix", FALLBACK_SEPARATOR_PREFIXES)
 def test_the_text_fallback_cost_does_not_grow_quadratically_with_separators(commit_gate, prefix):
-    small = fastest_seconds(commit_gate, prefix * 5000 + "git x '")
-    large = fastest_seconds(commit_gate, prefix * 20000 + "git x '")
+    small_command, large_command = repeated_commands_within_the_cap(
+        commit_gate, prefix, suffix="git x '"
+    )
+    small_command = made_unterminated(commit_gate, small_command)
+    large_command = made_unterminated(commit_gate, large_command)
+    assert len(large_command) <= commit_gate.MAX_TOKENISED_COMMAND_CHARACTERS
 
-    assert large / small < 10
+    small = fastest_seconds(commit_gate, small_command)
+    large = fastest_seconds(commit_gate, large_command)
+
+    assert large / small < 64
+
+
+def assert_linear_in_length(commit_gate, small_text, large_text, limit):
+    small = fastest_call_seconds(commit_gate.mentions_guarded_command, small_text)
+    large = fastest_call_seconds(commit_gate.mentions_guarded_command, large_text)
+
+    assert large / small < limit
+
+
+MANY_MATCH_SHAPES = {
+    "git ": ("git ", "git "),
+    "git x ": ("git ", "git x "),
+    "gh pr ": ("git ", "gh pr "),
+    "git -C 'a;": ("git ", "git -C 'a;"),
+    "sudo git -C \"a;": ("git ", "sudo git -C \"a;"),
+    "sudo >\"a;git ": ("git ", "sudo >\"a;git "),
+    "git >a ": ("git ", "git >a "),
+    "commit without git": ("", "commit "),
+    "push without git": ("", "push "),
+    "create after gh without pr": ("gh ", "create "),
+    "new after gh without pr": ("gh ", "new "),
+    "pr new without gh": ("git ", "pr new "),
+}
+
+
+@pytest.mark.parametrize("shape", sorted(MANY_MATCH_SHAPES))
+def test_the_word_order_rule_alone_costs_time_linear_in_the_length_of_many_match_input(
+    commit_gate, shape
+):
+    prefix, repeated = MANY_MATCH_SHAPES[shape]
+    small_text = prefix + repeated * (50_000 // len(repeated)) + "'"
+    large_text = prefix + repeated * (400_000 // len(repeated)) + "'"
+
+    assert_linear_in_length(commit_gate, small_text, large_text, 20)
+
+
+def test_the_size_cap_counts_the_command_after_continuations_are_joined(commit_gate, monkeypatch):
+    prefix = "echo 'git commit' "
+    filler = "x" * (commit_gate.MAX_TOKENISED_COMMAND_CHARACTERS - len(prefix))
+    chunks = [filler[start:start + 10] for start in range(0, len(filler), 10)]
+    command = prefix + "\\\n".join(chunks)
+    assert len(command) > commit_gate.MAX_TOKENISED_COMMAND_CHARACTERS
+    assert len(commit_gate.join_continuations(command)) == commit_gate.MAX_TOKENISED_COMMAND_CHARACTERS
+    tokenised = []
+    real = commit_gate.joined_command_segments
+
+    def spy(text):
+        tokenised.append(text)
+        return real(text)
+
+    monkeypatch.setattr(commit_gate, "joined_command_segments", spy)
+
+    assert not commit_gate.is_guarded_command(command)
+    assert len(tokenised) == 1
 
 
 @pytest.mark.parametrize(
@@ -239,7 +580,17 @@ def test_elif_process_substitution_and_hash_inside_words_do_not_hide_a_guarded_c
     assert commit_gate.is_guarded_command(command)
 
 
-@pytest.mark.parametrize("command", ["ls -la", "cat notes.txt", "pwd", "python3 -m pytest"])
+@pytest.mark.parametrize(
+    "command",
+    [
+        "ls -la",
+        "cat notes.txt",
+        "pwd",
+        "python3 -m pytest",
+        "cat > notes.md <<'EOF'\nright high though\nEOF",
+        "echo github gh_x git-x x-gh",
+    ],
+)
 def test_a_command_naming_neither_git_nor_gh_is_decided_without_tokenising(
     commit_gate, monkeypatch, command
 ):
@@ -645,15 +996,15 @@ def test_a_payload_the_json_parser_cannot_nest_deeply_enough_for_is_unusable(
         commit_gate.parse_payload(b"{}")
 
 
-@pytest.mark.parametrize("ticket", [1, True, ["TCK-001"], {"id": "TCK-001"}])
-def test_an_active_ticket_that_is_neither_a_string_nor_null_blocks(commit_gate, project, ticket):
+@pytest.mark.parametrize("ticket", [1, True, ["TCK-001"], {"id": "TCK-001"}, ""])
+def test_an_active_ticket_that_is_neither_a_non_empty_string_nor_null_blocks(commit_gate, project, ticket):
     project.set_ledger({})
     project.set_pointer({"ticket": ticket})
 
     reason = commit_gate.blocking_reason(project.root)
 
     assert str(project.pointer_path) in reason
-    assert "'ticket' must be a string or null" in reason
+    assert "'ticket' must be a non-empty string or null" in reason
 
 
 def test_an_active_ticket_file_without_a_ticket_field_blocks(commit_gate, project):
@@ -663,7 +1014,7 @@ def test_an_active_ticket_file_without_a_ticket_field_blocks(commit_gate, projec
     reason = commit_gate.blocking_reason(project.root)
 
     assert str(project.pointer_path) in reason
-    assert "'ticket' must be a string or null" in reason
+    assert "'ticket' must be a non-empty string or null" in reason
 
 
 def test_a_ledger_ticket_entry_that_is_not_an_object_blocks(commit_gate, project):
@@ -745,7 +1096,7 @@ def test_the_reason_never_echoes_titles_notes_or_skip_reasons(commit_gate, proje
         assert leaked not in reason
 
 
-@pytest.mark.parametrize("ticket_id", ["TCK 001", "x" * 65, "TCK/001", "TCK\n001", "", "tck;rm"])
+@pytest.mark.parametrize("ticket_id", ["TCK 001", "x" * 65, "TCK/001", "TCK\n001", "tck;rm"])
 def test_an_invalid_ticket_id_is_not_echoed(commit_gate, project, ticket_id):
     project.activate(ticket_id, ticket_with(
         {"SECOPS_APPROVED": required()}, {"SECOPS_APPROVED": "pending"}))
@@ -813,6 +1164,64 @@ def test_a_malformed_file_reason_is_capped_even_under_a_very_long_path(commit_ga
     reason = commit_gate.blocking_reason(deep)
 
     assert 0 < len(reason) <= 2000
+
+
+def test_the_user_decision_footer_survives_a_very_long_path_in_a_malformed_file_reason(
+    commit_gate, tmp_path
+):
+    deep = tmp_path.joinpath(*["d" * 200] * 10)
+    deep.mkdir(parents=True)
+    Project(deep).set_pointer(b"{broken")
+
+    reason = commit_gate.blocking_reason(deep)
+
+    assert len(reason) <= commit_gate.MAX_REASON_CHARACTERS
+    assert reason.endswith(commit_gate.USER_DECISION)
+    assert reason.startswith("Blocked:")
+    assert "invalid JSON" in reason
+    assert "..." in reason
+
+
+def test_the_gate_list_and_clear_instruction_survive_a_very_long_root_path(
+    commit_gate, tmp_path
+):
+    deep = tmp_path.joinpath(*["d" * 200] * 10)
+    deep.mkdir(parents=True)
+    Project(deep).activate("TCK-001", ticket_with(
+        {"SECOPS_APPROVED": required()}, {"SECOPS_APPROVED": "pending"}))
+
+    reason = commit_gate.blocking_reason(deep)
+
+    assert len(reason) <= commit_gate.MAX_REASON_CHARACTERS
+    assert "SECOPS_APPROVED required — run /secops" in reason
+    assert "To clear:" in reason
+    assert "TCK-001" in reason
+    assert reason.endswith(commit_gate.USER_DECISION)
+
+
+@pytest.mark.parametrize("missing", ["ledger", "ticket"])
+def test_missing_ledger_and_missing_ticket_reasons_fit_under_a_very_long_root_path(
+    commit_gate, tmp_path, missing
+):
+    deep = tmp_path.joinpath(*["d" * 200] * 10)
+    deep.mkdir(parents=True)
+    project = Project(deep)
+    project.set_pointer({"ticket": "TCK-001"})
+    if missing == "ticket":
+        project.set_ledger({})
+
+    reason = commit_gate.blocking_reason(deep)
+
+    assert len(reason) <= commit_gate.MAX_REASON_CHARACTERS
+    assert reason.endswith(commit_gate.USER_DECISION)
+
+
+def test_a_reason_within_the_cap_is_returned_unchanged(commit_gate, blocked_project):
+    untruncated = commit_gate.check(blocked_project.root)
+
+    assert commit_gate.blocking_reason(blocked_project.root) == untruncated
+    assert str(blocked_project.ledger_path) in untruncated
+    assert str(blocked_project.pointer_path) in untruncated
 
 
 def test_the_ledger_root_is_the_git_top_level_of_the_session_directory(
@@ -1054,3 +1463,194 @@ def test_the_hook_falls_back_to_the_process_directory_when_the_payload_has_no_cw
     result = run_hook(payload, cwd=blocked_repository.root)
 
     assert json.loads(result.stdout)["hookSpecificOutput"]["permissionDecision"] == "deny"
+
+
+@pytest.mark.parametrize(
+    "command, expected",
+    [
+        ("git -C ';' commit", [["git", "-C", ";", "commit"]]),
+        ("echo '&&' x || ls", [["echo", "&&", "x"], ["ls"]]),
+        ("echo \"|\" x | ls", [["echo", "|", "x"], ["ls"]]),
+        ("echo a; echo b", [["echo", "a"], ["echo", "b"]]),
+        ("echo a\\;b", [["echo", "a;b"]]),
+    ],
+)
+def test_a_quoted_or_escaped_separator_is_an_argument_and_an_unquoted_one_splits(
+    commit_gate, command, expected
+):
+    assert commit_gate.command_segments(command) == expected
+
+
+@pytest.mark.parametrize(
+    "command, expected",
+    [
+        ("echo a;>/dev/null git commit", [["echo", "a"], ["git", "commit"]]),
+        ("cd x&&>/dev/null git push", [["cd", "x"], ["git", "push"]]),
+        ("(>/dev/null git commit)", [[], ["git", "commit"], []]),
+        ("true||>/dev/null git push", [["true"], ["git", "push"]]),
+        ("echo x|>o git push", [["echo", "x"], ["git", "push"]]),
+        ("echo x|&>o git push", [["echo", "x"], ["git", "push"]]),
+        ("echo a;;>f ls", [["echo", "a"], [], ["ls"]]),
+        ("ls 2>&1|git push", [["ls"], ["git", "push"]]),
+        ("echo a&&2>&1 git push", [["echo", "a"], ["git", "push"]]),
+    ],
+)
+def test_a_separator_written_against_a_redirection_is_split_into_both_operators(
+    commit_gate, command, expected
+):
+    segments = commit_gate.command_segments(command)
+
+    assert [segment for segment in segments if segment] == [e for e in expected if e]
+
+
+WRAPPER_PREFIX_WORDS = {
+    "env -S ''": ["env", "-S", ""],
+    "sudo": ["sudo"],
+    "env -S 'sudo '": ["env", "-S", "sudo "],
+    "nice -n 1": ["nice", "-n", "1"],
+    "timeout 1": ["timeout", "1"],
+}
+
+
+@pytest.mark.parametrize("prefix", sorted(WRAPPER_PREFIX_WORDS))
+def test_program_words_cost_does_not_grow_quadratically_with_repeated_wrapper_prefixes(
+    commit_gate, prefix
+):
+    unit = WRAPPER_PREFIX_WORDS[prefix]
+    large_count = 20_000
+    small_command = unit * (large_count // 32) + ["git", "push"]
+    large_command = unit * large_count + ["git", "push"]
+    best = {}
+    for name, words in (("small", small_command), ("large", large_command)):
+        gc.disable()
+        try:
+            runs = []
+            for _ in range(TIMING_RUNS):
+                start = time.perf_counter()
+                commit_gate.program_words(words)
+                runs.append(time.perf_counter() - start)
+        finally:
+            gc.enable()
+        best[name] = max(min(runs), TIMING_FLOOR_SECONDS)
+
+    assert best["large"] / best["small"] < 80
+
+
+@pytest.mark.parametrize(
+    "repeated", [">x ", "2>&1 ", "sudo ", "nice -n 1 ", "timeout 1 ", "env -S 'sudo ' "]
+)
+def test_the_whole_hook_cost_below_the_cap_does_not_grow_quadratically_with_repeated_prefixes(
+    commit_gate, repeated
+):
+    small_command, large_command = repeated_commands_within_the_cap(
+        commit_gate, repeated, suffix="git push"
+    )
+    assert len(large_command) <= commit_gate.MAX_TOKENISED_COMMAND_CHARACTERS
+
+    small = fastest_seconds(commit_gate, small_command)
+    large = fastest_seconds(commit_gate, large_command)
+
+    assert large / small < 40
+
+
+def long_value_options(wrapper, commit_gate):
+    options = commit_gate.WRAPPER_OPTIONS_WITH_VALUE[wrapper] | commit_gate.PROCESS_SELECTING_OPTIONS.get(
+        wrapper, frozenset()
+    )
+    return sorted(option for option in options if option.startswith("--"))
+
+
+def test_every_long_value_option_of_a_wrapper_is_known_to_the_prefix_table(commit_gate):
+    for wrapper in commit_gate.WRAPPER_OPTIONS_WITH_VALUE:
+        for option in long_value_options(wrapper, commit_gate):
+            assert option in commit_gate.WRAPPER_LONG_OPTIONS[wrapper], (wrapper, option)
+
+
+def test_every_long_value_option_can_be_abbreviated_to_its_shortest_unique_prefix(commit_gate):
+    for wrapper, known in commit_gate.WRAPPER_LONG_OPTIONS.items():
+        for option in long_value_options(wrapper, commit_gate):
+            unique_prefix = next(
+                option[:length]
+                for length in range(3, len(option) + 1)
+                if sum(candidate.startswith(option[:length]) for candidate in known) == 1
+                or option[:length] == option
+            )
+            assert commit_gate.canonical_long_option(wrapper, unique_prefix) == option, (
+                wrapper, option, unique_prefix)
+
+
+def test_a_command_above_the_size_cap_is_not_tokenised_and_is_checked_by_word_order(
+    commit_gate, monkeypatch
+):
+    def forbidden(*_args, **_kwargs):
+        raise AssertionError("must not run")
+
+    monkeypatch.setattr(commit_gate, "command_segments", forbidden)
+    monkeypatch.setattr(commit_gate, "joined_command_segments", forbidden)
+    padding = "a " * commit_gate.MAX_TOKENISED_COMMAND_CHARACTERS
+
+    assert commit_gate.is_guarded_command("echo " + padding + "git commit")
+    assert commit_gate.is_guarded_command("echo 'git push' " + padding)
+    assert not commit_gate.is_guarded_command("echo " + padding + "git status")
+    assert not commit_gate.is_guarded_command("echo " + padding + "commit git")
+
+
+def test_a_command_at_the_size_cap_is_still_tokenised(commit_gate):
+    prefix = "echo 'git commit' "
+    filler = "x" * (commit_gate.MAX_TOKENISED_COMMAND_CHARACTERS - len(prefix))
+
+    assert not commit_gate.is_guarded_command(prefix + filler)
+    assert commit_gate.is_guarded_command(prefix + filler + "x")
+
+
+LONG_TOKEN_BUILDERS = {
+    "unterminated": lambda characters: "git push '" + "a " * (characters // 2),
+    "balanced": lambda characters: "git commit -m \"" + "a" * characters + "\"",
+}
+
+
+@pytest.mark.parametrize("shape", sorted(LONG_TOKEN_BUILDERS))
+def test_the_worst_single_token_just_under_the_cap_costs_a_bounded_multiple_of_a_many_token_command(
+    commit_gate, shape
+):
+    cap = commit_gate.MAX_TOKENISED_COMMAND_CHARACTERS
+    long_token = LONG_TOKEN_BUILDERS[shape](cap - 20)
+    many_tokens = "echo " + "a " * ((cap - 20) // 2) + "git status"
+    assert len(long_token) <= cap and len(many_tokens) <= cap
+    commit_gate.joined_command_segments(many_tokens)
+    if shape == "unterminated":
+        assert_cannot_be_tokenised(commit_gate, long_token)
+    else:
+        commit_gate.joined_command_segments(long_token)
+
+    ratio = fastest_seconds(commit_gate, long_token) / fastest_seconds(commit_gate, many_tokens)
+
+    assert ratio < 10
+
+
+ABOVE_CAP_SHAPES = {
+    "unterminated long token": lambda characters: "echo '" + "git a " * (characters // 6),
+    "balanced long token": lambda characters: 'echo "' + "git a " * (characters // 6) + '"',
+    "repeated git": lambda characters: "git a " * (characters // 6) + "'",
+    "repeated gh": lambda characters: "gh pr x " * (characters // 8) + "'",
+}
+
+
+@pytest.mark.parametrize("shape", sorted(ABOVE_CAP_SHAPES))
+def test_the_word_order_rule_costs_time_linear_in_the_length_of_a_command_above_the_cap(
+    commit_gate, monkeypatch, shape
+):
+    def forbidden(*_args, **_kwargs):
+        raise AssertionError("must not run")
+
+    monkeypatch.setattr(commit_gate, "joined_command_segments", forbidden)
+    build = ABOVE_CAP_SHAPES[shape]
+    small_command = build(1_000_000)
+    large_command = build(8_000_000)
+    assert len(small_command) > commit_gate.MAX_TOKENISED_COMMAND_CHARACTERS
+    assert not commit_gate.is_guarded_command(small_command)
+
+    small = fastest_seconds(commit_gate, small_command)
+    large = fastest_seconds(commit_gate, large_command)
+
+    assert large / small < 20
