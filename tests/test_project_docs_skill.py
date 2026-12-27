@@ -319,7 +319,7 @@ PERSON_WHO_APPROVES_CALLED_OWNER = re.compile(
 
 def test_the_person_who_approves_is_called_the_approver() -> None:
     body = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8").split("---", 2)[2]
-    assert "- Approver of designs, decisions and releases: {the person, by title}" in body
+    assert "- Approver of levels, designs, decisions and releases: {the person, by title}" in body
     texts = {"SKILL.md": body}
     texts |= {path.name: path.read_text(encoding="utf-8") for path in markdown_files() if path.name != "SKILL.md"}
     audit = SKILLS / "quality" / "verify" / "references" / "project-docs-design.md"

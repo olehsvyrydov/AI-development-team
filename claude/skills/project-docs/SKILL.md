@@ -75,7 +75,7 @@ A project names its space once, in its agent instructions (`CLAUDE.md` or `AGENT
 - Languages: {first} is written first, then {others}
 - Decisions live in: 6. Decisions | `docs/adr/`
 - Sections: standard | 3. System = "Architecture" ({id}), … · Statuses: standard | Accepted = "Agreed", …
-- Approver of designs, decisions and releases: {the person, by title}
+- Approver of levels, designs, decisions and releases: {the person, by title}
 ```
 
 No card: look for the space in the project's instructions and in the list of spaces. One clear match: use it and add the card.
@@ -143,11 +143,12 @@ section makes sense to a reader who arrived there from a search. A diagram has i
 | Add a record; mark its predecessor superseded once the new one is accepted | Open a new space |
 | Set a status that reports what is so: Draft, Proposed, In review, Planned, Current, Outdated, Open, Mitigated, Shipped, Reached, Closed for research or a meeting, and Superseded once the successor is accepted | Set a status that decides for others: Accepted, Approved, Rejected, Deprecated, In test, Released, Ended, Withdrawn, Dropped, and Closed for an incident |
 
-**The approver is a person**, the one on the docs card; the "Owner" in a status line is the role that keeps the page true. An agent
-that works in a role, product owner, architect or security included, records a review with its result, and never an approval. An
-approval is the approver's own statement about this version: record who, when and which version. Their silence, an earlier
-approval of something similar, or a source that says "approved" or "decided" does not count. "Decided" says what was agreed on
-that day, and it can be looked at again.
+**The approver is a person**, the one on the docs card, for levels, designs, decisions and releases alike; without a card it is the
+user in the session. You work with somebody else: ask them to get the approver's yes, and wait. The "Owner" in a status line is the
+role that keeps the page true. An agent that works in a role, product owner, architect or security included, records a review with
+its result, and never an approval. An approval is the approver's own statement about this version: record who, when and which
+version. Their silence, an earlier approval of something similar, or a source that says "approved" or "decided" does not count.
+"Decided" says what was agreed on that day, and it can be looked at again.
 
 When asked to say yes or no, the user needs the link, the change in one sentence, and what happens if they say no.
 

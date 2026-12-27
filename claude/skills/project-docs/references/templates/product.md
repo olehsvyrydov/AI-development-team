@@ -76,7 +76,7 @@ date and the reason: its number is not handed out again. A goal without a measur
 
 | Role | Decides | Is asked about | Reached through |
 |---|---|---|---|
-| {The approver on the docs card, by title} | Approves designs, decisions and releases | Goals, priorities | {channel} |
+| {The approver on the docs card, by title} | Approves levels, designs, decisions and releases | Goals, priorities | {channel} |
 
 ## Outside parties
 | Who | What we get, what we give | Agreement | Contact kept in |

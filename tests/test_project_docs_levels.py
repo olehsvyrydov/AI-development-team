@@ -178,6 +178,33 @@ def test_a_rule_about_levels_keeps_its_sentence(file: str, sentence: str) -> Non
     assert sentence in on_one_line(SKILL_DIR / file)
 
 
+@pytest.mark.parametrize(
+    ("file", "sentence"),
+    [
+        ("project-docs/SKILL.md", "the one on the docs card, for levels, designs, decisions and releases alike; without a card it is the "
+         "user in the session."),
+        ("project-docs/SKILL.md", "You work with somebody else: ask them to get the approver's yes, and wait."),
+        ("project-docs/references/scenarios.md", "waits for the answer: the approver's where something is approved, the user's otherwise."),
+        ("project-docs/references/templates/product.md", "Approves levels, designs, decisions and releases"),
+        ("product-roadmap/SKILL.md", "The first three are approved by the approver on the project's docs card (`project-docs`), and "
+         "where there is no card by the user."),
+        ("product-roadmap/SKILL.md", "You work with somebody else: ask them to get the approver's yes, and wait."),
+        ("product-roadmap/SKILL.md", "say what waits for the approver's yes."),
+        ("workflow-engine/references/gate-check.md", "recorded after the approver's yes, with the part, the version and the date"),
+        ("workflow-engine/references/gate-check.md", "passing it again needs the approver's yes."),
+    ],
+)
+def test_one_person_approves_the_levels_wherever_they_are_named(file: str, sentence: str) -> None:
+    assert sentence in on_one_line(ROOT / "claude" / "skills" / file)
+
+
+@pytest.mark.parametrize("file", ["claude/workflow/workflow.yaml", "examples/demo/.aidevteam/workflow.yaml"])
+def test_the_gates_of_the_levels_are_set_after_the_yes_of_the_approver(file: str) -> None:
+    gates = re.findall(r"^  (?:CONTEXT|CONTAINERS|SPEC)_APPROVED: .*$", read(ROOT / file), re.M)
+    assert len(gates) == 3
+    assert [gate for gate in gates if "after the approver's yes to " not in gate] == []
+
+
 def test_a_drawing_is_checked_with_four_questions() -> None:
     questions = first_column(section(read(REFERENCES / "context-to-code.md"), "## Four questions before a drawing is shown"))
     assert questions[2:] == ["Complete", "Narrow", "Safe", "Growing"]

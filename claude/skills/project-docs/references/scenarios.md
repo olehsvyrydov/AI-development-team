@@ -1,7 +1,7 @@
 # Scenarios
 
 Find the case. Each has its steps and the condition that ends it. Every write follows "Writing a page" in the skill, and every
-step marked **ask** waits for the user's answer.
+step marked **ask** waits for the answer: the approver's where something is approved, the user's otherwise.
 
 | Starting and taking over | Building | Shipping | Keeping true |
 |---|---|---|---|
