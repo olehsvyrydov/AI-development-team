@@ -30,6 +30,7 @@ The deliberate exception: **core languages are knowledge skills**, not reference
 | Code quality review (any language) | **/rev** | /verify (completeness), /perf (speed) |
 | Reviewing a specification, a design or an OpenSpec change before it is built | **/rev** (specification review) | /arch (writes the design), /secops (threat model) |
 | Answering a review: fixing, replying to and resolving its threads | **/address-review** | /rev (writes the review and runs its closing rounds) |
+| Where a project page belongs, its template, tidying the wiki or `docs/` | **`project-docs`** skill, with the role that owns the content | /tw alone (README, API docs, changelog, commit messages) |
 | Test case design / BDD specs | **/qa** | /e2e (automation), /verify |
 | E2E test automation (Playwright, Cucumber) | **/e2e** | /qa (design) |
 

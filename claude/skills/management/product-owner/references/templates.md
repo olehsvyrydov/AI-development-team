@@ -1,71 +1,14 @@
 # PO — Templates (Feature Vision · User Story)
 
-## Feature Vision Template (Confluence)
+## Feature Vision
 
-Use this template when starting a new feature. The user approves the Feature Vision before the team proceeds to architecture and implementation.
-
-```markdown
-## Feature Vision: [Feature Name]
-
-**Author:** /po
-**Date:** [YYYY-MM-DD]
-**Status:** DRAFT / APPROVED / IN PROGRESS / DELIVERED
-**Epic:** [Jira Epic link]
-
----
-
-### Business Context
-[Why are we building this? What business problem or opportunity does it address?
-Include market context, customer feedback themes, or strategic drivers.]
-
-### Feature Goals
-- [ ] Goal 1: [Specific, measurable goal]
-- [ ] Goal 2: [Specific, measurable goal]
-- [ ] Goal 3: [Specific, measurable goal]
-
-### Success Metrics
-| Metric | Current Baseline | Target | Measurement Method | Timeline |
-|--------|-----------------|--------|--------------------|----------|
-| [Primary metric] | X | Y | [How we track] | [When we measure] |
-| [Guardrail metric] | X | Not below Y | [How we track] | [When we measure] |
-
-### User Stories (High-Level)
-| ID | Story | Priority | Notes |
-|----|-------|----------|-------|
-| US-001 | As a [user], I want [goal] so that [benefit] | P0 | [Key context] |
-| US-002 | As a [user], I want [goal] so that [benefit] | P1 | [Key context] |
-
-### Design
-[Link to /ui design specs, wireframes, or Figma.
-If no UI involved, state "N/A — backend/API only."]
-
-### Architecture Overview
-[High-level technical approach. Link to /arch ADR once approved.
-Do NOT include implementation details — this is a product document.]
-
-### Discussions & Decisions
-| Date | Topic | Decision | Participants |
-|------|-------|----------|-------------|
-| [YYYY-MM-DD] | [Topic] | [What was decided and why] | [Who was involved] |
-
-### Open Questions
-- [ ] [Question 1 — who needs to answer, by when]
-- [ ] [Question 2 — who needs to answer, by when]
-
-### Out of Scope
-- [Item 1 — and why it is excluded]
-- [Item 2 — and why it is excluded]
-
-### Related Links
-- [Confluence page link]
-- [Jira Epic link]
-- [Design file link]
-- [Architecture ADR link]
-- [Competitor/market research link]
-```
+The Feature Vision is the first half of the functional design of the feature: sections 1 to 6 (why, what stays out, who, what
+happens, what it refuses, rules and data) and the open questions. Template:
+[functional design](../../../project-docs/references/templates/design.md). The page is one page for the life of the feature: the
+technical half, reviews, tickets and delivery are added to it.
 
 **Process:**
-1. /po drafts the Feature Vision
+1. /po drafts sections 1 to 6 and the open questions, with a measure for the goal: today's value, target, and what must not get worse
 2. /po presents to the user (stakeholder) for discussion
 3. User approves (or requests changes)
 4. Approved Feature Vision triggers the workflow: /arch -> /secops -> [/fin] -> [/legal] -> [/ui] -> /fe|/be

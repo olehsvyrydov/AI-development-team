@@ -11,6 +11,8 @@ description: "Business Analyst (/ba, alias: Anna, /anna) - Senior BA with 10+ ye
 ## Gate Check (workflow)
 Consult the **`workflow-engine`** skill first. `/ba` refines requirements into **behavioral AC** (Given/When/Then) — the precondition for `/verify`'s `APPROVAL_GATE`. Flag ambiguous or underspecified AC back to `/po` before implementation proceeds.
 
+**Project wiki or `docs/` pages:** load the **`project-docs`** skill before writing one. It says where the page belongs, which template it follows, and what needs the owner's word.
+
 ## Trigger
 
 Use this skill when:

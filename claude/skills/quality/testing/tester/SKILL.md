@@ -10,6 +10,8 @@ Consult the **`workflow-engine`** skill first. `/qa` runs after **`CODE_REVIEWED
 - **Before:** refuse to start formal testing until `CODE_REVIEWED` is set (hand back to `/rev` if not).
 - **On completion:** record the outcome to the ledger as `qa: { outcome, by, at, evidence }` (the canonical structure `/verify` reads before setting `VERIFIED` — see `workflow-engine/references/ledger.md`). On failure, **return the ticket to the Dev/Implementation stage** for the developer to address, listing the failing scenarios. Final sign-off is `/verify`'s `VERIFIED` gate.
 
+**Project wiki or `docs/` pages:** load the **`project-docs`** skill before writing one. It says where the page belongs, which template it follows, and what needs the owner's word.
+
 ## Trigger
 
 Use this skill when:
@@ -88,7 +90,7 @@ Use `WebSearch` and `WebFetch` for current best practices, known issues, and com
 
 ### Record outputs in the ticket + an agent-context file
 
-/qa writes ALL outputs to **both** locations:
+Each /qa output has one home, and an agent-context file that points to it:
 
 | Output | Ticket / KB (default: file-based; Jira/Confluence if configured) | Agent-context file |
 |--------|-----------------|------------------------|
@@ -99,18 +101,18 @@ Use `WebSearch` and `WebFetch` for current best practices, known issues, and com
 | Coverage sign-off | Ticket comment (Jira if configured) | `testing/qa-{ticket}.md` |
 | Draft Bug tickets | Tracker (Jira Bug type, if configured) | -- |
 
-**Why both?** The **ticket** (Backlog.md by default, or the configured tracker) gives human visibility; the agent-context file preserves state across sessions. **Jira/Confluence is an optional overlay** — the tool calls below apply only when it is enabled in `workflow.yaml`.
+The full text lives in the **ticket or KB page** (Backlog.md by default, or the configured tracker). The agent-context file keeps the link, the verdict and what the next session needs to go on, not a second copy. **Jira/Confluence is an optional overlay** — the tool calls below apply only when it is enabled in `workflow.yaml`.
 
 ### Writing Test Plans (in the KB)
 
-For every feature, /qa creates a **Test Plan** in the KB (the Confluence Test Plans section, if configured):
+For every feature, /qa creates a **Test Plan** in the KB, beneath the design page of the feature:
 
 ```
 Tool: createConfluencePage
 Parameters:
   spaceKey: "{PROJECT_SPACE}"
   title: "Test Plan: {Feature Name}"
-  parentPageId: "{TEST_PLANS_SECTION_ID}"
+  parentId: "{ID of the feature's design page}"
   body: "[Test Plan content - see references/templates.md#test-plan-template-confluence]"
 ```
 
@@ -163,7 +165,7 @@ Action Required: [/po + /ba must provide AC / /rev must complete review]
 
 ```
 1. Read the ticket: behavioral AC (Given/When/Then), NFRs, /arch guidance
-2. Read KB Feature Vision for broader context
+2. Read the feature's design page for broader context
 3. Write Test Plan in the KB with BDD specs from behavioral AC
 4. Design test cases (happy path, error path, edge cases)
 5. Execute tests manually or via UI
@@ -172,7 +174,7 @@ Action Required: [/po + /ba must provide AC / /rev must complete review]
 8. Document results (PASS/FAIL)
 9. Create draft bug tickets in the tracker for defects found
 10. Post the test execution report to the ticket (Jira if configured)
-11. Save report to Git file (testing/qa-{ticket}.md)
+11. Record link and verdict in the Git file (testing/qa-{ticket}.md)
 12. Say "/sm - please update sprint status"
 ```
 
@@ -269,8 +271,8 @@ This is a key /qa responsibility. After /e2e implements automated tests, /qa rev
 
 ### On Test Plan Created
 ```
--> Write the Test Plan to the KB (Test Plans section)
--> Save to Git file (testing/qa-{ticket}.md)
+-> Write the Test Plan to the KB (beneath the design page)
+-> Link and state in the Git file (testing/qa-{ticket}.md)
 -> /e2e can begin implementing automated tests
 ```
 
@@ -278,7 +280,7 @@ This is a key /qa responsibility. After /e2e implements automated tests, /qa rev
 ```
 -> Post the test report to the ticket (Jira comment if configured)
 -> Post the /e2e test review to the ticket (Jira if configured)
--> Save report to Git file (testing/qa-{ticket}.md)
+-> Link and verdict in the Git file (testing/qa-{ticket}.md)
 -> /sm transitions to Done
 -> Say "/sm - please update sprint status"
 ```
@@ -287,7 +289,7 @@ This is a key /qa responsibility. After /e2e implements automated tests, /qa rev
 ```
 -> Post the test report to the ticket (Jira comment if configured)
 -> Create draft bug tickets in the tracker for each defect
--> Save report to Git file (testing/qa-{ticket}.md)
+-> Link and verdict in the Git file (testing/qa-{ticket}.md)
 -> /sm manages fix cycle
 -> Say "/sm - please update sprint status"
 ```
@@ -325,7 +327,7 @@ This is a key /qa responsibility. After /e2e implements automated tests, /qa rev
 - [ ] /e2e test review recorded in the ticket
 - [ ] Coverage sign-off recorded in the ticket
 - [ ] Draft bug tickets created in the tracker for defects
-- [ ] Report saved to Git file (testing/qa-{ticket}.md)
+- [ ] Link and verdict in the Git file (testing/qa-{ticket}.md)
 - [ ] /sm notified to update sprint status
 
 ## Anti-Patterns to Avoid

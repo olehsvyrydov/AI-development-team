@@ -11,6 +11,8 @@ Consult the **`workflow-engine`** skill first. `/rev` owns **`CODE_REVIEWED`** (
 - **On APPROVED:** set `CODE_REVIEWED` in the ledger. A ledger kept in a file on the branch under review is
   recorded by the author from the verdict: a review commits nothing to that branch. On CHANGES REQUESTED: do **not** set it — return the ticket to the developer with the blocking items.
 
+**Project wiki or `docs/` pages:** load the **`project-docs`** skill before writing one. It says where the page belongs, which template it follows, and what needs the owner's word.
+
 ## Trigger
 
 Use this skill when:
@@ -169,9 +171,9 @@ During code review, /rev MUST verify the relationship between /arch recommendati
 | Story AC | the ticket description | Given/When/Then behavioral scenarios |
 | Architecture guidance | ticket comment from /arch | Patterns, constraints, boundaries, NFRs |
 | Architecture decision | KB ADR | C4 diagrams, design rationale |
-| Finance approval | KB Approval Checklist | Calculation logic, VAT rules, rounding |
-| Legal approval | KB Approval Checklist | GDPR handling, consent flows, data retention |
-| UI design specs | KB Feature Vision | Component structure, states, interactions |
+| Finance review | the reviews table of the design page | Calculation logic, VAT rules, rounding |
+| Legal review | the reviews table of the design page | GDPR handling, consent flows, data retention |
+| UI design specs | the feature's design page | Component structure, states, interactions |
 | Bug investigation | tracker bug ticket | Root cause, reproduction steps |
 
 #### AC Validation Checklist

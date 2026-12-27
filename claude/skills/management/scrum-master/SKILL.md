@@ -11,6 +11,8 @@ description: "Scrum Master (/sm, alias: Luda, /luda) — board integrity, not ce
 ## Gate Check (workflow)
 Consult the **`workflow-engine`** skill first. `/sm` is the **orchestrator/advancer**: read the ledger, determine the next agent per the workflow, record every gate transition (with a ticket note), and **never advance a ticket past an unmet `hard` gate**. `/sm` is the only role that moves a ticket to **Done** — and only when all required gates are `passed`.
 
+**Project wiki or `docs/` pages:** load the **`project-docs`** skill before writing one. It says where the page belongs, which template it follows, and what needs the owner's word.
+
 ## Trigger
 
 Use this skill when:
@@ -199,7 +201,7 @@ On a solo or two-person team it is noise; the board checks tell you more than th
 
 ## Decision Logging (MANDATORY)
 
-Every sprint folder MUST include a `DECISION_LOG.md` tracking key decisions made during the sprint. The Scrum Master is responsible for maintaining this log.
+Every sprint folder MUST include a `DECISION_LOG.md` with the small choices of the sprint and a link to each ADR; what is hard to undo or touches more than one part is an ADR (`project-docs`). The Scrum Master is responsible for maintaining this log.
 
 ### Decision Log Template
 
@@ -212,7 +214,7 @@ Every sprint folder MUST include a `DECISION_LOG.md` tracking key decisions made
 
 | ID | Decision | Category | Rationale | Approved By | Date |
 |----|----------|----------|-----------|-------------|------|
-| D-001 | {decision} | Architecture | {why} | /arch | YYYY-MM-DD |
+| ADR-007 | {title, link} | Architecture | see the ADR | the owner | YYYY-MM-DD |
 | D-002 | {decision} | Finance | {why} | /fin | YYYY-MM-DD |
 | D-003 | {decision} | Legal | {why} | /legal | YYYY-MM-DD |
 | D-004 | {decision} | Product | {why} | /po | YYYY-MM-DD |

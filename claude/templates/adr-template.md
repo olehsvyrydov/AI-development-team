@@ -1,179 +1,48 @@
-# ADR-{NNN}: {Title}
+# ADR-{nnn} {What was decided, as a statement}
 
-## Metadata
+Status: Proposed | Accepted | Rejected | Deprecated | Superseded by ADR-{nnn} · Date: {date of the decision} · Decided by: {role} · Replaces: {ADR-nnn or none}
 
-| Field | Value |
-|-------|-------|
-| ID | ADR-{NNN} |
-| Title | {title} |
-| Status | Proposed / Accepted / Deprecated / Superseded |
-| Date | {YYYY-MM-DD} |
-| Author | {author} |
-| Reviewers | {list of reviewers} |
-| Supersedes | ADR-{NNN} (if applicable) |
-| Superseded by | ADR-{NNN} (if applicable) |
+## Context and question
 
-## Context
+{What made a choice necessary, in two or three sentences, ending with the question. The facts it rests on, each with its source. What limits us: law, money, time, what we already run.}
 
-### Problem Statement
+## What matters in this choice
 
-{What is the issue that we're seeing that motivates this decision?}
+- {criterion, the most important first}
 
-### Background
+## Options
 
-{Relevant background information, history, or context that led to this decision.}
+### 1. {Option}
 
-### Constraints
+{One sentence.} For: {...}. Against: {...}.
 
-- **Technical**: {technical constraints}
-- **Business**: {business constraints}
-- **Time**: {time constraints}
-- **Budget**: {budget constraints}
-- **Team**: {team capability constraints}
+### 2. {Option}
 
-### Requirements
+{One sentence.} For: {...}. Against: {...}.
 
-| Requirement | Priority | Notes |
-|-------------|----------|-------|
-| {requirement} | Must Have | {notes} |
-| {requirement} | Should Have | {notes} |
-| {requirement} | Nice to Have | {notes} |
+### 3. Leave it as it is
+
+For: {...}. Against: {...}.
 
 ## Decision
 
-### Summary
-
-{One-paragraph summary of the decision}
-
-### Details
-
-{Detailed description of what we're proposing and/or doing. Be specific about:
-- What technology/approach we're choosing
-- How it will be implemented
-- What changes are required}
-
-### Implementation Plan
-
-1. {Step 1}
-2. {Step 2}
-3. {Step 3}
-
-## Alternatives Considered
-
-### Option A: {Name}
-
-**Description**: {Brief description of this alternative}
-
-**Pros**:
-- {Advantage 1}
-- {Advantage 2}
-
-**Cons**:
-- {Disadvantage 1}
-- {Disadvantage 2}
-
-**Why Rejected**: {Clear reason why this option was not chosen}
-
----
-
-### Option B: {Name}
-
-**Description**: {Brief description of this alternative}
-
-**Pros**:
-- {Advantage 1}
-- {Advantage 2}
-
-**Cons**:
-- {Disadvantage 1}
-- {Disadvantage 2}
-
-**Why Rejected**: {Clear reason why this option was not chosen}
-
----
-
-### Option C: {Selected Option}
-
-**Description**: {Brief description - this is what we chose}
-
-**Pros**:
-- {Advantage 1}
-- {Advantage 2}
-
-**Cons**:
-- {Disadvantage 1}
-- {Disadvantage 2}
-
-**Why Selected**: {Clear reason why this option was chosen}
-
-## Comparison Matrix
-
-| Criterion | Weight | Option A | Option B | Option C |
-|-----------|--------|----------|----------|----------|
-| {criterion 1} | {%} | {score}/5 | {score}/5 | {score}/5 |
-| {criterion 2} | {%} | {score}/5 | {score}/5 | {score}/5 |
-| {criterion 3} | {%} | {score}/5 | {score}/5 | {score}/5 |
-| **Weighted Total** | 100% | {total} | {total} | {total} |
+**{Option}**, because {the reason that settled it}.
 
 ## Consequences
 
-### Positive
+- Better: {...}
+- Worse, and accepted: {the price}
+- To do now: {tickets or pages, with links}
 
-- {Benefit 1}
-- {Benefit 2}
-- {Benefit 3}
+## How we notice that it is kept
 
-### Negative
+{A test, a review question, a check in the build. None: say so.}
 
-- {Drawback 1}
-- {Drawback 2}
+## When to look at it again
 
-### Neutral
+{The event or number that would change the answer.}
 
-- {Neutral consequence 1}
-
-## Risks
-
-| Risk | Probability | Impact | Mitigation |
-|------|-------------|--------|------------|
-| {Risk 1} | High/Med/Low | High/Med/Low | {mitigation strategy} |
-| {Risk 2} | High/Med/Low | High/Med/Low | {mitigation strategy} |
-
-## Metrics
-
-### Success Criteria
-
-| Metric | Current | Target | How to Measure |
-|--------|---------|--------|----------------|
-| {metric} | {current value} | {target value} | {measurement method} |
-
-### Monitoring
-
-- {What to monitor to validate this decision}
-- {How to detect if this decision is not working}
-
-## Action Items
-
-| Action | Owner | Due Date | Status |
-|--------|-------|----------|--------|
-| {action} | {owner} | {date} | Pending |
-| {action} | {owner} | {date} | Pending |
-
-## Related Decisions
-
-- [ADR-{NNN}: {Related decision}](./adr-{nnn}-{slug}.md)
-- [ADR-{NNN}: {Related decision}](./adr-{nnn}-{slug}.md)
-
-## References
-
-- [{Reference 1}]({URL})
-- [{Reference 2}]({URL})
-- [{Internal doc}]({path})
-
-## Changelog
-
-| Date | Author | Change |
-|------|--------|--------|
-| {YYYY-MM-DD} | {author} | Initial proposal |
-| {YYYY-MM-DD} | {author} | Updated based on review feedback |
-| {YYYY-MM-DD} | {author} | Status changed to Accepted |
+<!--
+An accepted decision is not rewritten. When it changes, write a new ADR, and here change only the status line.
+Shape: MADR 4.0, https://adr.github.io/madr/ (MIT or CC0).
+-->

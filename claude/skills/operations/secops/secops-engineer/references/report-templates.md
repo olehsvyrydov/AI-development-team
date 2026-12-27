@@ -4,7 +4,7 @@
 
 ### Security Review Report Template
 
-Output file: `approvals/secops-security.md` in the sprint folder + Confluence Approval Checklist.
+Its home is the security section of the design page, or `approvals/secops-security.md` in the sprint folder when the project works with files. The other side keeps link and verdict.
 
 ```markdown
 # Security Review: {Feature Name}

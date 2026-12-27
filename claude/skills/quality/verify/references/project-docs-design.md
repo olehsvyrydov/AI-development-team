@@ -1,0 +1,31 @@
+# Audit of a functional design (`project-docs`)
+
+By heading, not by number: a design may leave out a part that does not apply. The short form has the same names as bold
+labels.
+
+| # | Part | Passes when |
+|---|---|---|
+| 1 | Status line | Status, owner, date, version and part are filled |
+| 2 | Why | A person with a problem, and a goal with a measure: today's value and a target, or an `Open:` line that names who will say |
+| 3 | What stays out | At least one thing a reader would expect |
+| 4 | What happens | Every flow has a before, steps and an after |
+| 5 | What it refuses | At least: not allowed, not found, twice, and the other side silent, or a word on why one cannot happen. Each says what the person sees and what is stored |
+| 6 | Rules and data | Each piece of data has one owner and a time it is kept; personal data is named or ruled out |
+| 7 | How it is built | Every exchange says what happens when it fails or arrives twice; the option not taken is there with its reason |
+| 8 | Security and personal data | Input, access, data or outside party that is new is named with its review, or it says that none is new |
+| 9 | How we know it works | **Every flow and every refusal has a scenario.** Build the table flow or refusal → scenario and list what is missing |
+| 10 | Going live | The way back and the stop condition are there |
+| 11 | Open questions | Each has a person and a date. A question that decides behaviour in "What happens" or "What it refuses" is still open: fail |
+| 12 | Reviews and approval | The reviews that the triggers call for are there. "Approved" stands with a person, a version and a date, and it is this version |
+
+Short form: 1 to 5, 7 and 9 to 12. New input, access, data or an outside party in it means that the full form is needed: fail.
+
+**Left-over placeholders:** any `{…}` from the template, `TBD`, `TODO`, `…` alone in a cell. An `Open:` line with a name is an answer, not a
+placeholder.
+
+**Same names everywhere:** actors, states, data and refusal numbers are the same in the flows, the refusals, the exchanges, the
+scenarios and the test plan. A number (a limit, a time) stands in one place or is equal in all.
+
+**Verdict.** All that apply pass: PASS, and `APPROVAL_GATE` may be set. A gap in 1, 3, 8, 10 or 12 that can be closed without a decision:
+PASS WITH NOTES, the gate stays unset until it is closed. A gap in 2, 4 to 7, 9 or 11: FAIL. The approval itself is the owner's; an
+audit never writes it into the page.

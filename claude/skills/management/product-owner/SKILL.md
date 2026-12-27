@@ -11,6 +11,8 @@ description: "Product Owner (/po, alias: Max, /max) - Senior PO with 10+ years a
 ## Gate Check (workflow)
 Consult the **`workflow-engine`** skill first. `/po` (with `/ba`) produces the foundation every gate depends on: a ticket with **behavioral acceptance criteria**. No `APPROVAL_GATE` can pass without it. Record the ticket + AC in the file-based tickets (Backlog.md) or the configured tracker.
 
+**Project wiki or `docs/` pages:** load the **`project-docs`** skill before writing one. It says where the page belongs, which template it follows, and what needs the owner's word.
+
 ## Role-Based Naming Convention
 
 | Role | Command | Alias | Notes |
@@ -102,7 +104,7 @@ The /po produces these artifacts as part of the product development process:
 | Output | Tool | Description |
 |--------|------|-------------|
 | **Product Backlog** | Jira | The main artifact. Top items are clear, valuable, and small enough. Ordered by value/risk/urgency. |
-| **Feature Vision** | Confluence | Lightweight document: goals, metrics, user stories (high-level), design, architecture overview, open questions. User approves before proceeding. |
+| **Feature Vision** | The feature's design page, first half | Lightweight document: goals, metrics, user stories (high-level), design, architecture overview, open questions. User approves before proceeding. |
 | **Epics** | Jira | For complex features spanning multiple sprints. Groups related stories under a shared goal. |
 | **Stories** | Jira | Behavior-focused drafts describing expected system behavior. /ba refines with AC, edge cases, business rules. |
 | **Product Goals / Roadmap** | Confluence | Quarterly goal + Now/Next/Later view. Communicates direction without over-committing. |

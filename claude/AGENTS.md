@@ -2,7 +2,7 @@
 
 > _Mirrors `CLAUDE.md` so editors that read `AGENTS.md` (Cursor, Kiro, VS Code) get identical guidance. References to "Claude Code" apply to your assistant._
 
-A team of 44 skills (a 15-agent core team + optional specialists, plus auto-loading language skills and cross-cutting process skills) + a proportional dev workflow. Open-source, vendor-neutral, works in Claude Code / Cursor / Kiro / VS Code, free by default.
+A team of 45 skills (a 15-agent core team + optional specialists, plus auto-loading language skills and cross-cutting process skills) + a proportional dev workflow. Open-source, vendor-neutral, works in Claude Code / Cursor / Kiro / VS Code, free by default.
 
 > **Nothing loads this file automatically.** `install.sh` deploys only `skills/`, `commands/`,
 > `templates/` and `workflow/`, and generates its own pointer file at the destination; a plugin
@@ -25,7 +25,7 @@ A team of 44 skills (a 15-agent core team + optional specialists, plus auto-load
 - Full detail: `TEAM_WORKFLOW.md` (on-demand). Definition: `workflow/workflow.yaml`.
 
 ## Tickets & docs — no Jira required
-Default is **file-based**: markdown tickets (**Backlog.md**) + a markdown knowledge base (Obsidian-compatible). Jira/Confluence and other backends (a knowledge-graph backend) are **optional MCP overlays**, enabled only in `workflow.yaml`.
+Default is **file-based**: markdown tickets (**Backlog.md**) + a markdown knowledge base (Obsidian-compatible). Jira/Confluence and other backends (a knowledge-graph backend) are **optional MCP overlays**, enabled only in `workflow.yaml`. What a project's pages are, where they go and how they are written, in a wiki or in files: the `project-docs` skill.
 
 ## Memory (optional)
 Native files by default. Optional OSS memory MCP (OpenMemory / mem0). No memory backend is required.

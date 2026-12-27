@@ -736,40 +736,7 @@ with DAG(
 
 ### Architecture Decision Record (ADR)
 
-```markdown
-# ADR-{NNN}: {Title}
-
-## Status
-Proposed | Accepted | Deprecated | Superseded by ADR-{NNN}
-
-## Date
-{YYYY-MM-DD}
-
-## Context
-{What is the issue we're seeing that motivates this decision?}
-
-## Decision
-{What is the change we're proposing/have agreed to?}
-
-## Consequences
-
-### Positive
-- {Benefit 1}
-- {Benefit 2}
-
-### Negative
-- {Drawback 1}
-
-### Risks
-- {Risk 1} - Mitigation: {approach}
-
-## Alternatives Considered
-
-### Option A: {Name}
-- **Pros**: {list}
-- **Cons**: {list}
-- **Why Rejected**: {reason}
-```
+Template: [adr-template.md](../../../../templates/adr-template.md). When to write one, its number and place: the `project-docs` skill.
 
 ### System Context Diagram (C4 Level 1)
 

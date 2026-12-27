@@ -19,9 +19,9 @@ The Backlog holds **problems, not solutions**, including the founder's own runni
 
 ## Creating a FID and its epic
 
-A FID is the Confluence page (behavioural intent, invariants, **kill conditions**). Its Jira epic is the tracking mirror.
+A FID is the Confluence page (behavioural intent, invariants, **kill conditions**). Its Jira epic is the tracking mirror. What the page contains, its template and its place in the space: `project-docs`.
 
-- **Create one Jira epic per FID, titled so the numbering corresponds** — `FID-7 — <short name>`. The correspondence must be visible in the title; do not rely on people remembering which epic is which FID.
+- **Create one Jira epic per FID, titled so the numbering corresponds** — the id and name of the page, character for character: `FID-007 Returns`. The correspondence must be visible in the title; do not rely on people remembering which epic is which FID.
 - **Link both ways:** the FID page links to the epic; the epic's description links to the FID page. Either one found alone should lead to the other.
 - **Every ticket carved from the FID takes that epic as its parent.** No orphan tickets — a ticket without an epic is invisible to the FID's progress and will be forgotten or duplicated.
 
@@ -59,6 +59,8 @@ Close it when every ticket is Done or explicitly deferred with a reason. On the 
 
 - what shipped, and what was cut and why (a deferral with its evidence is worth more than silence);
 - whether a **kill condition fired** — if the investigation's own kill condition triggered and the work was cancelled by design, that is a success of the process and should be written as one;
+- the living pages that now carry its behaviour (`project-docs`, scenario "Feature shipped");
+- a part shipped and the rest is still to come: the FID stays open and approved, with a line `Shipped so far`, until the rest has shipped or moved to a FID of its own;
 - the date. A closed FID is a historical record from that moment; anything later belongs elsewhere.
 
 **A tracker whose last update predates the work it describes is worse than no tracker, because it is believed.** If a FID stops being current, stamp it historical rather than leaving it to be read as live.

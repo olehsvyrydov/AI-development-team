@@ -24,6 +24,8 @@ Consult the **`workflow-engine`** skill first — it decides *which* gates this 
 
 If a precondition is unmet, STOP and name the blocking gate. (Confluence/Jira backends below are optional overlays; in the file-based default, audit the markdown tickets/docs.)
 
+**Project wiki or `docs/` pages:** load the **`project-docs`** skill before writing one. It says where the page belongs, which template it follows, and what needs the owner's word.
+
 ### Source Documents
 
 | Document | Confluence Page | Purpose |
@@ -78,6 +80,15 @@ Before running any checkpoint:
 5. If none found → ask the user to provide the document
 
 The file-based markdown path (1–3) is the default; the Confluence/Jira path (4) is used **only when that overlay is enabled**.
+
+---
+
+## A design made from the `project-docs` template
+
+Look at the headings first, or at the bold labels of a short one. A document with "Why", "What it refuses, and what goes wrong"
+and "How we know it works" is a functional design from `project-docs`; its section numbers mean something else than those of CP1 and CP2. Audit it, for `/verify proposal` and
+`/verify devdoc` alike, with `references/project-docs-design.md` in their place. The numbered checks below stay for documents made
+from the Feature Proposal and Dev Feature Document templates.
 
 ---
 

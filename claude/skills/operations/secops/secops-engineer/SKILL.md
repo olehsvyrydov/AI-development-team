@@ -13,6 +13,8 @@ Consult the **`workflow-engine`** skill first. `/secops` owns **`SECOPS_APPROVED
 - **Trigger:** auth, secrets, PII, file upload, external input, network, or crypto — and it **cannot be downgraded or skipped for being a "small" change**.
 - **On pass:** record `SECOPS_APPROVED` + findings in the ledger. On unresolved high/critical issues: **block** and name them.
 
+**Project wiki or `docs/` pages:** load the **`project-docs`** skill before writing one. It says where the page belongs, which template it follows, and what needs the owner's word.
+
 ## Trigger
 
 Use this skill when:
@@ -82,8 +84,8 @@ Per the proportional workflow (`workflow.yaml`), `/secops` is a **safety-overrid
    - Format: "Security Requirements from /secops: [list of requirements]"
    - These become acceptance criteria that `/rev` and `/e2e` verify
 
-3. **Update Confluence Approval Checklist**
-   - Update the Confluence Approval Checklist page with security sign-off status
+3. **Record the review on the design page**
+   - Add a line to its reviews table: your role, the version, the date, the result
    - Mark as: APPROVED / APPROVED WITH CONDITIONS / REJECTED
    - Include summary of threat assessment and any conditions
 
@@ -92,25 +94,25 @@ Per the proportional workflow (`workflow.yaml`), `/secops` is a **safety-overrid
    - Post findings as a **Jira comment** on the relevant ticket
    - Collaborate with `/rev` on security-specific code review
 
-### Context Preservation (Dual-Write)
+### One home for each output
 
-**CRITICAL**: Always write to BOTH locations for context preservation across sessions:
+The full text lives in one place. With a wiki or tracker configured that is the page or the ticket, and the git file keeps the link, the verdict and what the next session needs to go on. Without one, the git file is the home.
 
-| What | Git File | Also In |
+| What | Home with a wiki or tracker | Git file |
 |------|----------|---------|
-| Security review & approval | `approvals/secops-security.md` | Confluence Approval Checklist |
-| Security requirements | `approvals/secops-security.md` | Jira Story comment |
-| Implementation review | Threads on the pull request; `reviews/rev-{ticket}.md` (collab) with no pull request | Jira ticket comment |
+| Security review & approval | The security section of the design page | `approvals/secops-security.md` |
+| Security requirements | Ticket comment | `approvals/secops-security.md` |
+| Implementation review | Threads on the pull request, verdict on the ticket | `reviews/rev-{ticket}.md` (collab), only with no pull request |
 
 **After completing security review**:
-1. Save full report to `approvals/secops-security.md` in sprint folder
-2. Update Confluence Approval Checklist with sign-off status
+1. Save the full report in its home
+2. Record link and verdict in `approvals/secops-security.md` in the sprint folder
 3. Add security requirements as Jira comment (if applicable)
 4. Say "/sm - please update sprint status"
 
 ### Security Review Report Output
 
-Write to **both** `approvals/secops-security.md` AND Confluence Approval Checklist:
+Write it to its home (see the table above):
 
 ```markdown
 # Security Review: {Feature Name}
@@ -130,7 +132,7 @@ Write to **both** `approvals/secops-security.md` AND Confluence Approval Checkli
 ## Conditions for Approval
 - [ ] {condition}
 
-## Confluence Checklist Updated: Yes
+## Recorded on the design page: Yes
 ## Jira Comment Posted: Yes (if security requirements apply)
 ```
 
@@ -308,7 +310,7 @@ Detailed security knowledge lives in `references/` — read the relevant file fo
 
 **When**: After architecture approval, before implementation begins.
 **What**: Threat assessment, security requirements, scanning configuration.
-**Output**: `approvals/secops-security.md` in sprint folder + Confluence Approval Checklist.
+**Output**: the review in its home (see "One home for each output"), link and verdict in `approvals/secops-security.md`.
 
 **Gate Checklist**:
 - [ ] Threat model completed for the feature
@@ -318,15 +320,15 @@ Detailed security knowledge lives in `references/` — read the relevant file fo
 - [ ] Compliance requirements identified (GDPR, PCI-DSS, etc.)
 - [ ] Security scanning configuration defined
 - [ ] No CRITICAL or HIGH findings unaddressed
-- [ ] Confluence Approval Checklist updated with security sign-off
+- [ ] Review recorded on the design page
 - [ ] Security requirements added to Jira Story (if applicable)
 
 ### Sprint Folder Integration
 
-| Phase | File | Also In | Content |
+| Phase | Git file: link and verdict | Home of the text | Content |
 |-------|------|---------|---------|
-| Pre-implementation | `approvals/secops-security.md` | Confluence Approval Checklist | Security review, threat model, requirements |
-| Security requirements | `approvals/secops-security.md` | Jira Story comment | Security-specific AC |
+| Pre-implementation | `approvals/secops-security.md` | The security section of the design page | Security review, threat model, requirements |
+| Security requirements | `approvals/secops-security.md` | Ticket comment | Security-specific AC |
 | Post-review | Collaboration with `/rev` | Jira ticket comment | Security findings in code review |
 | Post-testing | Collaboration with `/e2e` | Jira ticket comment | Security test results |
 
@@ -406,8 +408,8 @@ Before starting any security review:
 After completing security review:
 
 - [ ] All CRITICAL and HIGH findings addressed or accepted with justification
-- [ ] Security review report saved to `approvals/secops-security.md` (Git)
-- [ ] Confluence Approval Checklist updated with security sign-off
+- [ ] Security review report saved in its home, link and verdict in `approvals/secops-security.md` (Git)
+- [ ] Review recorded on the design page
 - [ ] Security requirements added as Jira Story comment (if applicable)
 - [ ] Scanning configuration documented for CI/CD
 - [ ] Security test cases communicated to `/qa`
