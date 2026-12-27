@@ -566,6 +566,81 @@ def test_a_hash_that_starts_no_comment_does_not_hide_a_guarded_command(commit_ga
     assert commit_gate.is_guarded_command(command)
 
 
+GUARDED_COMMANDS_BETWEEN_TWO_APOSTROPHES_THE_SHELL_DOES_NOT_QUOTE_WITH = [
+    "# Don't include the lockfile\ngit add src && git commit -m \"feat: x\"\n# That's all",
+    "git add -A   # everything, don't skip\ngit commit -m \"wip\"   # we'll squash later",
+    "# Don't push yet\ngit commit -F - <<'EOF'\nfix: it's done\nEOF",
+    "# Don't forget the reviewers\ngh pr create --fill\n# that's the last step",
+    "echo start # say \"hi\ngit push\necho end # \"done",
+    "git status # note \\\ngit push",
+    "cat > a.md <<'EOF'\nDon't forget the tests.\nEOF\ngit add a.md && git commit -m notes\n"
+    "cat > b.md <<'EOF'\nIt's done.\nEOF",
+    "cat > a.md <<EOF\nDon't\nEOF\ngit push\ncat > b.md <<EOF\nIt's\nEOF",
+    "cat > a.md <<\\EOF\nDon't\nEOF\ngit push\ncat > b.md <<\"EOF\"\nIt's\nEOF",
+    "cat <<-EOF\n\tDon't\n\tEOF\ngit push\ncat <<-EOF\n\tIt's\n\tEOF",
+    "cat <<A <<B\nDon't\nA\nstill\nB\ngit push\ncat <<A\nIt's\nA",
+    "gh issue create --body \"$(cat <<'EOF'\nsay \"hi\nEOF\n)\"\ngit push\n"
+    "gh issue create --body \"$(cat <<'EOF'\nsay \"bye\nEOF\n)\"",
+    "# Don't wait\ngit commit -m \"Fix it\n\nCloses #12\"\n# that's it",
+    "# Don't wait\necho $((1<<2))\ngit push\n# that's it",
+]
+
+
+@pytest.mark.parametrize(
+    "command", GUARDED_COMMANDS_BETWEEN_TWO_APOSTROPHES_THE_SHELL_DOES_NOT_QUOTE_WITH
+)
+def test_an_apostrophe_in_a_comment_or_a_heredoc_does_not_hide_a_guarded_command(
+    commit_gate, command
+):
+    assert commit_gate.is_guarded_command(command)
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "echo \"a\n# b\"\ngit push\necho \"c\n# d\"",
+        "echo a\\\n#b && git push",
+        "bash <<'EOF'\ngit push\nEOF",
+    ],
+)
+def test_the_text_as_it_stands_is_read_as_well(commit_gate, command):
+    assert commit_gate.is_guarded_command(command)
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "gh pr comment 80 --body \"A new test.\nCloses #12\"",
+        "# Don't commit here\ngit status\n# that's all, no push",
+        "cat > a.md <<'EOF'\nDon't commit.\nEOF\ngit status\ncat > b.md <<'EOF'\nIt's a push.\nEOF",
+    ],
+)
+def test_reading_without_comments_and_heredocs_blocks_no_harmless_command(commit_gate, command):
+    assert not commit_gate.is_guarded_command(command)
+
+
+@pytest.mark.parametrize(
+    "command, expected",
+    [
+        ("git status # note\nls", "git status \nls"),
+        ("echo a#b '# c' \"# d\" \\# e", "echo a#b '# c' \"# d\" \\# e"),
+        ("echo \"a\n# b\" # c", "echo \"a\n# b\" "),
+        ("cat <<'EOF' # c\nbody\nEOF\nls", "cat <<'EOF' \nls"),
+        ("cat <<-EOF\n\tbody\n\tEOF\nls", "cat <<-EOF\nls"),
+        ("cat <<EOF\nbody\n EOF\n\tEOF\nEOF\nls", "cat <<EOF\nls"),
+        ("echo \"$(cat <<'EOF'\nsay \"hi\nEOF\n)\"\nls", "echo \"$(cat <<'EOF'\n)\"\nls"),
+        ("cat <<\"END OF\"\nbody\nEND OF\nls", "cat <<\"END OF\"\nls"),
+        ("cat <<A; cat <<B\na\nA\nb\nB\nls", "cat <<A; cat <<B\nls"),
+        ("cat <<EOF\nno end\nls", "cat <<EOF\nno end\nls"),
+        ("cat <<< word\nword\nls", "cat <<< word\nword\nls"),
+        ("echo 'a <<EOF'\nls\nEOF", "echo 'a <<EOF'\nls\nEOF"),
+        ("echo $((1<<2))\nls", "echo $((1<<2))\nls"),
+    ],
+)
+def test_the_shell_reading_leaves_out_comments_and_heredoc_bodies(commit_gate, command, expected):
+    assert commit_gate.as_the_shell_reads(command) == expected
+
+
 def test_comments_are_left_out_of_a_command_too_long_to_tokenise(commit_gate, monkeypatch):
     monkeypatch.setattr(commit_gate, "MAX_TOKENISED_COMMAND_CHARACTERS", 10)
     assert not commit_gate.is_guarded_command("git status # then commit")

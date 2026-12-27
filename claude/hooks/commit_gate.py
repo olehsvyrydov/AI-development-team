@@ -48,6 +48,10 @@ USER_DECISION = (
 PUNCTUATION = "();<>|&\n"
 COMMENT_MAY_FOLLOW = frozenset(" \t;&|()")
 COMMAND_MAY_FOLLOW = re.compile(r"[;&|(`]")
+HEREDOC_START = re.compile(
+    r"""(?<!<)<<(-?)(?!<)[ \t]*((?:'[^']*'|"[^"]*"|\\.|[^\s;&|()<>'"\\])+)"""
+)
+HEREDOC_END_QUOTING = re.compile(r"""['"\\]""")
 QUOTING_STATES = frozenset({"'", '"', "\\"})
 SEPARATOR_OPERATORS = frozenset({";;", "&&", "||", "|&", ";", "&", "|", "(", ")", "\n"})
 REDIRECTION_OPERATORS = frozenset(
@@ -169,23 +173,66 @@ def names_a_command(text: str) -> bool:
 def line_without_comment(line: str) -> str:
     if "#" not in line:
         return line
-    quote = ""
+    length = scan_line(line).length_before_comment
+    return line if names_a_command(line[length:]) else line[:length]
+
+
+class Heredoc(NamedTuple):
+    end: str
+    tabs_may_precede_end: bool
+
+    def ends_at(self, line: str) -> bool:
+        return (line.lstrip("\t") if self.tabs_may_precede_end else line) == self.end
+
+
+class LineScan(NamedTuple):
+    length_before_comment: int
+    open_quote: str
+    heredocs: list[Heredoc]
+
+
+def scan_line(line: str, quote: str = "") -> LineScan:
+    heredocs: list[Heredoc] = []
     at_word_start = True
     characters = iter(enumerate(line))
     for position, character in characters:
+        if character == "<" and quote != "'":
+            start = HEREDOC_START.match(line, position)
+            if start:
+                end = HEREDOC_END_QUOTING.sub("", start.group(2))
+                heredocs.append(Heredoc(end, bool(start.group(1))))
         if quote:
             if character == quote:
                 quote = ""
             elif character == "\\" and quote == '"':
                 next(characters, None)
         elif character == "#" and at_word_start:
-            return line if names_a_command(line[position:]) else line[:position]
+            return LineScan(position, quote, heredocs)
         elif character == "\\":
             next(characters, None)
         elif character in "'\"":
             quote = character
         at_word_start = not quote and character in COMMENT_MAY_FOLLOW
-    return line
+    return LineScan(len(line), quote, heredocs)
+
+
+def as_the_shell_reads(command: str) -> str:
+    if "#" not in command and "<<" not in command:
+        return command
+    lines = command.split("\n")
+    possible_ends = {line.lstrip("\t") for line in lines}
+    kept: list[str] = []
+    quote = ""
+    open_heredocs: deque[Heredoc] = deque()
+    for line in lines:
+        if open_heredocs:
+            if open_heredocs[0].ends_at(line):
+                open_heredocs.popleft()
+            continue
+        length, quote, heredocs = scan_line(line, quote)
+        kept.append(line[:length])
+        open_heredocs.extend(heredoc for heredoc in heredocs if heredoc.end in possible_ends)
+    return "\n".join(kept)
 
 
 def command_segments(command: str) -> list[list[str]]:
@@ -455,12 +502,17 @@ def is_guarded_command(command: str) -> bool:
     joined = join_continuations(command)
     if not GIT_OR_GH_WORD.search(joined):
         return False
-    if len(joined) > MAX_TOKENISED_COMMAND_CHARACTERS:
-        return mentions_guarded_command(join_continuations(without_comments(command)))
-    try:
-        return any(is_guarded_segment(segment) for segment in joined_command_segments(joined))
-    except ValueError:
-        return mentions_guarded_command(join_continuations(without_comments(command)))
+    if len(joined) <= MAX_TOKENISED_COMMAND_CHARACTERS:
+        readings = dict.fromkeys((joined, join_continuations(as_the_shell_reads(command))))
+        try:
+            return any(
+                is_guarded_segment(segment)
+                for reading in readings
+                for segment in joined_command_segments(reading)
+            )
+        except ValueError:
+            pass
+    return mentions_guarded_command(join_continuations(without_comments(command)))
 
 
 def echoable(value: object, pattern: re.Pattern) -> str:
