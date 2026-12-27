@@ -23,7 +23,7 @@ format has the same parts under other names.
    A word in capitals stands for your value: the folder name of the change, a commit, a path. The design, the
    threat model and the tasks of a change are files in its folder. For a pull request, work on a copy of its
    head, so that the checkout stays as it is:
-   `mkdir -p SCRATCH && git archive HEAD_SHA PATH | tar -x -C SCRATCH`. With no pull request, read what is
+   `mkdir -p SCRATCH && git archive HEAD_SHA DIR | tar -x -C SCRATCH`. With no pull request, read what is
    checked out and name its commit, as `delivering-a-review.md` says.
    *Done when* you can list the documents, the changes in build order and the stated non-goals.
 2. **Run the gates**: the format's own validation, and a link check where the build or the machine has one.
@@ -69,6 +69,24 @@ that bears on it. Choose situations from the requirements that restrict (the ref
 of rules): first those for which another requirement or document states a different case, then those whose
 scenarios leave a case of the sentence unshown. Stop after three in a row that confirm nothing, or at ten in
 an ordinary review; a deep review walks every requirement that restricts. Say how many were walked.
+
+## A specification of a user interface or of an API
+
+It is reviewed with the same dimensions. These rows are where such a text most often stays silent:
+
+| Ask | Evidence that settles it |
+|---|---|
+| Does every screen and every request have its states: loading, empty, partial, failed, offline, signed out? | The screens beside the states, with the cell that is empty |
+| Is the message for each invalid input and for each error of the API stated, with what the user can do next? | The errors the API can return beside the text that is shown |
+| Is accessibility required in terms that can be tested: the level, keyboard operation, focus order, names, contrast? | The requirement, or its absence |
+| What happens on a small screen, at twice the text size, with long text, in a right-to-left language, with a plural? | The rule for each |
+| Does a budget for speed name its measure and its device? | The number, with its unit and where it is measured |
+| Which data leaves for analytics or a third party, and under which consent? | The requirement beside each outgoing call |
+| For an API: is every operation's failure, limit, paging, repeat-safety and authorisation stated? Is a change compatible with clients already released? | The description linted, and compared with the released one for breaking changes, with the tools of `review-toolbox.md` |
+| For a mobile client: a permission refused, an app one release behind, a deep link? | The scenario for each |
+
+For a screen, every row applies but the one that opens "For an API"; the last row applies when the screen runs
+in a mobile client. For an API alone, that one row and the row on data that leaves.
 
 ## Mechanical traces
 

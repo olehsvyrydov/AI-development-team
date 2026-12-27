@@ -3,18 +3,34 @@
 A tool earns its place in a review by answering a question of the **review plan** (`review-plan.md`) with
 evidence. Choose by the question, then by what is at hand.
 
+In the commands of these references a word in capitals stands for your value (`PID`, `NAME`, `DIR`), and the
+`gh` client fills in `{owner}` and `{repo}` itself.
+
 ## At hand, and missing
 
 **At hand** is what the review can use now, in this order:
 
 1. **The project's own gates**: what its build and its workflow already run.
-2. **What the machine has**: a program on the path, a library in a local dependency cache, a container image
-   already pulled of a tool that runs and ends.
+2. **What the machine has**: a program on the path, a library in a local dependency cache, a tool already in
+   the cache of its runner, a container image already pulled of a tool that runs and ends.
 
 Everything else is **missing**: a tool that would have to be fetched, and one that needs a server, an account
 or a token, such as SonarQube or a hosted scanner, also where its image is already pulled. The review fetches
 no tool and starts no server unasked: a missing tool is advised. Reading a standard or a manual on the web is
 reading, and needs no asking.
+
+The diagnostics references type commands that run a tool through `uvx`, `uv run --with`, `npx`, `go run` or
+`npm install --no-save`. Each of these fetches a tool that is not there, so first learn whether it is:
+
+- `uvx --offline TOOL --version` answers from uv's cache alone, and
+  `uv run --offline --no-project --with TOOL TOOL --version` for a tool that runs on top of the project's
+  environment. Without `--no-project` the probe writes the project's lock file and environment.
+- `ls node_modules/.bin/TOOL` answers from the project. `npx --no-install TOOL --version` also answers from
+  npx's own cache, where another package of the command's name may be the one that runs.
+- `command -v TOOL` answers from the path. It is also the probe for a Go tool: `go run TOOL@latest` asks the
+  module proxy on every run, so the module cache does not make the tool at hand.
+
+A tool that its probe does not find is missing: advise it, and run its command once the requester agrees.
 
 - A tool's report is a list of **candidates**. A candidate becomes a finding once it is reproduced or read in
   the code.
@@ -42,10 +58,10 @@ a measurement that missed its bound, is given with the toolkit advice at the end
 
 Read the build and workflow files **of the head**, which is seldom what is checked out. `HEAD` is set in the
 same shell call, as in the quick pass; a head that the local repository lacks is fetched first with
-`git fetch origin pull/N/head`.
+`git fetch origin "pull/$N/head"`.
 
 ```bash
-git ls-tree --name-only "$HEAD" | grep -E '^(build\.gradle.*|pom\.xml|package\.json|pyproject\.toml|go\.mod|Cargo\.toml|Makefile|\.pre-commit-config\.yaml)$'
+git ls-tree --name-only "$HEAD" | grep -E '^(build\.gradle.*|pom\.xml|package\.json|pyproject\.toml|requirements.*\.txt|go\.mod|Cargo\.toml|CMakeLists\.txt|Makefile|\.pre-commit-config\.yaml)$'
 for f in $(git ls-tree -r --name-only "$HEAD" .github/workflows); do                      # triggers and steps
   echo "== $f"; git show "$HEAD:$f" | grep -nE '^on:|^  (push|pull_request|workflow_dispatch|schedule)|^\s*(- )?(run|uses):'
 done
@@ -54,9 +70,10 @@ done
 What a gate such as `check` runs is in the build scripts: read them at the head with `git show`.
 
 ```bash
-for t in java javadoc jcmd jfr jdeps asprof mvn perf hyperfine k6 semgrep codeql gitleaks osv-scanner trivy grype \
-         syft hadolint checkov actionlint zizmor lychee vale openspec sonar-scanner docker node python3 uv go \
-         cargo jq gh glab; do
+for t in java javadoc jcmd jfr jdeps asprof mvn node npx python3 uv uvx go cargo rustc gcc g++ clang clang-tidy \
+         cppcheck valgrind gdb cmake perf hyperfine k6 semgrep codeql gitleaks osv-scanner trivy grype syft \
+         hadolint checkov actionlint zizmor lychee vale openspec sonar-scanner staticcheck govulncheck docker jq \
+         gh glab; do
   printf '%-14s %s\n' "$t" "$(command -v "$t" || echo -)"
 done
 
@@ -75,10 +92,10 @@ docker images --format '{{.Repository}}:{{.Tag}}' 2>/dev/null |
 | Stack | Tools |
 |---|---|
 | JVM | JMH with `-prof gc` (time and bytes for each call) when its jars are in a local cache; otherwise a hand-written loop (`jvm-diagnostics.md`) |
-| JS and TS | `vitest bench`, tinybench, mitata |
-| Python | pytest-benchmark, pyperf |
-| Go | `go test -bench . -benchmem`, benchstat to compare two runs |
-| Rust | criterion, divan |
+| JS and TS | `vitest bench`, tinybench, mitata; a hand-written loop and the delay of the event loop (`node-diagnostics.md`) |
+| Python | `python -m timeit` on two input sizes (`python-diagnostics.md`); pytest-benchmark, pyperf |
+| Go | `go test -bench . -benchmem`, benchstat to compare two runs (`go-diagnostics.md`) |
+| Rust | criterion, divan; a timed loop with `black_box` on two input sizes (`native-diagnostics.md`) |
 | Any | hyperfine for a command; k6, wrk or vegeta for a service; `EXPLAIN (ANALYZE, BUFFERS)` for a query; Lighthouse for a page |
 
 Worth advising when the change touches a path with a stated budget and only a hand-written loop is at hand.
@@ -88,10 +105,10 @@ Worth advising when the change touches a path with a stated budget and only a ha
 | Stack | Tools |
 |---|---|
 | JVM | Flight Recorder read with `jfr view` or JDK Mission Control; async-profiler (`asprof`) for flame graphs of CPU, wall clock, allocation and locks |
-| JS and TS | `node --cpu-prof`, clinic.js, 0x; the browser's performance panel |
-| Python | py-spy, scalene |
-| Go | pprof |
-| Rust and native | cargo-flamegraph, samply, perf |
+| JS and TS | `node --cpu-prof`, read as `node-diagnostics.md` shows; clinic.js, 0x; the browser's performance panel |
+| Python | `cProfile` with `pstats`, py-spy (`python-diagnostics.md`); scalene |
+| Go | pprof on a benchmark's CPU profile (`go-diagnostics.md`) |
+| Rust, C and C++ | cargo-flamegraph, samply, perf (`native-diagnostics.md`) |
 
 Worth advising when a measurement misses its bound and reading does not say why.
 
@@ -100,10 +117,10 @@ Worth advising when a measurement misses its bound and reading does not say why.
 | Stack | Tools |
 |---|---|
 | JVM | the thread's allocated-bytes counter; Flight Recorder allocation views; `jcmd GC.class_histogram`; a heap dump read with Eclipse MAT; JOL for the layout of one object; native memory tracking; the GC log |
-| JS and TS | heap snapshots (`node --heapsnapshot-signal`), the browser's memory panel |
-| Python | memray, tracemalloc |
-| Go | pprof heap profile |
-| Rust and native | heaptrack, valgrind massif, dhat |
+| JS and TS | `node --heap-prof`, what stays after a collection, heap snapshots (`node-diagnostics.md`); the browser's memory panel |
+| Python | `tracemalloc` snapshots compared (`python-diagnostics.md`); memray |
+| Go | pprof on a memory profile, by function and by line; escape analysis (`go-diagnostics.md`) |
+| Rust, C and C++ | the address and leak sanitizers (`native-diagnostics.md`); heaptrack, valgrind massif, dhat |
 
 **What is a running JVM doing?** `jcmd` and `jstat` answer from the command line what jconsole and VisualVM
 show in a window, and Flight Recorder keeps the record. The commands are in `jvm-diagnostics.md`.
@@ -113,9 +130,10 @@ show in a window, and Flight Recorder keeps the record. The commands are in `jvm
 | Stack | Tools |
 |---|---|
 | JVM | jcstress for the memory model; Lincheck for linearisability; `jcmd Thread.print` names a deadlock; Flight Recorder views `contention-by-site` and `pinned-threads` |
-| Go | `go test -race` |
+| Go | `go test -race`; a count of goroutines before and after; the dump of a running process (`go-diagnostics.md`) |
+| Python | no race detector: a stress run with a short switch interval (`python-diagnostics.md`) |
 | Rust | loom, Miri, the thread sanitizer |
-| Native | the thread sanitizer |
+| C and C++ | the thread sanitizer (`native-diagnostics.md`) |
 
 Worth advising when the change adds state shared between threads and its tests run on one thread.
 
@@ -136,10 +154,11 @@ advising when the change enforces refusals: it mutates every line, where the scr
 | Stack | Tools |
 |---|---|
 | JVM | SpotBugs with FindSecBugs, PMD, Error Prone, NullAway; detekt for Kotlin (`backend-review.md`) |
-| JS and TS | `tsc --noEmit` in strict mode, ESLint with typescript-eslint (`frontend-review.md`) |
-| Python | ruff, mypy or pyright, bandit |
-| Go | `go vet`, staticcheck, gosec |
-| Rust | clippy (`../../../../development/languages/rust/references/rust-review.md`) |
+| JS and TS | `tsc --noEmit` with the strict flags, ESLint with the rules a review imposes (`node-diagnostics.md`, `frontend-review.md`) |
+| Python | ruff with the review's rule sets, mypy or pyright, bandit (`python-diagnostics.md`, `python-review.md`) |
+| Go | `go vet`, staticcheck, gosec (`go-diagnostics.md`, `go-review.md`) |
+| Rust | clippy (`../../../../development/languages/rust/references/rust-review.md`); the tests in the release profile too (`native-diagnostics.md`) |
+| C and C++ | the compiler's warnings and `-fanalyzer`, the sanitizers, clang-tidy, cppcheck (`native-diagnostics.md`, `c-cpp-review.md`) |
 | SQL | squawk, sqlfluff (`../../../../development/languages/sql/references/sql-review.md`) |
 | Any | Semgrep with a named rule set; CodeQL with its security suite; SonarQube, which needs a server and a token and also follows trends across changes |
 
@@ -169,7 +188,11 @@ adds configuration, fixtures or history from elsewhere: both answer what reading
 | Dead code | knip; vulture; staticcheck; cargo-machete |
 | Duplication | PMD CPD, jscpd |
 | Complexity of a unit | PMD metrics, lizard, radon, gocyclo |
-| Where defects gather | `git log --format= --name-only \| sort \| uniq -c \| sort -rn`: files that change most, read beside their complexity |
+| Where defects gather | the files that change most, read beside their complexity; the command is below |
+
+```bash
+git log --format= --name-only | sort | uniq -c | sort -rn | head -20      # the files that change most
+```
 
 **Does the documentation hold?** `javadoc -Xdoclint:all`, TypeDoc, rustdoc with `missing_docs`; doctests;
 Spectral for an OpenAPI description; lychee for links; markdownlint and vale for prose.
@@ -183,7 +206,8 @@ repository. The Java wiring is in `../../../../development/languages/java/refere
 ## Sources
 
 A dimension rests on a source as much as on a tool. Name the sources in the review plan, read each before
-judging the dimension it grounds, and advise the ones that could not be read.
+judging the dimension it grounds, and advise the ones that could not be read. `asking-for-knowledge.md` has
+the order in which to look, the plugin's own knowledge by domain, and how to ask another agent.
 
 | Dimension | Sources |
 |---|---|
