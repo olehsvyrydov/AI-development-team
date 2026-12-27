@@ -91,8 +91,10 @@ Retired numbers: {C4 since 2.0.0, X7 since 2.1.0, or: none}
 - **A level changes.** With a new or changed row the level goes back to `Proposed` with a higher version until the row is approved,
   and with a roadmap its gate goes to pending with that version. The same holds for a row that was built differently from what was
   approved, and for a correction that changes what a row means. A row whose part or design was dropped leaves the page and the
-  drawing; the yes to dropping it approves the higher version. A planned row that starts to run as it was approved, and a
-  correction that leaves the meaning as it was, keep the version and the approval.
+  drawing, and the level gets a higher version. The approver's yes to dropping it approves that version, unless another row still
+  waits for its yes: then the level stays `Proposed`. With a roadmap its gate follows: recorded again with the new version and that
+  yes, or left pending with the new version. A planned row that starts to run as it was approved, and a correction that leaves the
+  meaning as it was, keep the version and the approval.
 - **Exchanges** join parts, containers, outside systems or people. The arrow starts at the side that begins the exchange, and what
   comes back stands in the same row. At level 1 they are named in words, at level 2 each gets a number.
   An exchange stands on the page of each part it joins. One that all parts use, signing in for example, stands on the page of the

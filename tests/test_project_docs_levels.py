@@ -249,7 +249,10 @@ def level_change_rule() -> str:
         "roadmap its gate goes to pending with that version.",
         "The same holds for a row that was built differently from what was approved, and for a correction that changes what a row "
         "means.",
-        "A row whose part or design was dropped leaves the page and the drawing; the yes to dropping it approves the higher version.",
+        "A row whose part or design was dropped leaves the page and the drawing, and the level gets a higher version.",
+        "The approver's yes to dropping it approves that version, unless another row still waits for its yes: then the level stays "
+        "`Proposed`.",
+        "With a roadmap its gate follows: recorded again with the new version and that yes, or left pending with the new version.",
         "A planned row that starts to run as it was approved, and a correction that leaves the meaning as it was, keep the version "
         "and the approval.",
     ],
@@ -264,10 +267,12 @@ def test_every_way_of_changing_a_level_says_what_becomes_of_its_approval(rule: s
         ("Rebuild a system that runs", "After each step", "With a roadmap the gates stay passed: their notes name the version of the "
          "target, and that version has not changed."),
         ("System, level by level", "Level 4", "A row that runs as it was approved leaves the version and the approval of its level alone."),
-        ("New feature", "The design changes after its approval", "The design is dropped: **ask**, and take its \"planned\" rows off the "
+        ("New feature", "The design changes after its approval", "The design is dropped: **ask** the approver, and after the yes take its \"planned\" rows off the "
          "system overview, see \"A level changes\" in [templates/system.md](templates/system.md)."),
-        ("Part dropped", "Remove it from the system overview", "With a roadmap its gate is recorded again, with the new version and "
-         "that yes."),
+        ("Part dropped", "Remove it from the system overview", "Level 2 gets a higher version, approved with the approver's yes to "
+         "dropping the part, unless another row still waits for its yes; without such a yes, **ask**."),
+        ("Part dropped", "Remove it from the system overview", "With a roadmap its gate follows, see \"A level changes\" in "
+         "[templates/system.md](templates/system.md)."),
         ("Feature shipped", "what was built differently", "What was built differently on level 1 or 2 is a change of that level: "
          "\"System, level by level\", step 5."),
         ("A page is wrong", "A living page", "The correction changes what an approved level or the approved page of a part says: "

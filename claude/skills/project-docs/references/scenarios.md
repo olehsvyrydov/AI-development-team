@@ -122,8 +122,9 @@ described on both pages.
 5. Status `In review`. **Ask** for approval, naming the version. After the yes: `Approved`, with title, version and date. The epic and
    the tickets follow `fid-lifecycle`.
 6. The design changes after its approval: raise the version, list what changed, status back to `In review`, **ask** again. Work on
-   the part that changed waits. A correction that leaves the meaning as it was keeps the approval. The design is dropped: **ask**,
-   and take its "planned" rows off the system overview, see "A level changes" in [templates/system.md](templates/system.md).
+   the part that changed waits. A correction that leaves the meaning as it was keeps the approval. The design is dropped: **ask**
+   the approver, and after the yes take its "planned" rows off the system overview, see "A level changes" in
+   [templates/system.md](templates/system.md).
 
 **Ends when** every goal has a scenario that proves it, every refusal has a test, every open question has a role that answers it, and the log
 shows the design.
@@ -163,8 +164,8 @@ A fact in an old record turns out to have been wrong: leave the text, and add un
    deleted.
 3. **Ask** before archiving the page. Until then its status line says `Outdated: dropped on {date}, see {link}`.
 4. Remove it from the system overview, and its exchanges from the pages of its neighbours. Their numbers go to "Retired numbers".
-   Level 2 gets a higher version, approved with the yes to dropping the part; without such a yes, **ask**. With a roadmap its gate
-   is recorded again, with the new version and that yes.
+   Level 2 gets a higher version, approved with the approver's yes to dropping the part, unless another row still waits for its yes;
+   without such a yes, **ask**. With a roadmap its gate follows, see "A level changes" in [templates/system.md](templates/system.md).
 
 **Ends when** no living page counts on the part, and its number is marked as used.
 
