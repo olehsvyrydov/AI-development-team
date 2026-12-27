@@ -131,9 +131,10 @@ A project's `per-file-ignores` still apply; `--isolated` runs without its config
 
 Without `--strict`, mypy checks the functions that have annotations: it finds an `Optional` value used without
 a check, also one that a dependency returns. For that it resolves the project's imports, so it runs on top of
-the project's environment like the test tools, or is told the interpreter:
-`uvx mypy --python-executable env/bin/python app.py`. Where it cannot find a dependency it reports
-`import-not-found` and says nothing about what the dependency returns. Each hit is a candidate.
+the project's environment like the test tools; in a project that uv does not manage,
+`uv run --no-project --python .venv/bin/python --with mypy mypy app.py`. On that interpreter mypy also checks
+for the project's version of Python. Where it cannot find a dependency it reports `import-not-found` and says
+nothing about what the dependency returns. Each hit is a candidate.
 
 ## Dependencies
 
