@@ -184,11 +184,13 @@ class Heredoc(NamedTuple):
 class LineScan(NamedTuple):
     length_before_comment: int
     open_quote: str
+    is_continued: bool
     heredocs: list[Heredoc]
 
 
 def scan_line(line: str, quote: str = "") -> LineScan:
     heredocs: list[Heredoc] = []
+    is_continued = False
     at_word_start = True
     characters = iter(enumerate(line))
     for position, character in characters:
@@ -197,19 +199,17 @@ def scan_line(line: str, quote: str = "") -> LineScan:
             if start:
                 end = HEREDOC_END_QUOTING.sub("", start.group(2))
                 heredocs.append(Heredoc(end, bool(start.group(1))))
-        if quote:
+        if character == "\\" and quote != "'":
+            is_continued = next(characters, None) is None
+        elif quote:
             if character == quote:
                 quote = ""
-            elif character == "\\" and quote == '"':
-                next(characters, None)
         elif character == "#" and at_word_start:
-            return LineScan(position, quote, heredocs)
-        elif character == "\\":
-            next(characters, None)
+            return LineScan(position, quote, False, heredocs)
         elif character in "'\"":
             quote = character
         at_word_start = not quote and character in COMMENT_MAY_FOLLOW
-    return LineScan(len(line), quote, heredocs)
+    return LineScan(len(line), quote, is_continued, heredocs)
 
 
 def as_the_shell_reads(command: str) -> str:
@@ -219,13 +219,14 @@ def as_the_shell_reads(command: str) -> str:
     possible_ends = {line.lstrip("\t") for line in lines}
     kept: list[str] = []
     quote = ""
+    is_continued = False
     open_heredocs: deque[Heredoc] = deque()
     for line in lines:
-        if open_heredocs:
+        if open_heredocs and not is_continued:
             if open_heredocs[0].ends_at(line):
                 open_heredocs.popleft()
             continue
-        length, quote, heredocs = scan_line(line, quote)
+        length, quote, is_continued, heredocs = scan_line(line, quote)
         kept.append(line[:length])
         open_heredocs.extend(heredoc for heredoc in heredocs if heredoc.end in possible_ends)
     return "\n".join(kept)

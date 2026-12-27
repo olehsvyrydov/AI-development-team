@@ -609,6 +609,8 @@ GUARDED_COMMANDS_BETWEEN_TWO_APOSTROPHES_THE_SHELL_DOES_NOT_QUOTE_WITH = [
     "gh issue create --body \"$(cat <<'EOF'\nsay \"bye\nEOF\n)\"",
     "# Don't wait\ngit commit -m \"Fix it\n\nCloses #12\"\n# that's it",
     "# Don't wait\necho $((1<<2))\ngit push\n# that's it",
+    "# Don't\ncat <<'EOF' | \\\n  gh pr create --body-file -\nit's done\nEOF\nls",
+    "# Don't skip the docs\ncat > notes.md <<'EOF' \\\n  && git add notes.md && git commit -m notes\nIt's done.\nEOF\necho done",
 ]
 
 
@@ -657,6 +659,10 @@ def test_reading_without_comments_and_heredocs_blocks_no_harmless_command(commit
         ("echo \"$(cat <<'EOF'\nsay \"hi\nEOF\n)\"\nls", "echo \"$(cat <<'EOF'\n)\"\nls"),
         ("cat <<\"END OF\"\nbody\nEND OF\nls", "cat <<\"END OF\"\nls"),
         ("cat <<A; cat <<B\na\nA\nb\nB\nls", "cat <<A; cat <<B\nls"),
+        ("cat <<EOF | \\\n  tr a b\nbody\nEOF\nls", "cat <<EOF | \\\n  tr a b\nls"),
+        ("cat <<EOF \"x\\\ny\"\nbody\nEOF\nls", "cat <<EOF \"x\\\ny\"\nls"),
+        ("cat <<EOF x\\\\\nbody\nEOF\nls", "cat <<EOF x\\\\\nls"),
+        ("cat <<EOF # c \\\nbody\nEOF\nls", "cat <<EOF \nls"),
         ("cat <<EOF\nno end\nls", "cat <<EOF\nno end\nls"),
         ("cat <<< word\nword\nls", "cat <<< word\nword\nls"),
         ("echo 'a <<EOF'\nls\nEOF", "echo 'a <<EOF'\nls\nEOF"),
