@@ -199,6 +199,12 @@ def test_verify_audits_the_short_design_by_its_labels() -> None:
     assert [part for part in expected if part not in labels] == []
 
 
+def test_closed_is_set_alone_for_research_and_asked_for_on_an_incident() -> None:
+    alone, ask = permission_columns()
+    assert "Closed for research or a meeting" in alone
+    assert "Closed for an incident" in ask
+
+
 def statuses_set_alone() -> list[str]:
     alone, _ = permission_columns()
     listed = alone.split("Set a status that reports what is so:", 1)[1]

@@ -123,7 +123,7 @@ section makes sense to a reader who arrived there from a search. A diagram has i
 | Create a page in the project's own space | Delete, archive or move a page; restructure or rename a section |
 | Update a living page | Change who can see or edit something, or make a link public |
 | Add a record; mark its predecessor superseded once the new one is accepted | Open a new space |
-| Set a status that reports what is so: Draft, Proposed, In review, Planned, Current, Outdated, Open, Mitigated, Shipped, and Superseded once the successor is accepted | Set a status that decides for others: Accepted, Approved, Rejected, Deprecated, In test, Released, Ended, Withdrawn, Dropped, and Closed for an incident |
+| Set a status that reports what is so: Draft, Proposed, In review, Planned, Current, Outdated, Open, Mitigated, Shipped, Closed for research or a meeting, and Superseded once the successor is accepted | Set a status that decides for others: Accepted, Approved, Rejected, Deprecated, In test, Released, Ended, Withdrawn, Dropped, and Closed for an incident |
 
 **The owner is a person**, the one on the docs card. An agent that works in a role, product owner, architect or security included,
 records a review with its result, and never an approval. An approval is the owner's own statement about this version: record who,
