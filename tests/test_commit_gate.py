@@ -183,6 +183,9 @@ GUARDED_COMMANDS = [
     "git commit -m x",
     "git push origin -h",
     "/usr/bin/git commit",
+    "FOO+=x git push",
+    "a[0]=x git push",
+    "a[i+1]+=x git commit -m x",
 ]
 
 UNGUARDED_COMMANDS = [

@@ -63,7 +63,7 @@ SHELL_OPERATORS = tuple(
 SEGMENT_START_WORDS = frozenset(
     {"{", "!", "then", "do", "else", "elif", "if", "while", "until"}
 )
-ASSIGNMENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*=")
+ASSIGNMENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(?:\[[^\]]*\])?\+?=")
 
 ENV_SPLIT_STRING_OPTION = "--split-string"
 
