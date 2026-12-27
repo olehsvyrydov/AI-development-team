@@ -96,12 +96,15 @@ It prints the uncovered lines of each file. A project with its own runner has it
 A project may have left a strict flag off. Imposing it from the command line shows what it hides:
 
 ```bash
-npx --no-install tsc --version && npx --no-install eslint --version             # does the project have them?
+ls node_modules/.bin/tsc node_modules/.bin/eslint                               # does the project have them?
 npm install --no-save --ignore-scripts eslint typescript-eslint typescript      # if not: in the scratch copy, once agreed
 npx tsc --noEmit -p tsconfig.json --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes \
         --noImplicitReturns --noFallthroughCasesInSwitch
 npx tsc --noEmit -p tsconfig.json --extendedDiagnostics | grep -E 'Files:|Check time|Memory used'
 ```
+
+The first line reads what the project's own install put there. `npx --no-install tsc` is no such probe: it
+also answers from npx's own cache, where the package named `tsc` is not the compiler.
 
 `--noUncheckedIndexedAccess` finds `names[0].toUpperCase()` on a list that may be empty. For the rules the
 compiler does not have, a configuration written beside the scratch copy:

@@ -24,7 +24,8 @@ The diagnostics references type commands that run a tool through `uvx`, `uv run 
 
 - `uvx --offline TOOL --version` answers from uv's cache alone, and
   `uv run --offline --with TOOL TOOL --version` for a tool that runs on top of the project's environment.
-- `npx --no-install TOOL --version` answers from the project.
+- `ls node_modules/.bin/TOOL` answers from the project. `npx --no-install TOOL --version` also answers from
+  npx's own cache, where another package of the command's name may be the one that runs.
 - `command -v TOOL` answers from the path. It is also the probe for a Go tool: `go run TOOL@latest` asks the
   module proxy on every run, so the module cache does not make the tool at hand.
 
