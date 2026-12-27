@@ -19,11 +19,15 @@ or a token, such as SonarQube or a hosted scanner, also where its image is alrea
 no tool and starts no server unasked: a missing tool is advised. Reading a standard or a manual on the web is
 reading, and needs no asking.
 
-The diagnostics references type commands that run a tool through `uvx`, `npx`, `go run` or
+The diagnostics references type commands that run a tool through `uvx`, `uv run --with`, `npx`, `go run` or
 `npm install --no-save`. Each of these fetches a tool that is not there, so first learn whether it is:
-`uvx --offline TOOL --version` answers from the cache alone, `npx --no-install TOOL --version` from the
-project, and `command -v TOOL` from the path. A tool that none of them finds is missing: advise it, and run
-its command once the requester agrees.
+
+- `uvx --offline TOOL --version` answers from uv's cache alone, and
+  `uv run --offline --with TOOL TOOL --version` for a tool that runs on top of the project's environment.
+- `npx --no-install TOOL --version` answers from the project.
+- `command -v TOOL` answers from the path.
+
+A tool that its probe does not find is missing: advise it, and run its command once the requester agrees.
 
 - A tool's report is a list of **candidates**. A candidate becomes a finding once it is reproduced or read in
   the code.

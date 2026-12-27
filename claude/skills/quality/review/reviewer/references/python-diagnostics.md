@@ -1,10 +1,14 @@
 # Python Diagnostics — commands for measuring a change
 
 The commands a review of Python reaches for, as they are typed. Run them in the scratch copy of the change.
-The first part needs the interpreter alone. The tools of the second run through `uvx`, which installs nothing
-into the project and fetches a tool that is not yet in the user's cache: `uvx --offline TOOL --version` says
-whether it is there. A tool that is not is missing in the sense of `review-toolbox.md`: advise it, and run it
-once the requester agrees. Each command was run on Python 3.12 before it was written here.
+The first part needs the interpreter alone: `python3` stands for the interpreter of the project's environment,
+`uv run python` in a project that uv manages and `.venv/bin/python` otherwise. The tools of the second part
+install nothing into the project. One that only reads files runs through `uvx`, in an environment of its own.
+One that imports or resolves the project's packages (coverage, pytest, mypy) runs through `uv run --with`, on
+top of the project's environment. Both fetch a tool that is not yet in the user's cache:
+`uvx --offline TOOL --version` and `uv run --offline --with TOOL TOOL --version` say whether it is there. A
+tool that is not is missing in the sense of `review-toolbox.md`: advise it, and run it once the requester
+agrees. Each command was run on Python 3.12 before it was written here.
 
 ## Where the time goes
 
@@ -88,18 +92,26 @@ kill -ABRT $!                      # prints the Python stack of every thread, th
 
 ```bash
 PYTHONPATH=. python3 -X dev -m unittest discover -s tests
-uvx coverage run --branch --source=. -m unittest discover -s tests && uvx coverage report --show-missing --skip-covered
-PYTHONPATH=. uvx --with hypothesis pytest -q tests/test_props.py
+uv run --with coverage coverage run --branch --source=. -m unittest discover -s tests &&
+  uv run --with coverage coverage report --show-missing --skip-covered
+PYTHONPATH=. uv run --with pytest --with hypothesis pytest -q tests/test_props.py
 ```
 
-A project with pytest runs `uvx --with pytest-cov pytest --cov --cov-branch` instead. A property test finds
+Coverage and pytest import the project's packages, so they run on top of its environment. `uv run` brings
+that environment in line with the lock file, then adds the tool for the one command, on the project's
+interpreter: the tool is written neither into the environment nor into the lock file. A project that uv does
+not manage names its interpreter: `uv run --no-project --python env/bin/python --with coverage coverage run …`.
+Through `uvx` these tools run in an environment of their own, on another interpreter, where the first import
+of a dependency fails.
+
+A project with pytest runs `uv run --with pytest-cov pytest --cov --cov-branch` instead. A property test finds
 what an example misses: state carried from one call to the next, the empty input, the largest one.
 
 ## Static checks a review imposes
 
 ```bash
 uvx ruff check --no-cache --select E,F,B,S,ASYNC,UP,SIM,PLE --output-format concise .
-uvx mypy --no-error-summary app.py           # add --strict for code that claims to be fully typed
+uv run --with mypy mypy --no-error-summary app.py       # add --strict for code that claims to be fully typed
 uvx bandit -q -r . -f txt
 ```
 
@@ -111,7 +123,10 @@ uvx bandit -q -r . -f txt
 | `E`, `F`, `PLE` | a bare `except`, an undefined name, an unused import |
 
 Without `--strict`, mypy checks the functions that have annotations: it finds an `Optional` value used without
-a check. Each hit is a candidate.
+a check, also one that a dependency returns. For that it resolves the project's imports, so it runs on top of
+the project's environment like the test tools, or is told the interpreter:
+`uvx mypy --python-executable env/bin/python app.py`. Where it cannot find a dependency it reports
+`import-not-found` and says nothing about what the dependency returns. Each hit is a candidate.
 
 ## Dependencies
 
