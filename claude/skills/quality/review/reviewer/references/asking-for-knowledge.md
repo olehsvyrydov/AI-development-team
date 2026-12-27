@@ -18,8 +18,9 @@ costs the author more than a question does.
 
 1. **The project's own documents**: its specification, decision records, glossary and the comments in its
    code.
-2. **The plugin's knowledge.** Load the reference of the skill that owns the domain. `claude/skills/disambiguation.md`
-   names the owner of a task; the knowledge is in these folders of `claude/skills/`:
+2. **The plugin's knowledge.** Load the reference of the skill that owns the domain.
+   `../../../../disambiguation.md` names the owner of a task; the knowledge is in these folders of the skills
+   folder, four levels above this file (`../../../../`):
 
    | Domain | Folder |
    |---|---|
