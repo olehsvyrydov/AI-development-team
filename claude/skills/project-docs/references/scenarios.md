@@ -82,7 +82,7 @@ do when several levels were asked for in one go: [context-to-code.md](context-to
 
 1. Level 1 on the system overview: the goals first, from the product overview or proposed there; the people, those included who
    never sign in but whose data is kept; the outside systems. State `Proposed`. **Ask** for approval, naming the version, and wait
-   for the answer.
+   for the answer. In the smallest projects go on to step 2 first, and ask once for both.
 2. Level 2: first the contexts, then parts, containers, data owners and exchanges. With a roadmap, a second person or a second part
    also a short page for each part. **Ask** again; in the smallest projects this is one question for levels 1 and 2.
 3. Level 3, one part at a time in the order of the roadmap: its specification in full. **Ask** for each part. Without a roadmap:

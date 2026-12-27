@@ -188,6 +188,7 @@ def test_each_level_waits_for_an_answer_before_the_next_one() -> None:
     steps = scenario("System, level by level")
     assert [f"Level {number}" in step and "**Ask**" in step for number, step in enumerate(steps[:3], 1)] == [True] * 3
     assert "wait for the answer" in steps[0]
+    assert "In the smallest projects go on to step 2 first, and ask once for both." in steps[0]
 
 
 def test_a_changed_level_is_approved_again() -> None:
