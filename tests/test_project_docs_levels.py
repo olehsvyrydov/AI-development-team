@@ -147,6 +147,21 @@ SENTENCES = [
     ("references/templates/design.md", "going live on the page of its release"),
     ("references/context-to-code.md", "a change on level 1 or 2 is drawn there as planned at once"),
     ("references/scenarios.md", "Described and approved already: check that it still holds, and go on with step 2."),
+    ("references/scenarios.md", "Moved data is compared on both sides before the old side is switched off, and the way back has been tried."),
+    ("references/scenarios.md", "Work that rests on it waits."),
+    ("references/scenarios.md", "its state goes back to `Proposed`, with a roadmap its gate to pending"),
+    ("references/scenarios.md", "that level goes back to `Proposed`, with a roadmap its gate to pending"),
+    ("references/context-to-code.md", "A no to the upper level sends the lower one back as well."),
+    ("references/context-to-code.md", "Decisions (ADR) are asked for one by one"),
+    ("references/context-to-code.md", "and a field nobody needs is left out"),
+    ("references/templates/system.md", "an approval or a gate names the version of the level"),
+    ("references/templates/system.md", "{result, written before the first step}"),
+    ("references/page-catalogue.md", "points, \"Where a stranger is stopped\", security"),
+    ("references/page-catalogue.md", "such an event counts in every size: the first personal data brings the data protection page"),
+    ("references/space-tree.md", "so that nobody takes it for the approval"),
+    ("references/templates/design.md", "and what undoes it when data in several parts changes"),
+    ("../quality/verify/references/project-docs-design.md", "Its gate is `SPEC_APPROVED`, set after the approver's yes."),
+    ("../quality/verify/references/project-docs-design.md", "and, when data in several parts changes, what undoes it"),
 ]
 
 
