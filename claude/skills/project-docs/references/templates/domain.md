@@ -23,7 +23,7 @@ Status: Proposed · Owner: Business analyst and architect · Date: {date} · Ver
 ## How the contexts meet
 | From → to | What passes | Who follows whom | Who translates |
 |---|---|---|---|
-| Orders → Returns | Order number, date, amount paid | Returns follows Orders | Returns, where the answer comes in |
+| Returns → Orders | Order number; back come date and amount paid | Returns follows Orders | Returns, where the answer comes in |
 
 {Drawing of the contexts and their arrows}
 
@@ -32,7 +32,7 @@ Status: Proposed · Owner: Business analyst and architect · Date: {date} · Ver
 |---|---|---|---|---|
 | Return | Return number, never used twice | Belongs to one order, has 1 to 50 lines | Reason, one of a list; amount, at most what was paid | Indirect: the order number leads to the customer |
 
-{Drawing of the things and their relations.}
+{Drawing of the things and their relations, when there is more than one}
 
 ## Open questions
 | Question | Who answers | Since |

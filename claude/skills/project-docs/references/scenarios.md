@@ -21,6 +21,7 @@ step marked **ask** waits for the user's answer.
 2. Write the docs card into the project's agent instructions.
 3. Choose the size in "Right-sizing" of the [page catalogue](page-catalogue.md) and create only those pages, Home first.
 4. Fill them from what the user said and what the code shows. The rest goes to Open questions, each with the role that answers it.
+   The system overview follows "System, level by level"; for a system that runs already, "Rebuild a system that runs", step 1.
 5. Record the first decisions that were already made, the platform and the storage for example, as ADRs with their real dates.
 
 **Ends when** a reader of Home can say what the product is, what is now and what is next, no page is an empty template, and
@@ -47,15 +48,17 @@ the user has the list of open questions.
 
 ### Rebuild a system that runs
 
-1. Describe what runs today on the system overview, from the code and from the people who use it, status `Current`: levels 1 and 2,
-   and under "Weak points we know" what it costs, in numbers. A system that runs and was never described gets this step alone:
-   **ask** the approver to confirm its two levels.
+1. Describe what runs today, from the code and from the people who use it, status `Current`: levels 1 and 2 on the system overview,
+   and under "Weak points we know" what it costs, in numbers; from the second part on also the domain page and a page for each part.
+   **Ask** the approver to confirm the two levels; after the yes each is `Approved`, version 1.0. Nothing is to be rebuilt: stop here.
 2. Write the target on a page of its own, with the way there and the result at which you stop. **Ask** for its approval, naming the
-   version: level 1 first where it changes, then level 2. Until then nothing is built.
+   version: level 1 first where it changes, then level 2, with a roadmap through their gates (`product-roadmap`). Until then nothing
+   is built.
 3. One step at a time. The specification or design of a part that changes is approved first (level 3). Moved data is compared on both
    sides before the old side is switched off, and the way back has been tried.
 4. After each step the system overview and the module pages say what runs now, and the target page gets the date under "Done on".
-   Rows that come from the approved target are approved already: the level on the overview names the version of the target.
+   Rows that come from the approved target are approved already: the level on the overview gets its next version, with the version of
+   the target beside it.
 5. What is no longer used: "Part dropped". After the last step the target is `Reached on {date}`.
 
 **Ends when** the system overview describes the target, the target page is a record, and nothing of the old system runs unnoticed.
@@ -85,7 +88,8 @@ do when several levels were asked for in one go: [context-to-code.md](context-to
 4. Level 4: code and tests. The first step runs: the page of the part and the system overview become `Current`, "Runs since" gets
    the version, see "Feature shipped".
 5. An approved level turns out wrong: change that level and raise its version; it goes back to `Proposed`, a specification to
-   `In review`. **Ask** again, then go down. Work that rests on it waits.
+   `In review`, and with it the levels below, for the parts the change touches. **Ask** again, then go down. Work that rests on it
+   waits.
 
 **Ends when** each level carries its approval, every goal leads to a part and every part to a goal, every exchange stands on the pages
 of the parts it joins, and every part runs or has a line that says when it comes.
@@ -97,6 +101,7 @@ of the parts it joins, and every part runs or has a line that says when it comes
 3. Update the system overview: the container, the data it owns, each exchange on **both** sides, marked "planned" until they run. This
    changes level 2, and level 1 when a new outside system comes with it: its state goes back to `Proposed`, with a roadmap its gate
    to pending (`product-roadmap`). **Ask** for approval.
+4. Then its specification: "System, level by level", step 3.
 
 **Ends when** the part has the same number and name on its page, in the roadmap and in the repository, and every exchange is
 described on both pages.
@@ -108,8 +113,9 @@ described on both pages.
    or access, takes input from a new source (upload, import, another system), brings in a new outside party, or takes more than
    about a week. Short form for every other that needs a design.
 3. Write behaviour first: actors and words, flows with their drawing, refusals, failures. Then the data, field by field. Then the technical
-   part, level by level from context to code. Then the test plan beneath it. A change on level 1 or 2 changes the system overview
-   as well, and with a roadmap its gate goes back to pending (`product-roadmap`).
+   part, level by level from context to code. Then the test plan beneath it. A change on level 1 or 2 is made on the system
+   overview first, as a "planned" row: that level goes back to `Proposed`, with a roadmap its gate to pending (`product-roadmap`).
+   **Ask** for approval before the design goes deeper.
 4. Decisions that outlive the feature become ADRs; the design links to them.
 5. Status `In review`. **Ask** for approval, naming the version. After the yes: `Approved`, with title, version and date. The epic and
    the tickets follow `fid-lifecycle`.
@@ -154,6 +160,7 @@ A fact in an old record turns out to have been wrong: leave the text, and add un
    deleted.
 3. **Ask** before archiving the page. Until then its status line says `Outdated: dropped on {date}, see {link}`.
 4. Remove it from the system overview, and its exchanges from the pages of its neighbours. Their numbers go to "Retired numbers".
+   Level 2 gets a higher version, approved with the yes to dropping the part; without such a yes, **ask**.
 
 **Ends when** no living page counts on the part, and its number is marked as used.
 

@@ -89,7 +89,8 @@ Retired numbers: {C4 since 2.0.0, X7 since 2.1.0, or: none}
   line on top speaks of the whole page: `Proposed` until both are approved, then `Approved`, and `Current` when the first row runs.
 - **"Runs since"** holds the version, or "planned". A new row on a running system is "planned" too: the page stays `Current`, and
   the level it changes goes back to `Proposed` with a higher version until the row is approved.
-- **Exchanges** join parts, containers, outside systems or people. At level 1 they are named in words, at level 2 each gets a number.
+- **Exchanges** join parts, containers, outside systems or people. The arrow starts at the side that begins the exchange, and what
+  comes back stands in the same row. At level 1 they are named in words, at level 2 each gets a number.
   An exchange stands on the page of each part it joins. One that all parts use, signing in for example, stands on the page of the
   part that offers it, and the others name its number.
 - **Numbers of what was removed** go to the last line, so that nobody hands them out again.
@@ -130,13 +131,13 @@ Status: Current · Owner: {role} · Verified: {date} against {version}
 | Data | Contains personal data | Kept for | Deleted how |
 |---|---|---|---|
 
-{Things and relations, when there are more than two: drawing or link to "Domain and contexts"}
+{Things and relations, when there is more than one: drawing or link to "Domain and contexts"}
 
 ## Exchanges
 | No. | With | Gives / gets | When the other side fails |
 |---|---|---|---|
 
-{Drawing of the inside of this part, when it has more than two or three pieces}
+{Drawing of the inside of this part, when it has more than two pieces}
 
 ## States and rules
 {the life of its main object: state, what leads out of it, who may do it}

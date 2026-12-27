@@ -39,8 +39,8 @@ Two views and a box. Layout and an example: [references/map-template.md](referen
 - **Strategic map**: goals, the stages that reach them, and one measure for each stage. No tasks.
 - **Project map**: one row for each part and level: number, part, goal, state, what it rests on, what proves it is done, link.
 
-Every container, part, specification and package of code carries the same number and name in the map, in its own page and in
-the repository. That sameness is the mirror.
+Every part, specification and package of code carries the same number and name in the map, in its own page and in
+the repository. That sameness is the mirror. Containers have numbers of their own on the system overview.
 
 ## A living map
 

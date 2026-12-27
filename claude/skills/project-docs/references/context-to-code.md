@@ -16,14 +16,14 @@ A container here is anything that is started or restarted by itself, a database 
 - **Down one level at a time.** The level above is approved first. With a roadmap its gates say so (`product-roadmap`). In the
   smallest projects (one person, one application, no roadmap): levels 1 and 2 are approved together.
 - **Asked for several levels in one go.** With a roadmap: stop at the first gate and ask. Without one: write levels 1 to 3 as far as
-  they were asked for, each as `Proposed`, and ask in order from the top. Code waits for the yes to level 3. A no to the upper level
+  they were asked for, levels 1 and 2 as `Proposed`, level 3 as `In review`, and ask in order from the top. Code waits for the yes to level 3. A no to the upper level
   sends the lower one back as well.
 - **Back up when an approved level turns out wrong.** Change that level first, have it approved again, then go down from there. A
   correction made only at the bottom leaves the pages above it false.
 - **Start at the level that changes.** A feature inside one part starts at level 3, and most of them need a design and nothing
   else. A new outside system starts at level 1.
-- **What a yes covers.** Level 1: the upper half of the overview with its goals. Level 2: the lower half, the domain page and the
-  short pages of the parts. Decisions (ADR) are asked for one by one, in the same message.
+- **What a yes covers.** Level 1: the upper half of the overview with its goals. Level 2: the lower half, the domain page, the
+  short pages of the parts, and with a roadmap its map. Decisions (ADR) are asked for one by one, in the same message.
 
 ## From the business to the parts
 
@@ -48,11 +48,13 @@ data layer" cannot.
 
 ## Drawings
 
-- **The source is text in the repository**, Mermaid or PlantUML, one folder for each level: `docs/diagrams/1-context/`,
+- **The source is text in the repository**, Mermaid, PlantUML or Structurizr DSL, one folder for each level: `docs/diagrams/1-context/`,
   `2-containers/`, `3-components/`, `4-code/`, and `domain/` for contexts and things. The file is named after what it shows:
-  `3-components/08-returns.mmd`. It changes in the same commit as what it shows. What is planned is drawn dashed or has "(planned)"
+  `3-components/08-returns.mmd`. It changes in the same commit as what it shows. What is planned is drawn dashed or has "planned"
   in its name. The target of a rebuild has its drawings in `target/`, and they stay there with the record.
-- **One source.** A wiki page shows the picture the build made from it and links to the source. A page that is itself a file in the
+- **Drawings of one design** (its flow, its states, the levels as they will be) live in `designs/fid-014/` and stay there with the
+  record. When the feature ships, the drawings of the levels change.
+- **One source.** A wiki page shows the picture the build made from it, or an app of the wiki draws a copy, and links to the source. A page that is itself a file in the
   repository, where the viewer draws Mermaid, holds the drawing and no second file exists. No repository: the source stands under
   the picture.
 - **The page says the same** in a table or in words.
@@ -104,13 +106,14 @@ marked on the field, in OpenAPI and AsyncAPI with an extension such as `x-person
 
 One action that changes data in several parts can stop halfway. Describe it as a table: step, who does it, what happens when it fails
 and who sees that it is stuck, what undoes it. The path that earns the money stands on the system overview, "The main path, end to
-end"; every other one in its design, under "Exchanges". "Undone by" is a step of its own with a test, for example "put the goods
+end"; every other one in its design, under "Exchanges", a row for each step with its "Fails" and "Undone by". "Undone by" is a step of its own with a test, for example "put the goods
 back on sale". A step that cannot be undone goes last, or waits for a person.
 
 ## Rebuilding a system that runs
 
 When a running system is rebuilt, today and target never share a page. The system overview says what runs today, with its faults. The
 target is a page of its own, approved before the first step, with the way there: what moves, how long both sides run, how the data is
-moved and compared, how to go back. A row that is only added needs no target page: it is "planned" on the overview. One that changes stands
-there twice, the new form "planned", until the old one goes. Steps: "Rebuild a
-system that runs" in [scenarios.md](scenarios.md).
+moved and compared, how to go back. Steps: "Rebuild a system that runs" in [scenarios.md](scenarios.md).
+
+A change that comes with one feature or one part is no rebuild and needs no target page: an added row is "planned" on the overview,
+and a changed one stands there twice under the same number, the new form "planned", until the old one goes.

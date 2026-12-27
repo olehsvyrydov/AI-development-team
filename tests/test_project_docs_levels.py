@@ -138,6 +138,12 @@ SENTENCES = [
     ("references/templates/system.md", "Retired numbers:"),
     ("references/templates/team.md", "**Question and pass mark, written before the first run:**"),
     ("references/templates/team.md", "a second source that does not copy the first"),
+    ("references/context-to-code.md", "levels 1 and 2 as `Proposed`, level 3 as `In review`"),
+    ("references/context-to-code.md", "an added row is \"planned\" on the overview, and a changed one stands there twice under the same number"),
+    ("references/context-to-code.md", "live in `designs/fid-014/` and stay there with the record"),
+    ("references/context-to-code.md", "the short pages of the parts, and with a roadmap its map"),
+    ("references/templates/system.md", "The arrow starts at the side that begins the exchange"),
+    ("references/confluence.md", "and link to that file"),
 ]
 
 
@@ -172,6 +178,55 @@ def test_a_changed_level_is_approved_again() -> None:
     assert re.search(r"\*\*ask\*\* again", step, re.I)
 
 
+def test_the_levels_below_a_changed_level_are_approved_again_too() -> None:
+    assert "the levels below, for the parts the change touches" in step_with("System, level by level", "turns out wrong")
+
+
+def test_a_feature_that_changes_an_approved_level_asks_before_it_goes_deeper() -> None:
+    step = step_with("New feature", "level 1 or 2")
+    assert "is made on the system overview first" in step
+    assert "`Proposed`" in step
+    assert "**Ask** for approval before the design goes deeper" in step
+
+
+def test_a_new_project_goes_down_the_levels() -> None:
+    step = step_with("New project", "system overview")
+    assert '"System, level by level"' in step
+    assert '"Rebuild a system that runs"' in step
+
+
+def test_a_dropped_part_changes_level_2_with_approval() -> None:
+    step = step_with("Part dropped", "Remove it from the system overview")
+    assert "Level 2 gets a higher version" in step
+    assert "**ask**" in step
+
+
+def test_a_specification_has_a_place_for_its_approval_and_its_steps() -> None:
+    row = next(line for line in read(REFERENCES / "page-catalogue.md").splitlines() if line.startswith("| Part specification |"))
+    assert "Sections 3 to 9, 11 and 12" in row
+    text = read(REFERENCES / "templates" / "design.md").split("\n## Specification of a part\n")[1].split("\n## Short form\n")[0]
+    assert "sections 3 to 9, 11 and 12" in text.lower()
+    assert table_header(text) == ["Step", "What is built", "What proves it"]
+
+
+def test_a_specification_is_audited_with_the_list_for_designs() -> None:
+    verify = ROOT / "claude" / "skills" / "quality" / "verify"
+    assert "A specification of a part has no \"Why\"" in on_one_line(verify / "SKILL.md")
+    audit = on_one_line(verify / "references" / "project-docs-design.md")
+    assert "Specification of a part: Why, What stays out and Going live do not apply" in audit
+    assert "`SPEC_APPROVED`" in audit
+
+
+def test_the_audit_asks_for_the_approval_of_a_changed_level() -> None:
+    audit = on_one_line(ROOT / "claude" / "skills" / "quality" / "verify" / "references" / "project-docs-design.md")
+    assert "a change on level 1 or 2 is approved on the system overview" in audit
+
+
+def test_the_short_form_asks_what_happens_when_an_exchange_fails() -> None:
+    label = next(line for line in read(REFERENCES / "templates" / "design.md").splitlines() if line.startswith("**How it is built:**"))
+    assert "for each exchange: what happens when it fails or comes twice" in label
+
+
 def test_a_part_in_use_is_switched_off_only_after_an_answer() -> None:
     step = step_with("Part dropped", "last day")
     assert step.lower().index("**ask**") < step.index("last day")
@@ -187,6 +242,9 @@ def test_a_rebuilt_system_is_described_as_it_is_before_the_target() -> None:
     steps = scenario("Rebuild a system that runs")
     assert "what runs today" in steps[0]
     assert "`Current`" in steps[0]
+    assert "a page for each part" in steps[0]
+    assert "`Approved`, version 1.0" in steps[0]
+    assert "Nothing is to be rebuilt: stop here" in steps[0]
     target = step_with("Rebuild a system that runs", "target")
     assert "**Ask**" in target
     assert "Until then nothing is built" in target
@@ -212,8 +270,17 @@ def test_no_file_calls_two_levels_enough() -> None:
     assert [path.name for path in texts if enough.search(on_one_line(path))] == []
 
 
-def test_the_example_drawings_say_what_passes() -> None:
-    drawings = read(ROOT / "claude" / "skills" / "architecture" / "solution-architect" / "references" / "diagrams.md")
+@pytest.mark.parametrize(
+    "file",
+    [
+        "architecture/solution-architect/references/diagrams.md",
+        "architecture/solution-architect/references/data-and-storage.md",
+        "specialized/technical-writer/SKILL.md",
+    ],
+)
+def test_the_example_drawings_say_what_passes(file: str) -> None:
+    drawings = read(ROOT / "claude" / "skills" / file)
+    assert re.search(r"^\s*Rel\(", drawings, re.M)
     assert re.findall(r'^\s*Rel\(\w+, \w+, "(?:Uses|Calls|Manages|Routes to|Triggers|Sends to|Reads/Writes|[^"]* (?:via|with))".*$', drawings, re.M) == []
 
 

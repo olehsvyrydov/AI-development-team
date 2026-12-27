@@ -144,7 +144,8 @@ The body is an HTML fragment. These cover all templates of the skill:
 Confluence has no Mermaid of its own. In this order:
 
 1. **A Mermaid app is installed**: find a page that uses it, read it as HTML, and copy the kind, type, key and parameters of its
-   extension exactly; replace only the source text, copied from the file in the repository each time that file changes. The keys belong to that site. Up to twelve nodes, labels in quotation marks,
+   extension exactly; replace only the source text, copied from the file in the repository each time that file changes,
+   and link to that file. The keys belong to that site. Up to twelve nodes, labels in quotation marks,
    and no `( ) / | { } :` in the labels of arrows.
 2. **Your server can attach files**: attach the rendered picture and link to its source in the repository. No repository: keep the
    source in a code block in an expand.
