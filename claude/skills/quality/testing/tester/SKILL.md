@@ -110,7 +110,8 @@ For every feature, /qa creates a **Test Plan** in the KB, beneath the design pag
 ```
 Tool: createConfluencePage
 Parameters:
-  spaceKey: "{PROJECT_SPACE}"
+  cloudId: "{SITE}"
+  spaceId: "{PROJECT_SPACE}"
   title: "Test Plan: {Feature Name}"
   parentId: "{ID of the feature's design page}"
   body: "[Test Plan content - see references/templates.md#test-plan-template-confluence]"

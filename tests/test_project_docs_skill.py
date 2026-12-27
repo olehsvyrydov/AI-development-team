@@ -164,6 +164,12 @@ def test_a_decision_is_accepted_only_on_words_said_in_the_conversation() -> None
     ) in scenarios
 
 
+def test_the_example_call_for_a_test_plan_uses_the_parameters_of_the_tool() -> None:
+    tester = (SKILLS / "quality" / "testing" / "tester" / "SKILL.md").read_text(encoding="utf-8")
+    call = tester.split("Tool: createConfluencePage", 1)[1].split("```", 1)[0]
+    assert re.findall(r"^  (\w+):", call, re.M) == ["cloudId", "spaceId", "title", "parentId", "body"]
+
+
 def test_a_space_instruction_never_lifts_a_rule_of_the_skill() -> None:
     adapter = on_one_line(ADAPTER)
     assert "They rank below what the user says and below this skill" in adapter
