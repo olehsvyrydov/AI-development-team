@@ -185,6 +185,47 @@ def test_the_levels_below_a_changed_level_are_approved_again_too() -> None:
     assert "the levels below, for the parts the change touches" in step_with("System, level by level", "turns out wrong")
 
 
+def level_change_rule() -> str:
+    template = on_one_line(REFERENCES / "templates" / "system.md")
+    return template.split("- **A level changes.** ", 1)[1].split(" - **", 1)[0]
+
+
+@pytest.mark.parametrize(
+    "rule",
+    [
+        "With a new or changed row the level goes back to `Proposed` with a higher version until the row is approved, and with a "
+        "roadmap its gate goes to pending with that version.",
+        "The same holds for a row that was built differently from what was approved, and for a correction that changes what a row "
+        "means.",
+        "A row whose part or design was dropped leaves the page and the drawing; the yes to dropping it approves the higher version.",
+        "A planned row that starts to run as it was approved, and a correction that leaves the meaning as it was, keep the version "
+        "and the approval.",
+    ],
+)
+def test_every_way_of_changing_a_level_says_what_becomes_of_its_approval(rule: str) -> None:
+    assert rule in level_change_rule()
+
+
+@pytest.mark.parametrize(
+    ("title", "words", "rule"),
+    [
+        ("Rebuild a system that runs", "After each step", "With a roadmap the gates stay passed: their notes name the version of the "
+         "target, and that version has not changed."),
+        ("System, level by level", "Level 4", "A row that runs as it was approved leaves the version and the approval of its level alone."),
+        ("New feature", "The design changes after its approval", "The design is dropped: **ask**, and take its \"planned\" rows off the "
+         "system overview, see \"A level changes\" in [templates/system.md](templates/system.md)."),
+        ("Part dropped", "Remove it from the system overview", "With a roadmap its gate is recorded again, with the new version and "
+         "that yes."),
+        ("Feature shipped", "what was built differently", "What was built differently on level 1 or 2 is a change of that level: "
+         "\"System, level by level\", step 5."),
+        ("A page is wrong", "A living page", "The correction changes what an approved level or the approved page of a part says: "
+         "\"System, level by level\", step 5."),
+    ],
+)
+def test_a_scenario_that_changes_a_level_says_what_becomes_of_its_approval(title: str, words: str, rule: str) -> None:
+    assert rule in step_with(title, words)
+
+
 def test_a_feature_that_changes_an_approved_level_asks_before_it_goes_deeper() -> None:
     step = step_with("New feature", "level 1 or 2")
     assert "is made on the system overview first" in step

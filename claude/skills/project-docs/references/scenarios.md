@@ -59,7 +59,8 @@ the user has the list of open questions.
    sides before the old side is switched off, and the way back has been tried.
 4. After each step the system overview and the module pages say what runs now, and the target page gets the date under "Done on".
    Rows that come from the approved target are approved already: the level on the overview gets its next version, with the version of
-   the target beside it.
+   the target beside it. With a roadmap the gates stay passed: their notes name the version of the target, and that version has not
+   changed.
 5. What is no longer used: "Part dropped". After the last step the target is `Reached on {date}`.
 
 **Ends when** the system overview describes the target, the target page is a record, and nothing of the old system runs unnoticed.
@@ -87,7 +88,7 @@ do when several levels were asked for in one go: [context-to-code.md](context-to
 3. Level 3, one part at a time in the order of the roadmap: its specification in full. **Ask** for each part. Without a roadmap:
    a design for each feature, see "New feature".
 4. Level 4: code and tests. The first step runs: the page of the part and the system overview become `Current`, "Runs since" gets
-   the version, see "Feature shipped".
+   the version, see "Feature shipped". A row that runs as it was approved leaves the version and the approval of its level alone.
 5. An approved level turns out wrong: change that level and raise its version; it goes back to `Proposed`, a specification to
    `In review`, and with it the levels below, for the parts the change touches. **Ask** again, then go down. Work that rests on it
    waits.
@@ -121,7 +122,8 @@ described on both pages.
 5. Status `In review`. **Ask** for approval, naming the version. After the yes: `Approved`, with title, version and date. The epic and
    the tickets follow `fid-lifecycle`.
 6. The design changes after its approval: raise the version, list what changed, status back to `In review`, **ask** again. Work on
-   the part that changed waits. A correction that leaves the meaning as it was keeps the approval.
+   the part that changed waits. A correction that leaves the meaning as it was keeps the approval. The design is dropped: **ask**,
+   and take its "planned" rows off the system overview, see "A level changes" in [templates/system.md](templates/system.md).
 
 **Ends when** every goal has a scenario that proves it, every refusal has a test, every open question has a role that answers it, and the log
 shows the design.
@@ -161,7 +163,8 @@ A fact in an old record turns out to have been wrong: leave the text, and add un
    deleted.
 3. **Ask** before archiving the page. Until then its status line says `Outdated: dropped on {date}, see {link}`.
 4. Remove it from the system overview, and its exchanges from the pages of its neighbours. Their numbers go to "Retired numbers".
-   Level 2 gets a higher version, approved with the yes to dropping the part; without such a yes, **ask**.
+   Level 2 gets a higher version, approved with the yes to dropping the part; without such a yes, **ask**. With a roadmap its gate
+   is recorded again, with the new version and that yes.
 
 **Ends when** no living page counts on the part, and its number is marked as used.
 
@@ -206,7 +209,7 @@ testers (`In test`) and releasing it are both the approver's decisions: a releas
 1. Move the behaviour into the living page of each part it touches, refusals and limits included, written as how it works
    now, without "new" or "we added".
 2. Set the design to `Shipped in {version}`. Note on it what was built differently and what was left out. From now on it is a
-   record.
+   record. What was built differently on level 1 or 2 is a change of that level: "System, level by level", step 5.
 3. Only a part went out: the design stays `Approved` with a line `Shipped so far: {what} in {version}`, and the module page gets that
    part. It becomes a record when the rest has shipped, or has moved to a design or roadmap row of its own (`fid-lifecycle`).
 4. Check the runbook, the glossary, the how-tos and the system overview for what the feature changed.
@@ -241,7 +244,8 @@ testers (`In test`) and releasing it are both the approver's decisions: a releas
 
 1. Find what is true now from the code, the running system or the person who knows.
 2. A living page: rewrite the sentence that is wrong, set "Verified" to today. A note on top with the old text left below makes
-   it worse. Cannot find out now: status `Outdated: {what is doubtful}`.
+   it worse. The correction changes what an approved level or the approved page of a part says: "System, level by level", step 5.
+   Cannot find out now: status `Outdated: {what is doubtful}`.
 3. Search for the same statement on other pages and correct it there as well, or replace the copies with a link.
 
 **Ends when** a search for the old statement finds it only in records.
