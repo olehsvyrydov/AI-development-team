@@ -116,5 +116,6 @@ When a running system is rebuilt, today and target never share a page. The syste
 target is a page of its own, approved before the first step, with the way there: what moves, how long both sides run, how the data is
 moved and compared, how to go back. Steps: "Rebuild a system that runs" in [scenarios.md](scenarios.md).
 
-A change that comes with one feature or one part is no rebuild and needs no target page: an added row is "planned" on the overview,
-and a changed one stands there twice under the same number, the new form "planned", until the old one goes.
+A change that comes with one feature or one part is no rebuild and needs no target page: an added row is "planned" on the overview;
+a row that gains something names it with "(planned)" in its cell; a row in which something is replaced stands there twice under the
+same number, the new form "planned", until the old one goes.
