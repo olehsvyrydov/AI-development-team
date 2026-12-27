@@ -25,6 +25,7 @@ LEDGER_FILE = ".workflow-state.json"
 ACTIVE_TICKET_FILE = Path(".aidevteam") / "state" / "active-ticket.json"
 MAX_FILE_BYTES = 1024 * 1024
 MAX_TOKENISED_COMMAND_CHARACTERS = 64 * 1024
+MAX_ENV_STRINGS = 10
 MAX_REASON_CHARACTERS = 2000
 MAX_PATH_CHARACTERS = 200
 PATH_ELLIPSIS = "..."
@@ -45,6 +46,7 @@ USER_DECISION = (
 )
 
 PUNCTUATION = "();<>|&\n"
+COMMENT_MAY_FOLLOW = frozenset(" \t;&|()")
 QUOTING_STATES = frozenset({"'", '"', "\\"})
 SEPARATOR_OPERATORS = frozenset({";;", "&&", "||", "|&", ";", "&", "|", "(", ")", "\n"})
 REDIRECTION_OPERATORS = frozenset(
@@ -129,6 +131,7 @@ GIT_OPTIONS_WITH_VALUE = frozenset(
 )
 GUARDED_GIT_SUBCOMMANDS = frozenset({"commit", "push"})
 GH_OPTIONS_WITH_VALUE = frozenset({"-R", "--repo"})
+GH_HELP_OPTIONS = frozenset({"--help", "-h"})
 GUARDED_GH_COMMANDS = (("pr", "create"), ("pr", "new"))
 
 GIT_OR_GH_WORD = re.compile(r"(?<![A-Za-z0-9_-])(?:git|gh)(?![A-Za-z0-9_-])")
@@ -151,6 +154,32 @@ class UnusablePayload(Exception):
 
 def join_continuations(command: str) -> str:
     return command.replace("\\\n", "")
+
+
+def without_comments(command: str) -> str:
+    return "\n".join(line_without_comment(line) for line in command.split("\n"))
+
+
+def line_without_comment(line: str) -> str:
+    if "#" not in line:
+        return line
+    quote = ""
+    at_word_start = True
+    characters = iter(enumerate(line))
+    for position, character in characters:
+        if quote:
+            if character == quote:
+                quote = ""
+            elif character == "\\" and quote == '"':
+                next(characters, None)
+        elif character == "#" and at_word_start:
+            return line[:position]
+        elif character == "\\":
+            next(characters, None)
+        elif character in "'\"":
+            quote = character
+        at_word_start = not quote and character in COMMENT_MAY_FOLLOW
+    return line
 
 
 def command_segments(command: str) -> list[list[str]]:
@@ -215,7 +244,7 @@ def joined_command_segments(command: str) -> list[list[str]]:
         if token.word.startswith("`") and segments[-1]:
             segments.append([])
         word = token.word.strip("`")
-        if word:
+        if word or token.quoted:
             segments[-1].append(token._replace(word=word))
         if token.word.endswith("`"):
             segments.append([])
@@ -311,6 +340,7 @@ def skip_wrapper_options(wrapper: str, pending: deque) -> None:
     options_with_value = WRAPPER_OPTIONS_WITH_VALUE[wrapper]
     process_selecting = PROCESS_SELECTING_OPTIONS.get(wrapper, frozenset())
     lone_dash_is_option = wrapper == "env"
+    env_strings = 0
     while pending and pending[0].startswith("-") and (
         pending[0] != "-" or lone_dash_is_option
     ):
@@ -321,6 +351,9 @@ def skip_wrapper_options(wrapper: str, pending: deque) -> None:
         if wrapper == "env":
             split = env_split_string(option, pending)
             if split is not None:
+                env_strings += 1
+                if env_strings > MAX_ENV_STRINGS:
+                    raise ValueError("too many nested env strings")
                 pending.extendleft(reversed(split_environment_string(split)))
                 continue
         kind = classify_option(option, options_with_value, process_selecting)
@@ -371,7 +404,7 @@ def is_guarded_git(arguments: list[str]) -> bool:
     return following not in GIT_INFORMATION_OPTIONS
 
 
-def gh_command(arguments: list[str]) -> tuple[str, ...]:
+def is_guarded_gh(arguments: list[str]) -> bool:
     words: list[str] = []
     index = 0
     while index < len(arguments) and len(words) < 2:
@@ -382,7 +415,8 @@ def gh_command(arguments: list[str]) -> tuple[str, ...]:
         index += 1
         if not argument.startswith("-"):
             words.append(argument)
-    return tuple(words)
+    following = arguments[index] if index < len(arguments) else None
+    return tuple(words) in GUARDED_GH_COMMANDS and following not in GH_HELP_OPTIONS
 
 
 def is_guarded_segment(words: list[str]) -> bool:
@@ -393,7 +427,7 @@ def is_guarded_segment(words: list[str]) -> bool:
     if program == "git":
         return is_guarded_git(argv[1:])
     if program == "gh":
-        return gh_command(argv[1:]) in GUARDED_GH_COMMANDS
+        return is_guarded_gh(argv[1:])
     return False
 
 
@@ -416,12 +450,11 @@ def is_guarded_command(command: str) -> bool:
     if not GIT_OR_GH_WORD.search(joined):
         return False
     if len(joined) > MAX_TOKENISED_COMMAND_CHARACTERS:
-        return mentions_guarded_command(joined)
+        return mentions_guarded_command(join_continuations(without_comments(command)))
     try:
-        segments = joined_command_segments(joined)
+        return any(is_guarded_segment(segment) for segment in joined_command_segments(joined))
     except ValueError:
-        return mentions_guarded_command(joined)
-    return any(is_guarded_segment(segment) for segment in segments)
+        return mentions_guarded_command(join_continuations(without_comments(command)))
 
 
 def echoable(value: object, pattern: re.Pattern) -> str:

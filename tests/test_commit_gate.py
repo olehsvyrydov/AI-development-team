@@ -268,6 +268,9 @@ DOCUMENTED_LIMITS_NOT_GUARDED = [
     "echo \"$(git push)\"",
     "watch git commit",
     "unknown-wrapper git push",
+    "OUT=\"$(git push 2>&1)\"",
+    "OUT=`git push`",
+    "git -C $(git rev-parse --show-toplevel) commit -m x",
 ]
 
 
@@ -524,6 +527,72 @@ def test_the_word_order_rule_alone_costs_time_linear_in_the_length_of_many_match
     large_text = prefix + repeated * (400_000 // len(repeated)) + "'"
 
     assert_linear_in_length(commit_gate, small_text, large_text, 20)
+
+
+COMMENTS_THAT_MENTION_A_GUARDED_VERB = [
+    "git status # don't commit",
+    "git log --oneline # what's in the last commit",
+    "# what's changed\ngit status\n# last commit\ngit log -1",
+    "git status;# don't push",
+    "gh pr view 12 # don't create a new one",
+    "git log --grep \\\" # don't commit",
+]
+
+
+@pytest.mark.parametrize("command", COMMENTS_THAT_MENTION_A_GUARDED_VERB)
+def test_a_comment_does_not_count_in_a_command_that_cannot_be_tokenised(commit_gate, command):
+    with pytest.raises(ValueError):
+        commit_gate.command_segments(command)
+    assert not commit_gate.is_guarded_command(command)
+
+
+GUARDED_COMMANDS_BESIDE_A_HASH = [
+    "echo \"step #1\" && git commit -m x # don't",
+    "echo \"step #1\" && git commit -F - <<'EOF'\nWe don't wait\nEOF",
+    "cat > notes.md <<'EOF'\nWe don't wait\nEOF\ngit commit -m 'Close #12'",
+    "echo don't # git push",
+    "git log a#b don't && git push",
+    "echo \\# don't && git push",
+    "echo \"a \\\" # b\" && git push # don't",
+    "# don't stop here \\\ngit push",
+]
+
+
+@pytest.mark.parametrize("command", GUARDED_COMMANDS_BESIDE_A_HASH)
+def test_a_hash_that_starts_no_comment_does_not_hide_a_guarded_command(commit_gate, command):
+    assert commit_gate.is_guarded_command(command)
+
+
+def test_comments_are_left_out_of_a_command_too_long_to_tokenise(commit_gate, monkeypatch):
+    monkeypatch.setattr(commit_gate, "MAX_TOKENISED_COMMAND_CHARACTERS", 10)
+    assert not commit_gate.is_guarded_command("git status # then commit")
+    assert commit_gate.is_guarded_command("git commit # then status")
+
+
+def test_env_strings_nested_beyond_the_limit_are_checked_by_word_order(commit_gate, monkeypatch):
+    nested = "env -" + "S-" * 3000 + "S git"
+    split = commit_gate.split_environment_string
+    calls = []
+    monkeypatch.setattr(
+        commit_gate, "split_environment_string", lambda value: calls.append(1) or split(value)
+    )
+    assert commit_gate.is_guarded_command(nested + " push")
+    assert not commit_gate.is_guarded_command(nested + " status")
+    assert len(calls) <= 2 * commit_gate.MAX_ENV_STRINGS
+
+
+@pytest.mark.parametrize("command", ["gh pr create --help", "gh pr create -h", "gh -R o/r pr new --help"])
+def test_asking_for_help_on_pr_creation_is_not_guarded(commit_gate, command):
+    assert not commit_gate.is_guarded_command(command)
+
+
+@pytest.mark.parametrize("command", ["sudo -p '' git push", 'env -u "" git commit -m x'])
+def test_an_empty_option_value_does_not_hide_a_guarded_command(commit_gate, command):
+    assert commit_gate.is_guarded_command(command)
+
+
+def test_help_as_a_later_argument_does_not_hide_pr_creation(commit_gate):
+    assert commit_gate.is_guarded_command("gh pr create --title --help")
 
 
 def test_the_size_cap_counts_the_command_after_continuations_are_joined(commit_gate, monkeypatch):

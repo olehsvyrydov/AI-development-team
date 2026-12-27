@@ -503,7 +503,7 @@ Edit the relevant `SKILL.md` and add a new subsection under `## Expertise`. Skil
 | Component | Required | Version |
 |-----------|----------|---------|
 | [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | Yes | Latest |
-| Python | For Multi-LLM only | 3.11+ |
+| Python | For the commit gate hook of the Claude Code plugin, and for Multi-LLM | `python3`; 3.11+ for Multi-LLM |
 | [OpenRouter API key](https://openrouter.ai/) | For Multi-LLM only | Pay-per-use |
 
 The core framework (15-agent core team + optional specialists) works with just Claude Code — no additional dependencies.
