@@ -205,7 +205,7 @@ its `file:line` on the line under the bold one, then the parts of step 6 with `f
 be.
 
 - Read what is checked out. When the request names another branch, read a copy of it:
-  `mkdir -p "$W" && git archive BRANCH PATH | tar -x -C "$W"`.
+  `mkdir -p "$W" && git archive BRANCH DIR | tar -x -C "$W"`.
 - Where the project names a place for tickets or for reviews, in its workflow file or its instructions, the
   verdict and a pointer go there too. Where it names none, the reply is all there is.
 - The author is whoever changes the text or the code next; with one person in every part, address by part.
@@ -213,7 +213,7 @@ be.
   already differ from what was read:
 
   ```bash
-  gh pr list --state open --json number,files --jq '.[] | select(any(.files[]; .path | startswith("PATH"))) | "#\(.number)"'
+  gh pr list --state open --json number,files --jq '.[] | select(any(.files[]; .path | startswith("DIR"))) | "#\(.number)"'
   ```
 
 ## Later rounds
