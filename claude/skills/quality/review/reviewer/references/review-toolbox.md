@@ -3,18 +3,27 @@
 A tool earns its place in a review by answering a question of the **review plan** (`review-plan.md`) with
 evidence. Choose by the question, then by what is at hand.
 
+In the commands of these references a word in capitals stands for your value (`PID`, `NAME`, `DIR`), and the
+`gh` client fills in `{owner}` and `{repo}` itself.
+
 ## At hand, and missing
 
 **At hand** is what the review can use now, in this order:
 
 1. **The project's own gates**: what its build and its workflow already run.
-2. **What the machine has**: a program on the path, a library in a local dependency cache, a container image
-   already pulled of a tool that runs and ends.
+2. **What the machine has**: a program on the path, a library in a local dependency cache, a tool already in
+   the cache of its runner, a container image already pulled of a tool that runs and ends.
 
 Everything else is **missing**: a tool that would have to be fetched, and one that needs a server, an account
 or a token, such as SonarQube or a hosted scanner, also where its image is already pulled. The review fetches
 no tool and starts no server unasked: a missing tool is advised. Reading a standard or a manual on the web is
 reading, and needs no asking.
+
+The diagnostics references type commands that run a tool through `uvx`, `npx`, `go run` or
+`npm install --no-save`. Each of these fetches a tool that is not there, so first learn whether it is:
+`uvx --offline TOOL --version` answers from the cache alone, `npx --no-install TOOL --version` from the
+project, and `command -v TOOL` from the path. A tool that none of them finds is missing: advise it, and run
+its command once the requester agrees.
 
 - A tool's report is a list of **candidates**. A candidate becomes a finding once it is reproduced or read in
   the code.
@@ -42,10 +51,10 @@ a measurement that missed its bound, is given with the toolkit advice at the end
 
 Read the build and workflow files **of the head**, which is seldom what is checked out. `HEAD` is set in the
 same shell call, as in the quick pass; a head that the local repository lacks is fetched first with
-`git fetch origin pull/N/head`.
+`git fetch origin "pull/$N/head"`.
 
 ```bash
-git ls-tree --name-only "$HEAD" | grep -E '^(build\.gradle.*|pom\.xml|package\.json|pyproject\.toml|go\.mod|Cargo\.toml|Makefile|\.pre-commit-config\.yaml)$'
+git ls-tree --name-only "$HEAD" | grep -E '^(build\.gradle.*|pom\.xml|package\.json|pyproject\.toml|requirements.*\.txt|go\.mod|Cargo\.toml|CMakeLists\.txt|Makefile|\.pre-commit-config\.yaml)$'
 for f in $(git ls-tree -r --name-only "$HEAD" .github/workflows); do                      # triggers and steps
   echo "== $f"; git show "$HEAD:$f" | grep -nE '^on:|^  (push|pull_request|workflow_dispatch|schedule)|^\s*(- )?(run|uses):'
 done
@@ -54,9 +63,10 @@ done
 What a gate such as `check` runs is in the build scripts: read them at the head with `git show`.
 
 ```bash
-for t in java javadoc jcmd jfr jdeps asprof mvn perf hyperfine k6 semgrep codeql gitleaks osv-scanner trivy grype \
-         syft hadolint checkov actionlint zizmor lychee vale openspec sonar-scanner docker node python3 uv go \
-         cargo jq gh glab; do
+for t in java javadoc jcmd jfr jdeps asprof mvn node npx python3 uv uvx go cargo rustc gcc g++ clang clang-tidy \
+         cppcheck valgrind gdb cmake perf hyperfine k6 semgrep codeql gitleaks osv-scanner trivy grype syft \
+         hadolint checkov actionlint zizmor lychee vale openspec sonar-scanner staticcheck govulncheck docker jq \
+         gh glab; do
   printf '%-14s %s\n' "$t" "$(command -v "$t" || echo -)"
 done
 
@@ -114,6 +124,7 @@ show in a window, and Flight Recorder keeps the record. The commands are in `jvm
 |---|---|
 | JVM | jcstress for the memory model; Lincheck for linearisability; `jcmd Thread.print` names a deadlock; Flight Recorder views `contention-by-site` and `pinned-threads` |
 | Go | `go test -race`; a count of goroutines before and after; the dump of a running process (`go-diagnostics.md`) |
+| Python | no race detector: a stress run with a short switch interval (`python-diagnostics.md`) |
 | Rust | loom, Miri, the thread sanitizer |
 | C and C++ | the thread sanitizer (`native-diagnostics.md`) |
 
@@ -170,7 +181,11 @@ adds configuration, fixtures or history from elsewhere: both answer what reading
 | Dead code | knip; vulture; staticcheck; cargo-machete |
 | Duplication | PMD CPD, jscpd |
 | Complexity of a unit | PMD metrics, lizard, radon, gocyclo |
-| Where defects gather | `git log --format= --name-only \| sort \| uniq -c \| sort -rn`: files that change most, read beside their complexity |
+| Where defects gather | the files that change most, read beside their complexity; the command is below |
+
+```bash
+git log --format= --name-only | sort | uniq -c | sort -rn | head -20      # the files that change most
+```
 
 **Does the documentation hold?** `javadoc -Xdoclint:all`, TypeDoc, rustdoc with `missing_docs`; doctests;
 Spectral for an OpenAPI description; lychee for links; markdownlint and vale for prose.

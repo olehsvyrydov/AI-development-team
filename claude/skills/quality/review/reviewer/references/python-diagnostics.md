@@ -1,9 +1,10 @@
 # Python Diagnostics — commands for measuring a change
 
 The commands a review of Python reaches for, as they are typed. Run them in the scratch copy of the change.
-The first part needs the interpreter alone. The tools of the second run through `uvx`, which fetches a tool
-into the user's cache and installs nothing into the project. Each was run on Python 3.12 before it was written
-here.
+The first part needs the interpreter alone. The tools of the second run through `uvx`, which installs nothing
+into the project and fetches a tool that is not yet in the user's cache: `uvx --offline TOOL --version` says
+whether it is there. A tool that is not is missing in the sense of `review-toolbox.md`: advise it, and run it
+once the requester agrees. Each command was run on Python 3.12 before it was written here.
 
 ## Where the time goes
 
@@ -122,7 +123,8 @@ uvx pip-audit -r requirements.txt --no-deps --disable-pip     # for a pinned req
 ```
 
 `--no-dev` keeps the audit to what ships. A project without a lock file, or with unpinned requirements, has
-that as its finding: the audit of an unpinned file describes one moment only.
+that as its finding: the audit of an unpinned file describes one moment only. Pins without hashes are a
+suggestion.
 
 ## Advised when missing
 

@@ -1,9 +1,11 @@
 # Go Diagnostics — commands for measuring a change
 
 The commands a review of Go reaches for, as they are typed. Run them in the scratch copy of the change. The
-first part needs the Go toolchain alone. The tools of the second run through `go run` at a version, which
-fetches them into the module cache and adds nothing to the project; a tool that needs a newer toolchain than
-the machine has makes `go` fetch that toolchain too. Each was run on Go 1.22 before it was written here.
+first part needs the Go toolchain alone. The tools of the second run through `go run` at `@latest` or at a
+pinned version, which adds nothing to the project and fetches what the module cache lacks; a tool that needs a
+newer toolchain than the machine has makes `go` fetch that toolchain too. A tool that is neither on the path
+nor run by the project is missing in the sense of `review-toolbox.md`: advise it, and run it once the requester
+agrees. Each command was run on Go 1.22 before it was written here.
 
 ## Races and goroutines that never end
 
@@ -40,8 +42,11 @@ go test -run '^$' -bench BenchmarkJoin -benchmem -count 6 . | tee new.txt
 go run golang.org/x/perf/cmd/benchstat@latest old.txt new.txt
 ```
 
-`-benchmem` adds bytes and allocations for each operation. Six runs or more let benchstat say whether the
-difference between the base commit (`old.txt`) and the change is more than noise.
+`-benchmem` adds bytes and allocations for each operation. `old.txt` is the first command run at the base
+commit. With six runs or more of each, benchstat prints for every benchmark either the change with its
+p value, such as `-42.80% (p=0.002 n=6)`, or `~ (p=0.721 n=8)` where the difference is within noise. Take the
+two sets of runs one after the other on a quiet machine: a machine whose load changed between them shows a
+difference on identical code.
 
 ## Where the time and the memory go
 

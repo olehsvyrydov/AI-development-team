@@ -72,7 +72,7 @@ sites and check each by hand:
 grep -rnE '^\s*[a-zA-Z_$][\w.$]*\((.*)\)\s*;\s*$' --include='*.ts' src/ | grep -viE 'await|return|void |=>|\.then|\.catch'
 ```
 Every hit that calls an async function without `await`/`void`/`.catch` is a finding; a
-missing promise-rules setup in an application repo is itself MAJOR (the ready-made config:
+missing promise-rules setup in an application repo is itself a warning (the ready-made config:
 `../../../../development/languages/typescript/references/templates.md`).
 
 ### Dependency vulnerabilities
@@ -118,7 +118,7 @@ const name = response.data?.name ?? "default";
 - [ ] No ESLint errors
 - [ ] TypeScript strict mode — no `any` types (prefer `unknown`)
 - [ ] Accessibility (WCAG 2.1 AA) — alt text, keyboard nav, ARIA, contrast
-- [ ] Proper memoization (useMemo, useCallback where needed)
+- [ ] Memoization (useMemo, useCallback) only where a measurement asked for it
 - [ ] No prop drilling (>3 levels -> use Context/Zustand/NgRx)
 - [ ] Named exports only (no default exports)
 - [ ] `const`/`let` only (never `var`)
@@ -155,7 +155,7 @@ const name = response.data?.name ?? "default";
 | Smell | Detection | Action |
 |-------|-----------|--------|
 | Prop Drilling | Props passed through 3+ levels | Use Context or Zustand |
-| Inline Objects | Objects in JSX props | Extract to useMemo or const |
+| Inline Objects | Objects in JSX props | Extract to a constant; memoise only where a profile shows the re-render matters |
 | Missing Keys | No key on list items | Add stable unique keys |
 | any Type | Explicit any usage | Define proper types / use unknown |
 | Large Components | >200 lines | Split into smaller components |

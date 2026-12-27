@@ -23,7 +23,7 @@ format has the same parts under other names.
    A word in capitals stands for your value: the folder name of the change, a commit, a path. The design, the
    threat model and the tasks of a change are files in its folder. For a pull request, work on a copy of its
    head, so that the checkout stays as it is:
-   `mkdir -p SCRATCH && git archive HEAD_SHA PATH | tar -x -C SCRATCH`. With no pull request, read what is
+   `mkdir -p SCRATCH && git archive HEAD_SHA DIR | tar -x -C SCRATCH`. With no pull request, read what is
    checked out and name its commit, as `delivering-a-review.md` says.
    *Done when* you can list the documents, the changes in build order and the stated non-goals.
 2. **Run the gates**: the format's own validation, and a link check where the build or the machine has one.
@@ -84,6 +84,9 @@ It is reviewed with the same dimensions. These rows are where such a text most o
 | Which data leaves for analytics or a third party, and under which consent? | The requirement beside each outgoing call |
 | For an API: is every operation's failure, limit, paging, repeat-safety and authorisation stated? Is a change compatible with clients already released? | The description linted, and compared with the released one for breaking changes, with the tools of `review-toolbox.md` |
 | For a mobile client: a permission refused, an app one release behind, a deep link? | The scenario for each |
+
+For a screen, every row applies but the one that opens "For an API"; the last row applies when the screen runs
+in a mobile client. For an API alone, that one row and the row on data that leaves.
 
 ## Mechanical traces
 

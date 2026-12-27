@@ -37,7 +37,7 @@ a check answer wrongly without an error.
      reviewed again: say so in the plan with the date and the count of its open threads, and go on to the
      other pull requests. Review it again only when the requester asks for a second look.
    - With no pull request, frame from the checkout: `git rev-parse --short HEAD`, `git status -sb`, and the
-     size of the path with `git ls-files PATH | wc -l`.
+     size of the folder with `git ls-files DIR | wc -l`.
 
    *Done when* you can state the head, the base, the size by directory, the host's result and the earlier
    rounds.
@@ -66,11 +66,11 @@ a check answer wrongly without an error.
    | state reached from more than one thread | the second half of that lens; a race detector or a stress run |
    | a refusal, a limit, a restriction | mutation of the enforcing lines; each refusal beside its symbol and its test |
    | a public interface, or a port that others implement | documentation, usability, modularity, with `lens-design.md` |
-   | native code, `unsafe`, or a call into another language | memory safety and undefined behaviour under the sanitizers, with `c-cpp-review.md` and `native-diagnostics.md` |
+   | native code, `unsafe`, or a call into another language | memory safety and undefined behaviour under the sanitizers, with `c-cpp-review.md` or the Rust skill's `rust-review.md`, and `native-diagnostics.md` |
    | a user interface, or JavaScript on a server | what reaches the page, states, accessibility, a speed budget, the event loop, with `lens-frontend.md` |
    | a stored or wire format, an identifier | compatibility: what reads old data, and what an older instance does with new |
    | a setting | configuration |
-   | a build, lock or workflow file; a new dependency | buildability; known vulnerabilities and licences |
+   | a build, lock or workflow file; a new dependency | buildability; known vulnerabilities and licences, with the dependency section of the stack's diagnostics reference |
    | anything | the project's gates, conformance, coverage of each changed class |
 
 4. **Take stock** of tools and sources with the inventory of `review-toolbox.md`. A host's check that is red
@@ -135,7 +135,7 @@ Go on with what is at hand. Stop and ask once, in two cases:
 One question covers the whole request and gives the choices with what each costs; one choice is always to go
 on as things are. A stop holds back only the pull requests it concerns.
 
-- A named tool that is missing has among its choices the nearest tool at hand that answers the same question,
-  and, where it needs a server, starting that server.
+- A named tool that is missing has among its choices fetching it, the nearest tool at hand that answers the
+  same question, and, where it needs a server, starting that server.
 - A session below the grade has among its choices running the review again on the suggested model and effort,
   which the requester sets in the client, and running it in an agent started on them.

@@ -1,9 +1,10 @@
 # Node.js and TypeScript Diagnostics — commands for measuring a change
 
 The commands a review of JavaScript or TypeScript reaches for, as they are typed. Run them in the scratch copy
-of the change. The first part needs Node.js alone; the tools of the second are fetched where the project does
-not already have them, into the scratch copy and never into the project. Each was run on Node.js 24 before it
-was written here.
+of the change. The first part needs Node.js alone. The compiler and the linter of the second part are the
+project's own where it has them; where it has not, they are missing in the sense of `review-toolbox.md`, and
+installing them into the scratch copy is done once the requester agrees. Every command but those of the last
+section was run on Node.js 24 before it was written here.
 
 ## Where the time goes
 
@@ -17,8 +18,8 @@ p.nodes.filter(n => n.hitCount).sort((a, b) => b.hitCount - a.hitCount).slice(0,
 ' prof/*.cpuprofile
 ```
 
-The second command prints the functions with the most samples and their line. The browser's performance panel
-opens the same file as a flame chart.
+The second command prints the functions with the most samples and their line. It reads one profile: empty
+`prof/` between runs. The browser's performance panel opens the same file as a flame chart.
 
 ## Is the event loop blocked?
 
@@ -79,7 +80,7 @@ console.log(`retained: ${((used() - before) / 200 / 1024).toFixed(1)} KB for eac
 | Question | Command |
 |---|---|
 | What holds an object alive | `node --heapsnapshot-signal=SIGUSR2 src/main.js`, then `kill -USR2 PID`; two snapshots compared in the browser's memory panel |
-| How often the collector runs | `node --trace-gc src/main.js 2>&1 \| grep -cE 'Scavenge\|Mark-Compact'` |
+| How often the collector runs | `node --trace-gc src/main.js`, counting its lines with `Scavenge` and `Mark-Compact` |
 | How the process behaves at a small heap | `node --max-old-space-size=128 src/main.js` |
 
 ## Tests and their coverage
@@ -95,7 +96,8 @@ It prints the uncovered lines of each file. A project with its own runner has it
 A project may have left a strict flag off. Imposing it from the command line shows what it hides:
 
 ```bash
-npm install --no-save --ignore-scripts eslint typescript-eslint typescript      # in the scratch copy only
+npx --no-install tsc --version && npx --no-install eslint --version             # does the project have them?
+npm install --no-save --ignore-scripts eslint typescript-eslint typescript      # if not: in the scratch copy, once agreed
 npx tsc --noEmit -p tsconfig.json --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes \
         --noImplicitReturns --noFallthroughCasesInSwitch
 npx tsc --noEmit -p tsconfig.json --extendedDiagnostics | grep -E 'Files:|Check time|Memory used'

@@ -5,9 +5,10 @@ what is specific to the language. The commands are in `python-diagnostics.md`.
 
 ## First pass
 
-Before reading the diff, run the project's own gates, then the static checks of `python-diagnostics.md` with
-the review's rule sets: ruff, the type checker, bandit, and the audit of the pinned dependencies. Record each
-with its version and result. What they report is a list of candidates.
+Before reading the diff, run the project's own gates, then those static checks of `python-diagnostics.md`
+that are at hand, with the review's rule sets: ruff, the type checker, bandit, and the audit of the pinned
+dependencies. Advise the ones that are missing. Record each with its version and result. What they report is a
+list of candidates.
 
 ## The language
 
@@ -64,7 +65,7 @@ Hints are checked by a tool, never at run time.
 | Django | Does a loop over a queryset run a query for each row? Is a queryset evaluated where a count or an existence check would do? | The number of queries for one request |
 | Django | Does a migration lock a large table, drop what running code still reads, or fail to reverse? | The SQL of the migration; the order of deploy |
 | Django | Is a view missing its permission check, or a queryset its filter by owner? Is `mark_safe` or `\|safe` given input? | The request as another user; the value with markup |
-| FastAPI, Flask | Is a blocking call inside an `async` endpoint? Is a database session shared between requests? | The event loop's delay under two requests |
+| FastAPI, Flask | Is a blocking call inside an `async` endpoint? Is a database session shared between requests? | The step that development mode reports while two requests run |
 | FastAPI | Is every input a validated model, and does the response model keep internal fields out? | The request with an extra field; the response read in full |
 | Any | Is debug mode, a default secret key or an open CORS policy reachable in production settings? | The setting, as deployed |
 

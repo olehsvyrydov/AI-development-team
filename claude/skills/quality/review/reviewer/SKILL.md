@@ -269,7 +269,7 @@ Enforce these on every review; severity is fixed — do not downgrade. (Tooling 
 
 Detailed review material lives in `references/` — read the relevant file when the task calls for it:
 - `references/review-checklist.md` — the full code-review checklist.
-- `references/review-plan.md` — **the quick pass before any review of a pull request**: the shape of the
+- `references/review-plan.md` — **the quick pass before any review**: the shape of the
   review, the model and the effort it deserves in two grades, what is checked with what, the advised additions,
   and when to stop and ask.
 - `references/asking-for-knowledge.md` — **when the review lacks knowledge**: the project's documents, the
@@ -299,7 +299,7 @@ Detailed review material lives in `references/` — read the relevant file when 
 - `references/php-review.md` — PHP/Laravel: Psalm/PHPStan, Laravel idioms.
 - `references/python-review.md` — Python: the language's traps, types, concurrency, input that is interpreted, Django and FastAPI, packaging. `references/python-diagnostics.md` — the commands as typed: profiles, growth of time with input, allocations, development mode, a thread race made likely, coverage, property tests, ruff, mypy, bandit, the audit of pinned dependencies.
 - `references/go-review.md` — Go: goroutines and channels, contexts and time-outs, errors, slices and maps, interfaces, input, modules. `references/go-diagnostics.md` — the commands as typed: the race detector, goroutines that never end, benchmarks compared, CPU and memory profiles, escape analysis, fuzzing, coverage, staticcheck, govulncheck, modules.
-- `../../../development/languages/rust/references/rust-review.md` — Rust: clippy gates, cargo-audit/cargo-deny, unsafe audit, failure-table-vs-tests check.
+- `../../../development/languages/rust/references/rust-review.md` — Rust: clippy gates, cargo-audit/cargo-deny, unsafe audit, failure-table-vs-tests check. At run time, the Rust section of `references/native-diagnostics.md`: the tests in the release profile too, duplicate crates, a timed loop.
 - `references/c-cpp-review.md` — C and C++: ownership and lifetime, bounds, integers and undefined behaviour, errors and exceptions, concurrency, input, build and interface. `references/native-diagnostics.md` — the commands as typed for C, C++ and Rust at run time: warnings as a gate, the sanitizers, coverage, a crash with its stack, hardening read from the binary, tests in the release profile.
 - `../../../development/languages/sql/references/sql-review.md` — SQL & migrations: sqlfluff/squawk, injection greps, lock-aware DDL, EXPLAIN discipline.
 

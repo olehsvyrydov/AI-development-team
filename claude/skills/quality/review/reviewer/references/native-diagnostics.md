@@ -26,6 +26,8 @@ gcc -std=c17 -g -Og -U_FORTIFY_SOURCE -fno-omit-frame-pointer -fsanitize=address
 ./work.san                                   # and the test suite, built the same way
 ```
 
+`g++ -std=c++20` takes the same flags, here and for the thread sanitizer below.
+
 | Report | Means |
 |---|---|
 | `AddressSanitizer: heap-buffer-overflow` | a read or a write past an allocation, with the line and where it was allocated |
@@ -65,7 +67,7 @@ line.
 ## A crash, with its stack
 
 ```bash
-gdb -batch -ex run -ex bt --args ./work arguments
+gdb -batch -ex run -ex bt --args ./work ARGUMENTS
 ```
 
 ## Hardening, read from the binary
@@ -77,7 +79,7 @@ readelf -h app | grep 'Type:'                          # DYN: position independe
 readelf -lW app | grep -E 'GNU_STACK|GNU_RELRO'        # GNU_STACK RW, never RWE; GNU_RELRO present
 readelf -d app | grep -cE 'BIND_NOW|FLAGS.*NOW'        # above 0: relocations are resolved at start, then read-only
 readelf -sW app | grep -c '__stack_chk_fail'           # above 0: the stack protector is in use
-readelf -sW app | grep -cE '__[a-z]+_chk'              # above 0: calls are fortified
+readelf -sW app | grep -E '__[a-z]+_chk' | grep -vc stack_chk      # above 0: calls are fortified
 ```
 
 A binary built with `-no-pie -fno-stack-protector -z execstack` shows `EXEC`, `GNU_STACK RWE` and three zeros.

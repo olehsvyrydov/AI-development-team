@@ -5,9 +5,9 @@ is specific to the language. The commands are in `go-diagnostics.md`.
 
 ## First pass
 
-Before reading the diff, run the project's own gates, then `go vet`, the tests with the race detector,
-staticcheck and govulncheck as `go-diagnostics.md` types them. Record each with its version and result. What
-they report is a list of candidates.
+Before reading the diff, run the project's own gates, then `go vet` and the tests with the race detector, and
+staticcheck and govulncheck where they are at hand, as `go-diagnostics.md` types them. Advise the ones that are
+missing. Record each with its version and result. What they report is a list of candidates.
 
 ## Goroutines and channels
 
