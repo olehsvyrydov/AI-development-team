@@ -107,7 +107,7 @@ The first line reads what the project's own install put there. `npx --no-install
 also answers from npx's own cache, where the package named `tsc` is not the compiler.
 
 `--noUncheckedIndexedAccess` finds `names[0].toUpperCase()` on a list that may be empty. For the rules the
-compiler does not have, a configuration written beside the scratch copy:
+compiler does not have, a configuration written into the root of the scratch copy, where its import resolves:
 
 ```js
 // eslint.review.config.mjs
