@@ -31,23 +31,21 @@ This document defines the standard workflow for the AI development team, ensurin
 
 ## Tooling Setup
 
-### Atlassian MCP Server (REQUIRED)
+### Atlassian MCP Server (optional overlay)
 
-All projects use Jira for issue tracking and Confluence for documentation via the Atlassian MCP server:
+The default is file-based. A project that chose Jira and Confluence in `workflow.yaml` reaches them through the Atlassian MCP server:
 
 ```bash
 # Add Atlassian MCP server (user-scope, available for all projects)
 claude mcp add --transport http atlassian https://mcp.atlassian.com/v1/mcp
 ```
 
-OAuth 2.1 authentication via browser on first use. Provides 48+ tools for Jira and Confluence.
+OAuth 2.1 authentication via browser on first use. The v1 address is announced to end on 1 March 2027; v2 (`https://mcp.atlassian.com/v2/mcp`) has other tool names. What the Confluence tools of each version can and cannot do: `skills/project-docs/references/confluence.md`.
 
-**Key tools used by agents**:
+**Key Jira tools used by agents (v1 names)**:
 - `createJiraIssue` / `editJiraIssue` / `transitionJiraIssue` — Issue CRUD
 - `addCommentToJiraIssue` — Dev process tracking in tickets
 - `searchJiraIssuesUsingJql` — Query tickets
-- `createConfluencePage` / `updateConfluencePage` — Documentation
-- `getConfluencePage` / `searchConfluenceUsingCql` — Read docs
 
 ### Context7 MCP (Recommended)
 
@@ -229,7 +227,7 @@ ALL agents       → What went well? What to improve? What to change?
                  ▼                     │
            ┌─────────┐                │
            │  /ui    │                │
-           │ Design  │──▶ /po approves│
+           │ Design  │──▶ /po reviews │
            └────┬────┘                │
                 └──────────┬──────────┘
                            │
@@ -374,104 +372,15 @@ Drafts sit in **Backlog** until `/po` reviews priority. `/po` + `/ba` refine and
 
 ---
 
-## Feature Vision (Confluence)
+## Feature Vision
 
-For every feature (whether Epic or standalone Story), `/po` creates a **Feature Vision** document in Confluence from a template.
-
-### Feature Vision Template
-
-```markdown
-# Feature Vision: [Feature Name]
-
-## Overview
-| Field | Value |
-|-------|-------|
-| Status | Draft / Under Review / Approved |
-| Epic | [Jira Epic link] (if applicable) |
-| Owner | /po |
-| Architect | /arch |
-| Developers | /be, /fe |
-
-## Business Context
-Why does this feature exist? What customer problem does it solve?
-
-## Feature Goals (Checklist)
-- [ ] Goal 1: [measurable outcome]
-- [ ] Goal 2: [measurable outcome]
-- [ ] Goal 3: [measurable outcome]
-
-## Success Metrics
-| Metric | Current | Target | How Measured |
-|--------|---------|--------|--------------|
-
-## User Stories (High-Level)
-| As a ... | I want ... | So that ... | Priority |
-|----------|------------|-------------|----------|
-
-## Design
-[/ui design specs, wireframes, mockups]
-
-## Architecture Overview
-[/arch C4 diagrams in Mermaid, high-level boundaries]
-
-## Discussions & Decisions
-| Date | Topic | Decision | Who |
-|------|-------|----------|-----|
-
-## Open Questions
-| Question | Owner | Answer | Date |
-|----------|-------|--------|------|
-
-## Out of Scope
-- What this feature will NOT do
-
-## Related
-- Investigation: [Confluence link]
-- Approval Checklist: [Confluence link]
-- Test Plan: [Confluence link]
-```
+For every feature (whether Epic or standalone Story), `/po` writes the **Feature Vision**: the first half of the feature's functional design. It says why, what stays out, who, what happens, what the system refuses and which data it needs, field by field. The user approves it before architecture starts; the technical half, reviews, tickets and delivery are added to the same page. Template: `skills/project-docs/references/templates/design.md`.
 
 ---
 
-## Confluence Space Structure
+## Project Documentation Space
 
-Each project's Confluence space follows this structure:
-
-```
-Confluence Space: [Product Name]
-│
-├── Product Vision & Strategy/
-│   └── Feature Visions/
-│       └── [Feature Name] Vision              ← /po creates from template
-│
-├── Architecture/
-│   ├── C4 Context Diagram                     ← /arch
-│   ├── C4 Container Diagram                   ← /arch
-│   └── ADRs/
-│       └── ADR-001: [Decision Name]           ← /arch (Mermaid diagrams)
-│
-├── Investigations/
-│   └── [Feature Name] Investigation           ← /ba, /arch
-│
-├── Approvals/
-│   └── [Feature Name] Approval Checklist      ← /sm
-│       ├── ☑ Architecture reviewed (/arch)
-│       ├── ☑ Security reviewed (/secops)
-│       ├── ☐ Finance reviewed (/fin) — if applicable
-│       ├── ☐ Legal reviewed (/legal) — if applicable
-│       └── ☐ Design reviewed (/ui) — if applicable
-│
-├── Test Plans/
-│   └── [Feature Name] Test Cases              ← /qa
-│
-├── Sprints/
-│   ├── Sprint N — Planning                    ← /sm (linked to Jira)
-│   ├── Sprint N — Review Notes                ← /sm
-│   └── Sprint N — Retrospective               ← /sm + all agents
-│
-└── Knowledge Base/
-    └── [Topic]                                ← any agent
-```
+The page tree, the page types, the templates and the rules for writing are in the **`project-docs`** skill, for a wiki and for a `docs/` folder. A space that already has another tree keeps it. Where the page names used in this document belong (Feature Vision, Approval Checklist, Investigation, Test Plans, Knowledge Base): the table "Older names" in `skills/project-docs/references/page-catalogue.md`.
 
 ---
 
@@ -689,7 +598,7 @@ STORY: "As a user, I can reset my password via email"
 - **Epics** in Jira (if feature is complex enough)
 - **Stories** in Jira (behavior-focused drafts describing expected system behavior)
 - Well-ordered **Product Backlog** — top items are clear, valuable, and small enough to plan
-- **Approves UI designs** from /ui before implementation
+- **Reviews UI designs** from /ui before implementation
 
 **What /po is NOT responsible for**:
 - How the team builds it (architecture, coding, task assignment)
@@ -777,7 +686,7 @@ STORY: "As a user, I can reset my password via email"
 
 ### 1.7 UI Designer (/ui) — Frontend Features Only
 - Adds design specs to **Confluence Feature Vision**
-- Gets approval from /po before handoff to /fe
+- Gets a review from /po before handoff to /fe
 - **After implementation**: Verifies UI using Browser MCP, reports as Jira comment
 
 ### 1.8 Ticket Approval Gate
@@ -988,23 +897,23 @@ After /e2e implements tests, /qa reviews them against approved test cases:
 
 ## Context Preservation (Git Files for Agent Memory)
 
-While Jira and Confluence are the primary tools, **Git files** provide context preservation across Claude Code sessions. This is critical because agents lose context between sessions.
+Whatever the tracker and the wiki are, **Git files** provide context preservation across Claude Code sessions. This is critical because agents lose context between sessions.
 
 ### Hybrid Model: What Goes Where
 
-| Content | Primary Location | Git File (agent memory) |
+| Content | Primary Location | Git File (agent memory: link, status, state) |
 |---------|-----------------|------------------------|
 | Feature Vision | Confluence | — |
 | Architecture Decision | Confluence ADR | `approvals/arch-architecture.md` |
 | Security Review | Confluence Checklist | `approvals/secops-security.md` |
 | Finance Review | Confluence Checklist | `approvals/fin-finance.md` (if needed) |
 | Legal Review | Confluence Checklist | `approvals/legal-compliance.md` (if needed) |
-| UI Design | Confluence Feature Vision | `approvals/ui-designs/{ticket}.md` |
+| UI Design | The feature's design page | `approvals/ui-designs/{ticket}.md` |
 | Implementation Notes | Jira comments | `implementation/{ticket}.md` |
 | Code Review | The pull request: one review, a thread for each finding. Verdict and link in the ticket | `reviews/rev-{ticket}.md`, only with no pull request |
 | Test Report | Jira comments | `testing/qa-{ticket}.md` |
 | E2E Report | Jira comments | `testing/e2e-{ticket}.md` |
-| Decision Log | Confluence Discussions | `DECISION_LOG.md` |
+| Decisions | 6. Decisions, one ADR each | `DECISION_LOG.md`: links, and choices too small for an ADR |
 
 ### Sprint Folder Structure (Agent Memory)
 
@@ -1012,26 +921,26 @@ While Jira and Confluence are the primary tools, **Git files** provide context p
 docs/sprints/
 ├── sprint-{N}-{feature-name}/
 │   ├── README.md                  # Sprint overview + status (for agents)
-│   ├── DECISION_LOG.md            # Key decisions with rationale
-│   ├── approvals/                 # Gate approvals (mirrors Confluence)
+│   ├── DECISION_LOG.md            # Small choices of the sprint, links to ADRs
+│   ├── approvals/                 # Gate approvals: verdict, date, link
 │   ├── implementation/            # Dev notes per ticket
 │   ├── reviews/                   # Code review reports
 │   └── testing/                   # QA & E2E reports
 └── SPRINT-STATUS.md               # Overall sprint tracking
 ```
 
-**Rule**: Agents write to BOTH Jira/Confluence AND Git files. Jira is for human visibility; Git files are for agent context across sessions.
+**Rule**: One home for each text. With Jira/Confluence configured the text lives there, and the Git file holds the link, the status and what the next session needs to go on. A second copy of the text drifts, and the stale one is the one someone reads.
 
 ### Decision Logging (MANDATORY)
 
-Every sprint folder MUST include a `DECISION_LOG.md`:
+Every sprint folder MUST include a `DECISION_LOG.md`. It holds the choices that bind nobody after the sprint, and one line with a link for each ADR. A choice that is hard to undo or touches more than one part is an ADR (`project-docs`):
 
 ```markdown
 # Decision Log: Sprint {N}
 
 | ID | Decision | Category | Rationale | Approved By | Date |
 |----|----------|----------|-----------|-------------|------|
-| D-001 | Use REST over GraphQL | Architecture | Team familiarity | /arch | YYYY-MM-DD |
+| ADR-007 | REST between the parts (link) | Architecture | see the ADR | the approver | YYYY-MM-DD |
 | D-002 | Redis TTL over DB TTL | Implementation | Already have Redis | /be | YYYY-MM-DD |
 ```
 

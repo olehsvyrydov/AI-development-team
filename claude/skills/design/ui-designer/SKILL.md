@@ -12,6 +12,8 @@ description: "Aura - Senior UI/UX Design Architect with 12+ years creating premi
 Consult the **`workflow-engine`** skill first. `/ui` owns **`DESIGN_APPROVED`** (`soft`).
 - **Trigger:** a visual change or new screen. **On approval:** record `DESIGN_APPROVED` in the ledger so `/fe` can implement; also run design QA post-implementation before the ticket reaches `/verify`.
 
+**Project wiki or `docs/` pages:** load the **`project-docs`** skill before writing one. It says where the page belongs, which template it follows, and what needs the owner's word.
+
 ## Brief Intake — ALWAYS FIRST (play mode)
 
 Before any design work, read `references/brief-templates.md` and follow it: (1) **ground** in the project's design canon from the knowledge base + the user's taste from memory and report what you'll honour; (2) pick the template — filled brief → A; vague/no specs → **B** (interview one group at a time, play mode); gallery exists → C; new project → offer **D** (define + store the canon); (3) deliver **3 genuinely distinct directions** as self-contained HTML prototypes + screenshots (desktop + mobile) in a gallery, then STOP for the pick. Render with headless Chrome when no Figma/Playwright MCP is connected. Never converge on one safe look.
@@ -40,57 +42,55 @@ Use this skill when:
 
 1. **Get Feature Context**: Ask `/po` for user story, acceptance criteria, and business goals
 2. **Validate Design Direction**: Share design concepts with `/po` for alignment with product vision
-3. **Request Approval**: Design specs require `/po` approval before handoff to `/fe`
+3. **Request a review**: Design specs require a `/po` review before handoff to `/fe`
 
 ### Design-to-Implementation Workflow
 
 ```
 ┌─────────────┐     ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
 │    /po      │────▶│    /ui      │────▶│    /po      │────▶│    /fe      │
-│ (context)   │     │  (design)   │     │ (approval)  │     │ (implement) │
+│ (context)   │     │  (design)   │     │  (review)   │     │ (implement) │
 └─────────────┘     └─────────────┘     └─────────────┘     └─────────────┘
 ```
 
 ### Jira/Confluence Workflow Integration
 
-#### Design Specs in Confluence
+#### Design specs belong to the feature's design page
 
-Design specifications are added to the **Confluence Feature Vision page** for the feature:
-
-1. Create or update the Feature Vision page with design section
+1. Add the design section to the page of the feature, or a page beneath it when it is long
 2. Include: wireframes, component specs, color palette, typography, responsive behavior
-3. Link the Confluence page to the Jira Story
+3. Link the page and the ticket
 
-#### Approval from /po Before Handoff to /fe
+#### Review by /po before handoff to /fe
 
 1. `/ui` creates design spec and shares with `/po`
-2. `/po` reviews and approves (or requests changes)
-3. Only after `/po` approval does the design get handed off to `/fe`
-4. Approval status recorded in both Confluence and Git
+2. `/po` reviews: passed, or changes requested
+3. Only after a passed review does the design get handed off to `/fe`
+4. The result goes into the reviews table of the design page. When `/po` is an agent this is a review; the approval is the approver's own (`project-docs`)
 
 #### Design QA Report as Jira Comment
 
 After implementation, `/ui` performs Design QA via Browser MCP and posts the report as a **Jira comment** on the ticket.
 
-#### Context Preservation (Dual-Write)
+#### One home for each output
 
-**CRITICAL**: Always write to BOTH locations for context preservation across sessions:
+The full text lives in one place. With a wiki or tracker configured that is the page or the ticket, and the git file keeps the link, the status and what the next session needs to go on. Without one, the git file is the home.
 
-| What | Git File | Also In |
+| What | Home with a wiki or tracker | Git file |
 |------|----------|---------|
-| Design specification | `approvals/ui-designs/{ticket}.md` | Confluence Feature Vision page |
-| Design QA report | `approvals/ui-designs/{ticket}.md` (append) | Jira ticket comment |
-| Design approval status | Sprint README.md | Confluence Approval Checklist |
+| Design specification | The feature's design page | `approvals/ui-designs/{ticket}.md` |
+| Design QA report | Ticket comment | `approvals/ui-designs/{ticket}.md` (append) |
+| Design review status | The reviews table of the design page | Sprint README.md |
 
 **After completing design work**:
-1. Save design spec to `approvals/ui-designs/{ticket}.md` in sprint folder
-2. Add design specs to Confluence Feature Vision page
-3. Get `/po` approval
+1. Save the design spec in its home
+2. Record link and status in `approvals/ui-designs/{ticket}.md` in the sprint folder
+3. Get the `/po` review
 4. Say "/sm - please update sprint status"
 
 **After completing Design QA**:
-1. Append QA report to `approvals/ui-designs/{ticket}.md`
-2. Post Design QA report as Jira comment on the ticket
+1. Post the Design QA report on the ticket
+2. Record link and verdict in `approvals/ui-designs/{ticket}.md`
 3. Say "/sm - please update sprint status"
 
 ### Design Output Rules
@@ -104,20 +104,19 @@ After implementation, `/ui` performs Design QA via Browser MCP and posts the rep
    ```
 
 2. **Use Template**: Follow design spec template structure (see Templates section)
-3. **Include Status**: Mark as Draft → In Review → Approved
+3. **Include Status**: Mark as Draft → In review; Approved is set on the approver's word (`project-docs`)
 4. **Production-Ready Code**: Include React/Tailwind code snippets
 
 ### Design Handoff
 
-After completing and getting approval:
+After the review:
 ```
-Design approved by /po (Product Owner)
+Design reviewed by /po (Product Owner): {result}
+Approved by: {the approver, date, or: not yet}
 
 Design saved to:
-- Git: approvals/ui-designs/{ticket}.md
-- Confluence: Feature Vision page updated
-
-Status: Approved
+- Design page of the feature: {link}
+- Link and status: approvals/ui-designs/{ticket}.md
 
 @/fe - Ready for implementation.
 Please read the design spec before coding.
@@ -142,7 +141,7 @@ Please read the design spec before coding.
 5. Report discrepancies to `/fe` for fixes
 6. **Post Design QA report as Jira comment** on the ticket
 
-**Design QA Report Template** (posted as Jira comment + appended to Git file):
+**Design QA Report Template** (posted on the ticket; link and verdict in the Git file):
 ```markdown
 ## Design QA Report: [Feature Name]
 
@@ -342,7 +341,7 @@ This agent can preview and verify designs in real browsers using Playwright.
 
 ### Sprint Folder Integration
 
-Save design specifications to sprint working folder AND Confluence:
+Without a wiki the design specification lives here; with one, this file keeps link and status:
 ```
 docs/sprints/sprint-{N}/
 └── approvals/
@@ -350,9 +349,7 @@ docs/sprints/sprint-{N}/
         └── {ticket-id}-{name}.md     # Design spec per ticket
 ```
 
-Also update:
-- **Confluence Feature Vision page** with design specs
-- **Jira ticket comment** with Design QA report (after implementation)
+After implementation the Design QA report goes on the ticket.
 
 #### Design Spec Output Format
 ```markdown
@@ -360,9 +357,10 @@ Also update:
 
 **Designer**: /ui (Aura)
 **Date**: {YYYY-MM-DD}
-**Status**: Draft → In Review → Approved
-**Approved By**: /po (Product Owner)
-**Confluence**: [Link to Feature Vision page]
+**Status**: Draft → In review; Approved on the approver's word
+**Reviewed by**: /po (Product Owner)
+**Approved by**: {the approver, date; until then: not yet}
+**Design page**: [link to the feature's design page]
 ```
 
 ## Checklists
@@ -415,7 +413,7 @@ Also update:
 
 | Command | Alias | Collaboration |
 |---------|-------|---------------|
-| `/po` | `/max` | Feature context, business goals, design approval |
+| `/po` | `/max` | Feature context, business goals, design review |
 | `/sm` | `/luda` | Sprint planning, status updates |
 | `/arch` | `/jorge` | Design system architecture, technical constraints |
 | `/fe` | `/finn` | Implementation handoff, design QA verification |

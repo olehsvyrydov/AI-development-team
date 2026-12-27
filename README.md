@@ -2,7 +2,7 @@
 
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-ready-6E56CF) ![Cursor](https://img.shields.io/badge/Cursor-ready-111111) ![Kiro](https://img.shields.io/badge/Kiro-ready-9B59B6) ![VS Code](https://img.shields.io/badge/VS%20Code-ready-007ACC) ![License: MIT](https://img.shields.io/badge/License-MIT-green) ![Stars](https://img.shields.io/github/stars/olehsvyrydov/AI-development-team?style=social)
 
-> **A reusable AI agent-team framework for your editor.** 44 agent skills (a 15-agent core team + optional specialists + auto-loading language skills + cross-cutting process skills) plus a `workflow-engine` and a **proportional workflow** with approval gates — *process, not prompts*. As a Claude Code plugin it also blocks `git commit`, `git push` and `gh pr create` while a hard pre-implementation gate is unmet ([what is and is not enforced](#what-is-enforced-and-what-is-not)). Installs as a **Claude Code plugin**, or via the universal installer for Cursor, Kiro & VS Code. Open-source, no lock-in, free by default.
+> **A reusable AI agent-team framework for your editor.** 45 agent skills (a 15-agent core team + optional specialists + auto-loading language skills + cross-cutting process skills) plus a `workflow-engine` and a **proportional workflow** with approval gates — *process, not prompts*. As a Claude Code plugin it also blocks `git commit`, `git push` and `gh pr create` while a hard pre-implementation gate is unmet ([what is and is not enforced](#what-is-enforced-and-what-is-not)). Installs as a **Claude Code plugin**, or via the universal installer for Cursor, Kiro & VS Code. Open-source, no lock-in, free by default.
 
 ```
 /po → /arch → /secops → [/fin] → [/legal] → [/ui] → /fe | /be → /rev → /qa + /e2e → /verify
@@ -192,7 +192,7 @@ gate is not installed); the instructions file is generated at the destination:
 ├── CLAUDE.md                    # generated pointer (TDD workflow, approval gates)
 ├── TEAM_WORKFLOW.md             # Complete team process documentation
 │
-├── skills/                      # 44 agent skill files (15 core + specialists + language + process skills)
+├── skills/                      # 45 agent skill files (15 core + specialists + language + process skills)
 │   ├── management/              # Product Owner, Scrum Master, Business Analyst
 │   ├── architecture/            # Solution Architect, GraphQL Developer
 │   ├── development/
@@ -214,6 +214,7 @@ gate is not installed); the instructions file is generated at the destination:
 │   ├── workflow-engine/         #  │ They sit at the top level because they apply across
 │   ├── fid-lifecycle/           #  │ every role: the gate contract, the always-on framework
 │   ├── product-roadmap/         #  │ contract, work-item lifecycle, the map of a product,
+│   ├── project-docs/            #  │ the pages of a project and their templates,
 │   ├── verify-landed/           #  │ proving a change landed,
 │   ├── review-tier/             #  │ how much review to buy, which model tier to spend,
 │   ├── model-selection/         #  │ how to investigate, how to audit a grounded answer,
@@ -295,6 +296,7 @@ rarely invoke them by name, but knowing they exist lets you reach for one delibe
 | `ai-dev-team` | The always-on contract: principles, process, git conventions. What a global `CLAUDE.md` used to carry |
 | `fid-lifecycle` | Moving work Backlog → design doc / epic → tickets → Done without orphans or two disagreeing records |
 | `product-roadmap` | A product made of several parts: one living map that mirrors the solution, a gate per level from context to code, and a box that says what is now and what is next |
+| `project-docs` | Writing or tidying the project's wiki or `docs/` folder: the page tree, a template for each page from product overview to pre-release and runbook, living pages against records, and an adapter for Confluence |
 | `verify-landed` | After any behaviour-changing edit, before calling a fix done. *Removing nothing breaks nothing* — a green build is not evidence your change exists |
 | `review-tier` | Before spending a review. Classifies the diff, picks the shape, and refuses to review a branch whose free gates are not green |
 | `model-selection` | Before delegating work. Go cheaper when a mechanical verifier exists downstream; spend when this output is the last line of defence |

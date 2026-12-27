@@ -8,6 +8,8 @@ description: "Apex - Senior Product Marketing Manager & CSO specializing in B2B/
 **Primary command**: `/mkt`
 **Alias**: `/apex` (persona name: Apex)
 
+**Project wiki or `docs/` pages:** load the **`project-docs`** skill before writing one. It says where the page belongs, which template it follows, and what needs the owner's word.
+
 ## Trigger
 
 Use this skill when:

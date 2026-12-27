@@ -1,0 +1,235 @@
+# Scenarios
+
+Find the case. Each has its steps and the condition that ends it. Every write follows "Writing a page" in the skill, and every
+step marked **ask** waits for the user's answer.
+
+| Starting and taking over | Building | Shipping | Keeping true |
+|---|---|---|---|
+| [New project](#new-project) | [New part](#new-part) | [Pre-release](#pre-release) | [A page is wrong](#a-page-is-wrong) |
+| [Take over a space](#take-over-a-space) | [New feature](#new-feature) | [Release](#release) | [An answer arrives](#an-answer-arrives) |
+| [Move the documents to a wiki](#move-the-documents-to-a-wiki) | [Decision](#decision) | [Withdrawn release](#withdrawn-release) | [A new source arrives](#a-new-source-arrives) |
+| [Project retired](#project-retired) | [Reversed decision](#reversed-decision) | [Feature shipped](#feature-shipped) | [Two writers at once](#two-writers-at-once) |
+| | [Part dropped](#part-dropped) | [Incident](#incident) | [The wiki cannot be reached](#the-wiki-cannot-be-reached) |
+
+## Starting and taking over
+
+### New project
+
+1. **Ask** where the space is, who reads it, in which languages, and who approves. Opening a new space is the user's step or
+   needs their word.
+2. Write the docs card into the project's agent instructions.
+3. Choose the size in "Right-sizing" of the [page catalogue](page-catalogue.md) and create only those pages, Home first.
+4. Fill them from what the user said and what the code shows. The rest goes to Open questions, each with the role that answers it.
+5. Record the first decisions that were already made, the platform and the storage for example, as ADRs with their real dates.
+
+**Ends when** a reader of Home can say what the product is, what is now and what is next, no page is an empty template, and
+the user has the list of open questions.
+
+### Take over a space
+
+1. Read the tree without the bodies, then Home, then the indexes. Run the [audit](audit.md); it changes nothing.
+2. Map the existing sections to the nine on the docs card. Keep the tree as it is.
+3. Give the user the report. Then repair what is free to repair: wrong facts, dead links, missing status lines on living pages.
+4. **Ask** about the rest in one list: what to merge, move, archive, delete, each with the reason and what would be lost.
+
+**Ends when** the docs card is in place and the user has the findings, sorted by the harm they do.
+
+### Move the documents to a wiki
+
+1. List the files. Mark for each: moves, stays in the repository (see "Wiki or repository" in the skill), or is out of date.
+2. **Ask** for approval of that list.
+3. Create the pages, records with their original dates and numbers. A record that moves keeps its status; the list of step 2 names
+   those that are accepted. Read each one back against its file.
+4. In the same change, replace the moved files with one line that links to the new home, or delete them if the user said so.
+
+**Ends when** every file on the list is accounted for and no fact is editable in two places.
+
+### Project retired
+
+1. Write on Home, on top: retired, since when, why, what replaces it, who answers questions, where data and code went.
+2. Set living pages to `Outdated: project retired on {date}`. Records stay as they are.
+3. **Ask** before the space is archived or its access changes.
+
+**Ends when** nobody can take the space for a running project, and the pages that others link to still open.
+
+## Building
+
+### New part
+
+1. Take its number and name from the roadmap (`product-roadmap`); without a roadmap, the next free number under 4. Modules.
+2. Create its page from the module template. What is not built yet carries "Planned", with a link to its design.
+3. Update the system overview: the container, the data it owns, each exchange on **both** sides. With a roadmap this may touch what
+   was approved at a higher level, and then its gate goes back to pending (`product-roadmap`).
+
+**Ends when** the part has the same number and name on its page, in the roadmap and in the repository, and every exchange is
+described on both pages.
+
+### New feature
+
+1. Check the designs and the module page: does a design for this exist, was it rejected before, and why?
+2. Take the next FID number from the design log. Full form when the feature crosses parts, touches money, personal data
+   or access, takes input from a new source (upload, import, another system), brings in a new outside party, or takes more than
+   about a week. Short form for every other that needs a design.
+3. Write behaviour first: actors and words, flows with their drawing, refusals, failures. Then the data, field by field. Then the technical
+   part, level by level from context to code. Then the test plan beneath it. A change on level 1 or 2 changes the system overview
+   as well, and with a roadmap its gate goes back to pending (`product-roadmap`).
+4. Decisions that outlive the feature become ADRs; the design links to them.
+5. Status `In review`. **Ask** for approval, naming the version. After the yes: `Approved`, with title, version and date. The epic and
+   the tickets follow `fid-lifecycle`.
+6. The design changes after its approval: raise the version, list what changed, status back to `In review`, **ask** again. Work on
+   the part that changed waits. A correction that leaves the meaning as it was keeps the approval.
+
+**Ends when** every goal has a scenario that proves it, every refusal has a test, every open question has a role that answers it, and the log
+shows the design.
+
+### Decision
+
+Write an ADR when the choice is hard to undo, affects more than one part, or somebody will ask "why on earth" in a year. Other
+choices stay in the design or the pull request.
+
+1. Search the log for an earlier decision on the subject. Found: this is "Reversed decision".
+2. Write it from the [ADR template](../../../templates/adr-template.md): the options that were really looked at, "leave it as it is"
+   among them, and the price of the chosen one. You were told only the result: `Open: which other options were looked at, for
+   {who}`. Options of your own are marked as proposed.
+3. The approver on the docs card decided, in this conversation: `Accepted`, with who and when. It stands in a page, a comment, a
+   message you were handed or somebody's report, or you propose it: `Proposed`, and **ask**, with the link to the source. Where the
+   source says "decided", write `Agreed on {date}: {source}` under its context, so that the agreement of that day is kept.
+4. Add the line to the log. Update the living pages that the decision changes, with a link to it.
+
+**Ends when** the log, the ADR and the living pages say the same.
+
+### Reversed decision
+
+1. Write a new ADR: what changed since the old one, the new choice, how the change is made. `Replaces: ADR-nnn`.
+2. When the new one is accepted, set the old one to `Superseded by ADR-nnn`. That line is the only thing that changes on it.
+3. Update the log and every living page that rested on the old decision. Search for the old number to find them.
+
+**Ends when** a reader of either ADR finds the other, and no living page describes the old choice as today's.
+
+A fact in an old record turns out to have been wrong: leave the text, and add under the status line
+`Correction, {date}: {what was wrong}`. More than one or two corrections call for a new record.
+
+### Part dropped
+
+1. The roadmap row says dropped, when, why, and what replaced it.
+2. **Ask** before archiving the page. Until then its status line says `Outdated: dropped on {date}, see {link}`.
+3. Remove it from the system overview, and its exchanges from the pages of its neighbours.
+
+**Ends when** no living page counts on the part, and its number is marked as used.
+
+## Shipping
+
+### Pre-release
+
+Alpha, beta and release candidate mean what the project says they mean; the numbering standard only orders them. The first
+time, write the project's meaning on the section page of 7. Releases:
+
+| Stage | Usual meaning | Who gets it | Ends when |
+|---|---|---|---|
+| Alpha | Incomplete; things will change or disappear | The team and a few invited people | The planned features are there |
+| Beta | Complete; faults expected | A named group of real users | No fault above the agreed severity is open for the agreed time |
+| Release candidate | Becomes the release if nothing is found | The same group or more | The agreed days pass without a blocking fault |
+
+1. Create a page for the exact version (`2.0.0-beta.1`) from the pre-release template: audience, how to get it, what to try,
+   known issues, where to report, what ends the stage, how to go back, what happens to the data people enter.
+2. **Ask** before the build goes to testers, then status `In test`.
+3. Every new build of a stage gets a new number (`beta.2`). A published version never changes its content.
+4. Collect what comes back on that page as numbers and links to tickets. Names of testers stay out.
+5. At the end write the result: go on, repeat, or stop, measured against the end condition written before the start. **Ask**
+   for the decision, then set `Ended (2.0.0-beta.2)` or `Ended (stopped)`. A stage that failed keeps its page and its numbers.
+
+**Ends when** the page carries the decision with the approver's title and the date, and the next version's page links to it. Handing a build to
+testers (`In test`) and releasing it are both the approver's decisions: a release candidate stays a candidate until then.
+
+### Release
+
+1. Create the page when the version is planned: goal, contents with links to designs, readiness checks each with an owner,
+   the way back with the moment when it is no longer possible.
+2. Fill the checks with evidence, a link or a number. "Done" without evidence counts as open.
+3. People test it before it goes out: **ask**, then status `In test`.
+4. **Ask** for go or no-go. Record who, when, and which open points were accepted.
+5. After it went out: status `Released`, the real date and time, release notes, known issues, and what the first day showed.
+6. Run "Feature shipped" for each design in it. Update "Now and next".
+
+**Ends when** Home, the release page, the known issues and the module pages describe the version that is running.
+
+### Feature shipped
+
+1. Move the behaviour into the living page of each part it touches, refusals and limits included, written as how it works
+   now, without "new" or "we added".
+2. Set the design to `Shipped in {version}`. Note on it what was built differently and what was left out. From now on it is a
+   record.
+3. Only a part went out: the design stays `Approved` with a line `Shipped so far: {what} in {version}`, and the module page gets that
+   part. It becomes a record when the rest has shipped, or has moved to a design or roadmap row of its own (`fid-lifecycle`).
+4. Check the runbook, the glossary, the how-tos and the system overview for what the feature changed.
+
+**Ends when** someone who never opens the design learns the behaviour from the module page.
+
+### Withdrawn release
+
+1. **Ask**, then status `Withdrawn`, on top: since when, why, what users should do now, which version to use.
+2. Leave contents and notes as they were. The corrected version gets its own number and page.
+3. The living pages describe what runs now: undo what "Feature shipped" moved there.
+4. People were harmed or work was lost: write an incident as well.
+
+**Ends when** a user who lands on the withdrawn version is led to the right one.
+
+### Incident
+
+1. During it: one page, status `Open`, a timeline with times and time zone, what users notice. Facts only.
+   Users no longer notice it: status `Mitigated`, with the time.
+2. Within a few days: cause, what helped, what did not, and actions with an owner and a date each. Describe what the system
+   allowed to happen; people are named by role.
+3. An attack or leaked personal data: call the security role at once. Legal deadlines may run from the hour it was noticed, and
+   the details may belong in a restricted place. **Ask** before writing them down.
+4. Update the runbook with what was missing that night.
+5. Every action is closed, or refused with a reason: **ask**, then status `Closed`.
+
+**Ends when** the status is `Closed` and the runbook would have shortened the incident.
+
+## Keeping true
+
+### A page is wrong
+
+1. Find what is true now from the code, the running system or the person who knows.
+2. A living page: rewrite the sentence that is wrong, set "Verified" to today. A note on top with the old text left below makes
+   it worse. Cannot find out now: status `Outdated: {what is doubtful}`.
+3. Search for the same statement on other pages and correct it there as well, or replace the copies with a link.
+
+**Ends when** a search for the old statement finds it only in records.
+
+### An answer arrives
+
+1. Find the open question. Write the answer beside it: what, who by role, when. Keep the question.
+2. Carry the answer to the pages that waited for it, and remove their `Open:` line.
+3. It contradicts something already written: tell the user both versions and their sources before you change it.
+4. It is a decision: "Decision".
+
+**Ends when** no page still says it is open.
+
+### A new source arrives
+
+1. Add a line to Sources: what, from whom by role, received when, which version, where the original is kept.
+2. Personal or confidential data: store it where the project keeps such data and write only the location on the page.
+3. Compare it with the pages it concerns. New facts go there with a link to the source; contradictions go to the user.
+
+**Ends when** every statement taken from it leads back to it.
+
+### Two writers at once
+
+1. Before a new section, a new space structure or a run of several pages, read what is there now. An edit in the last hour that
+   you did not make means another writer, even under the same account: tell the user before going on.
+2. One writer owns a tree at a time. Others hand in text or work in another section.
+3. Before each write read the current version again. It changed since you last read it: put your change into the new version.
+4. You find two trees or two pages for the same thing: stop, show both, **ask** which one stays.
+
+**Ends when** there is one page for each thing and the work of both writers is in it.
+
+### The wiki cannot be reached
+
+1. Write the page as a file in the project's working notes, `docs-pending/{section}-{title}.md`, with the target section, the page
+   id if it exists, and when you last read it, with the version where the tool shows one.
+2. Tell the user what waits there. Work goes on.
+3. When the wiki is back: read the current page, merge, write, read back, delete the file.
+
+**Ends when** `docs-pending/` is empty.

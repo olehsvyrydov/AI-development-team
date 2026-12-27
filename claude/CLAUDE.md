@@ -1,6 +1,6 @@
 # AI Development Team
 
-A team of 44 skills (a 15-agent core team + optional specialists, plus auto-loading language skills and cross-cutting process skills) + a proportional dev workflow. Open-source, vendor-neutral, works in Claude Code / Cursor / Kiro / VS Code, free by default.
+A team of 45 skills (a 15-agent core team + optional specialists, plus auto-loading language skills and cross-cutting process skills) + a proportional dev workflow. Open-source, vendor-neutral, works in Claude Code / Cursor / Kiro / VS Code, free by default.
 
 > **Nothing loads this file automatically.** `install.sh` deploys only `skills/`, `commands/`,
 > `templates/` and `workflow/`, and generates its own pointer file at the destination; a plugin
@@ -23,10 +23,11 @@ A team of 44 skills (a 15-agent core team + optional specialists, plus auto-load
 - Full detail: `TEAM_WORKFLOW.md` (on-demand). Definition: `workflow/workflow.yaml`.
 
 ## Process skills — load these, they are not optional extras
-Beside the role agents, seven **cross-cutting process skills** cover how work is decided, checked and paid for. They self-trigger from their descriptions; know they exist so you reach for them deliberately.
+Beside the role agents, eight **cross-cutting process skills** cover how work is decided, checked and paid for. They self-trigger from their descriptions; know they exist so you reach for them deliberately.
 - **`workflow-engine`** — the gate contract. Consult first, on every task.
 - **`fid-lifecycle`** — moving work Backlog → investigation → design doc / epic → tickets → Done without orphans or two disagreeing records. Delete the backlog item once its design doc exists; one epic per design doc, titled to correspond; every ticket parented to it and listed in its registry; **the tracker is authoritative for status** when the two disagree.
 - **`product-roadmap`** — one living map that mirrors the solution, from context to code, for a product made of several parts. A gate per level (`CONTEXT_APPROVED`, `CONTAINERS_APPROVED`, `SPEC_APPROVED`), "now and next" on top, and every session that worked on a part ends by updating its row.
+- **`project-docs`** — how the project's wiki or `docs/` folder is built and kept true: the page tree, a template for each page, living pages against records, and what needs the owner's word. Load it before writing or changing any page, recording a decision, designing a feature, or planning a release.
 - **`verify-landed`** — after any behaviour-changing edit, and before claiming a finding fixed or a criterion met. A green build is not evidence your change exists: *removing nothing breaks nothing*, so a no-op edit compiles and passes every test.
 - **`review-tier`** — how much code review to buy and how to scope it. Free gates green first; on a follow-up round review *the fix and the prior findings*, not the whole PR again.
 - **`model-selection`** — which model tier to spend. The test is whether a cheap verifier exists downstream: if a mistake would be caught mechanically, go cheaper; if this output is the last line of defence, spend.
@@ -35,7 +36,7 @@ Beside the role agents, seven **cross-cutting process skills** cover how work is
 **The rule they enforce**, because it is the most expensive lesson so far: a ticket is Done only when its *negative* criteria are met — the guard, the refusal, the "cannot bypass" — and each names the **symbol** that enforces it. An audit of one project's 30 open tickets found 13 with an unmet criterion, nearly always the negative case, several treated as complete because the feature existed. Happy paths ship; the things that stop bad outcomes do not, unless someone checks.
 
 ## Tickets & docs — no Jira required
-Default is **file-based**: markdown tickets (**Backlog.md**) + a markdown knowledge base (Obsidian-compatible). Jira/Confluence and other backends (a knowledge-graph backend) are **optional MCP overlays**, enabled only in `workflow.yaml`.
+Default is **file-based**: markdown tickets (**Backlog.md**) + a markdown knowledge base (Obsidian-compatible). Jira/Confluence and other backends (a knowledge-graph backend) are **optional MCP overlays**, enabled only in `workflow.yaml`. What a project's pages are, where they go and how they are written, in a wiki or in files: the `project-docs` skill.
 
 Where progress is tracked — a local folder or an external tracker — is a **convenience call**, decided by project size. Never run both for the same thing: two trackers become two answers to "what is the state?", and the stale one is always the one someone reads.
 

@@ -166,7 +166,7 @@ export class LoginPage {
 - [ ] Tests committed as script files (not ad-hoc browser sessions)
 - [ ] Tests target staging and are re-runnable via CLI
 - [ ] Test report posted as Jira comment
-- [ ] Report saved to Git file (testing/e2e-{ticket}.md)
+- [ ] Link and verdict in the Git file (testing/e2e-{ticket}.md)
 - [ ] Tests submitted for /qa review against approved test cases
 - [ ] Gaps from /qa review addressed
 

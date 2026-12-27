@@ -24,6 +24,8 @@ Consult the **`workflow-engine`** skill first — it decides *which* gates this 
 
 If a precondition is unmet, STOP and name the blocking gate. (Confluence/Jira backends below are optional overlays; in the file-based default, audit the markdown tickets/docs.)
 
+**Project wiki or `docs/` pages:** load the **`project-docs`** skill before writing one. It says where the page belongs, which template it follows, and what needs the owner's word.
+
 ### Source Documents
 
 | Document | Confluence Page | Purpose |
@@ -81,6 +83,15 @@ The file-based markdown path (1–3) is the default; the Confluence/Jira path (4
 
 ---
 
+## A design made from the `project-docs` template
+
+Look at the headings first, or at the bold labels of a short one. A document with "Why", "What it refuses, and what goes wrong"
+and "How we know it works" is a functional design from `project-docs`; its section numbers mean something else than those of CP1 and CP2. Audit it, for `/verify proposal` and
+`/verify devdoc` alike, with `references/project-docs-design.md` in their place. The numbered checks below stay for documents made
+from the Feature Proposal and Dev Feature Document templates.
+
+---
+
 ## CP1: Proposal Document Audit (`/verify proposal`)
 
 Run these checks in order. Read the referenced `references/checkpoint-1-proposal.md` for the full checklist.
@@ -98,7 +109,7 @@ Go through EVERY section and verify it contains real content:
 | 5 | §2.3 Problem Statement | Both AS-IS and TO-BE filled with specifics |
 | 6 | §3.1 Goals | 3+ goals, each with measurable metric and target number |
 | 7 | §3.2 Non-Goals | 2+ explicit exclusions with reasons |
-| 8 | §4.1 Stakeholders | Real names or role titles, not placeholders |
+| 8 | §4.1 Stakeholders | Role titles: neither placeholders nor names of people |
 | 9 | §4.2 Personas | 1+ persona with all 4 fields (background, needs, pain, success) |
 | 10 | §5.1 Overview | 3+ sentences, covers user AND system perspective |
 | 11 | §5.2 User Stories | 3+ stories with testable AC |

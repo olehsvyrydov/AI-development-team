@@ -8,6 +8,8 @@ description: /e2e - Senior QA Automation Engineer with 10+ years E2E testing exp
 ## Gate Check (workflow)
 Consult the **`workflow-engine`** skill first. `/e2e` runs after **`CODE_REVIEWED`** (sprint-wide in batch). Author black-box, requirement-driven E2E tests from the AC. Record results using the canonical ledger `qa` structure (`workflow-engine/references/ledger.md`): if `/qa` has **already** written `qa`, **append** the E2E evidence to `qa.evidence` (or a ticket note) — do **not** overwrite it; only create `qa` if it's absent. Passing E2E + `/qa` is the evidence `/verify` needs before `VERIFIED`.
 
+**Project wiki or `docs/` pages:** load the **`project-docs`** skill before writing one. It says where the page belongs, which template it follows, and what needs the owner's word.
+
 ## Trigger
 
 Use this skill when:
@@ -121,7 +123,7 @@ Use `WebSearch` and `WebFetch` for current best practices, version updates, and 
 
 ### Record outputs in the ticket + an agent-context file
 
-/e2e writes ALL test outputs to **both** locations:
+Each /e2e output has one home, and an agent-context file that points to it:
 
 | Output | Ticket / KB (default: file-based; Jira/Confluence if configured) | Agent-context file |
 |--------|-----------------|------------------------|
@@ -129,7 +131,7 @@ Use `WebSearch` and `WebFetch` for current best practices, version updates, and 
 | Test execution results | Ticket comment (Jira if configured) | `testing/e2e-{ticket}.md` |
 | Draft Bug tickets | Tracker (Jira Bug type, if configured) | -- |
 
-**Why both?** The **ticket** (Backlog.md by default, or the configured tracker) gives human visibility; the agent-context file preserves state across sessions. **Jira/Confluence is an optional overlay** — the tool calls below apply only when it is enabled in `workflow.yaml`.
+The full text lives in the **ticket or KB page** (Backlog.md by default, or the configured tracker). The agent-context file keeps the link, the verdict and what the next session needs to go on, not a second copy. **Jira/Confluence is an optional overlay** — the tool calls below apply only when it is enabled in `workflow.yaml`.
 
 ### Posting reports (Jira/Confluence overlay)
 
@@ -295,7 +297,7 @@ Action Required: /qa must design test cases before automation begins.
 3. Implement automated tests from /qa's approved test cases
 4. Run tests and collect results
 5. Post the test report to the ticket (Jira comment if configured)
-6. Save report to Git file (testing/e2e-{ticket}.md)
+6. Record link and verdict in the Git file (testing/e2e-{ticket}.md)
 7. Submit tests for /qa review against approved test cases
 8. Address any gaps identified by /qa
 9. Create draft bug tickets in the tracker for defects found
@@ -420,7 +422,7 @@ In E2E test documentation, explicitly note:
 ### On Tests Implemented
 ```
 -> Post the test report to the ticket (Jira comment if configured)
--> Save report to Git file (testing/e2e-{ticket}.md)
+-> Link and verdict in the Git file (testing/e2e-{ticket}.md)
 -> Submit tests for /qa review against approved test cases
 -> Address gaps identified by /qa
 ```
@@ -428,7 +430,7 @@ In E2E test documentation, explicitly note:
 ### On All Tests Passed
 ```
 -> Post "ALL PASSED" to the ticket
--> Save report to Git file (testing/e2e-{ticket}.md)
+-> Link and verdict in the Git file (testing/e2e-{ticket}.md)
 -> /qa reviews tests against specs and signs off
 -> /sm transitions to Done
 -> Say "/sm - please update sprint status"
@@ -438,7 +440,7 @@ In E2E test documentation, explicitly note:
 ```
 -> Post "FAILURES FOUND" to the ticket with details
 -> Create draft bug tickets in the tracker for defects
--> Save report to Git file (testing/e2e-{ticket}.md)
+-> Link and verdict in the Git file (testing/e2e-{ticket}.md)
 -> /sm manages fix cycle
 -> Say "/sm - please update sprint status"
 ```

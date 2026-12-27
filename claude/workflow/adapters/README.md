@@ -49,6 +49,8 @@ An agent's rule of thumb: *detect the highest-tier available adapter for the tas
 | `adapters/mcp/canva.json` | Canva | hosted MCP; sign in with your Canva account |
 | `adapters/mcp/obsidian.json` | Obsidian vault | local KB MCP |
 
+The knowledge base has a longer adapter for the agent itself, with tool names, limits and safe writing: `skills/project-docs/references/confluence.md`. Another wiki gets its own file beside it.
+
 ## Adding a new adapter
 
 1. Pick the category; confirm it has a real OSS-or-local default to fall back to.

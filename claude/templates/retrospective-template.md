@@ -297,7 +297,7 @@ Copy this template for each agent's retrospective report:
 
 ## Team Recognition
 
-{List of team members and their contributions}
+{Contributions, by role}
 
 ---
 

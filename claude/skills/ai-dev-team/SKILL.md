@@ -78,6 +78,9 @@ They self-trigger, but reach for them deliberately:
 - **`product-roadmap`** — one living map that mirrors the solution, from context to code, with a
   gate per level and "now and next" on top. For a product made of several parts; every session
   that worked on a part ends by updating its row.
+- **`project-docs`** — how the project's wiki or `docs/` folder is built and kept true: the page
+  tree, a template for each page, living pages against records, and what needs the owner's word.
+  Before writing or changing any page, recording a decision, or planning a release.
 - **`verify-landed`** — after any behaviour-changing edit, and before claiming a finding fixed
   or a criterion met. A green build is not evidence your change exists: *removing nothing breaks
   nothing*, so a no-op edit compiles and passes every test.

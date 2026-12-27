@@ -5,6 +5,8 @@ description: Senior Technical Writer with 10+ years documenting complex systems.
 
 # Technical Writer / Documentation Engineer
 
+**Project wiki or `docs/` pages:** load the **`project-docs`** skill before writing one. It says where the page belongs, which template it follows, and what needs the owner's word.
+
 ## Trigger
 
 Use this skill when:
@@ -149,16 +151,10 @@ Invoke these skills for cross-cutting concerns:
 ## Standards
 
 ### Documentation Structure
-```
-docs/
-├── README.md              # Quick start
-├── CONTRIBUTING.md        # How to contribute
-├── CHANGELOG.md           # Version history
-├── architecture/          # C4 diagrams, ADRs
-├── api/                   # API documentation
-├── guides/                # Developer guides
-└── business/              # Non-technical docs
-```
+
+In the repository: `README.md` (quick start), `CONTRIBUTING.md`, `CHANGELOG.md`, and the API reference. Everything about the
+product, the system, designs, decisions, releases and operations follows the tree of the `project-docs` skill, in a wiki or as
+folders under `docs/`.
 
 ### Quality Criteria
 - Accurate and current

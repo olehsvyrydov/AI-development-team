@@ -8,7 +8,7 @@
 **QA Engineer**: /qa
 **Date**: YYYY-MM-DD
 **Jira Story**: [TICKET-ID]
-**Feature Vision**: [Confluence link]
+**Design**: [link to the feature's design page]
 
 ## Scope
 

@@ -13,6 +13,8 @@ Consult the **`workflow-engine`** skill first. `/arch` owns **`ARCH_APPROVED`** 
 - **Trigger:** required when the change adds a service/dependency/schema, crosses a boundary, or exposes a public API.
 - **On approval:** record `ARCH_APPROVED` in the ledger + a ticket note (boundaries, constraints, recommended pattern). The ticket note contains the predictability deliverables — see `references/design-for-predictability.md` (proportional: D1+D4 on the standard track, D1–D6 on full). Until then, dependent implementation is blocked.
 
+**Project wiki or `docs/` pages:** load the **`project-docs`** skill before writing one. It says where the page belongs, which template it follows, and what needs the owner's word.
+
 ## Trigger
 
 Use this skill when:
@@ -265,8 +267,8 @@ Maintainability (Weight: 20%)
 
 | Activity | Frequency | Participants | Output |
 |----------|-----------|--------------|--------|
-| Architecture Review Board | Bi-weekly | Architects, Tech Leads | ADR approvals |
-| Design Review | Per feature | Architect, Dev team | Design doc approval |
+| Architecture Review Board | Bi-weekly | Architects, Tech Leads | ADR reviews |
+| Design Review | Per feature | Architect, Dev team | Design doc review |
 | Tech Radar Update | Quarterly | All engineers | Updated radar |
 | Architecture Health Check | Monthly | Architect | Health report |
 | NFR Validation | Per release | Architect, QA | NFR compliance report |

@@ -5,7 +5,7 @@
 | Field | Value |
 |-------|-------|
 | Sprint Number | {N} |
-| Sprint Name | {name} |
+| Sprint Name | {sprint name} |
 | Start Date | {YYYY-MM-DD} |
 | End Date | {YYYY-MM-DD} |
 | Working Days | {N} |
@@ -19,10 +19,10 @@
 
 ### Team Availability
 
-| Team Member | Days Available | Capacity (hrs) | Notes |
+| Role | Days Available | Capacity (hrs) | Notes |
 |-------------|----------------|----------------|-------|
-| {Name} | {N}/10 | {hours} | {PTO, meetings} |
-| {Name} | {N}/10 | {hours} | |
+| {role} | {N}/10 | {hours} | {meetings, fewer days} |
+| {role} | {N}/10 | {hours} | |
 
 **Total Team Capacity**: {hours} hours / {points} points
 
@@ -40,11 +40,11 @@
 
 | Priority | ID | Story | Points | Owner | Status |
 |----------|-------|-------|--------|-------|--------|
-| P0 | US-001 | {title} | {pts} | {name} | Not Started |
-| P0 | US-002 | {title} | {pts} | {name} | Not Started |
-| P1 | US-003 | {title} | {pts} | {name} | Not Started |
-| P1 | US-004 | {title} | {pts} | {name} | Not Started |
-| P2 | US-005 | {title} | {pts} | {name} | Not Started |
+| P0 | US-001 | {title} | {pts} | {role} | Not Started |
+| P0 | US-002 | {title} | {pts} | {role} | Not Started |
+| P1 | US-003 | {title} | {pts} | {role} | Not Started |
+| P1 | US-004 | {title} | {pts} | {role} | Not Started |
+| P2 | US-005 | {title} | {pts} | {role} | Not Started |
 
 **Total Committed**: {points} points
 
@@ -119,7 +119,7 @@
 
 | Action | Owner | Due Date | Status |
 |--------|-------|----------|--------|
-| {action} | {name} | {date} | Pending |
+| {action} | {role} | {date} | Pending |
 
 ## Sprint Metrics
 
