@@ -61,9 +61,10 @@ jobs:
   # rests on parts of shlex that Python does not document. When shlex changes
   # them the hook fails open, silently, so it is tested on the oldest and the
   # newest Python it is meant for. Move the newest one with each Python release.
+  # Ubuntu 24.04 by name: the images after it offer no Python 3.9.
   hook:
     name: Commit gate hook on Python ${{ matrix.python }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
       fail-fast: false
