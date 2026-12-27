@@ -2,13 +2,18 @@
 
 The commands a review of Python reaches for, as they are typed. Run them in the scratch copy of the change.
 The first part needs the interpreter alone: `python3` stands for the interpreter of the project's environment,
-`uv run python` in a project that uv manages and `.venv/bin/python` otherwise. The tools of the second part
-install nothing into the project. One that only reads files runs through `uvx`, in an environment of its own.
-One that imports or resolves the project's packages (coverage, pytest, mypy) runs through `uv run --with`, on
-top of the project's environment. Both fetch a tool that is not yet in the user's cache:
-`uvx --offline TOOL --version` and `uv run --offline --with TOOL TOOL --version` say whether it is there. A
-tool that is not is missing in the sense of `review-toolbox.md`: advise it, and run it once the requester
-agrees. Each command was run on Python 3.12 before it was written here.
+`uv run python` in a project that uv manages and `.venv/bin/python` otherwise. In a project that uv manages,
+run `uv lock --check` of the Dependencies section first: `uv run` brings the lock file in line with
+`pyproject.toml` before it does anything else, and the check passes afterwards.
+
+The tools of the second part install nothing into the project. One that only reads files runs through `uvx`,
+in an environment of its own. One that imports or resolves the project's packages (coverage, pytest, mypy)
+runs through `uv run --with`, on top of the project's environment. Both fetch a tool that is not yet in the
+user's cache. `uvx --offline TOOL --version` and `uv run --offline --no-project --with TOOL TOOL --version`
+say whether it is there, and write nothing into the project. The second answers for the interpreter that
+`.python-version` or `.venv` names; where only `requires-python` bounds the interpreter, add `--python` with
+its version. A tool that is not there is missing in the sense of `review-toolbox.md`: advise it, and run it
+once the requester agrees. Each command was run on Python 3.12 before it was written here.
 
 ## Where the time goes
 
@@ -98,9 +103,9 @@ PYTHONPATH=. uv run --with pytest --with hypothesis pytest -q tests/test_props.p
 ```
 
 Coverage and pytest import the project's packages, so they run on top of its environment. `uv run` brings
-that environment in line with the lock file, then adds the tool for the one command, on the project's
-interpreter: the tool is written neither into the environment nor into the lock file. A project that uv does
-not manage names its interpreter: `uv run --no-project --python env/bin/python --with coverage coverage run …`.
+the lock file in line with `pyproject.toml` and the environment in line with the lock file, then adds the
+tool for the one command, on the project's interpreter: the tool is written neither into the environment nor
+into the lock file. A project that uv does not manage names its interpreter: `uv run --no-project --python env/bin/python --with coverage coverage run …`.
 Through `uvx` these tools run in an environment of their own, on another interpreter, where the first import
 of a dependency fails.
 
@@ -133,6 +138,7 @@ the project's environment like the test tools, or is told the interpreter:
 ## Dependencies
 
 ```bash
+# in a project that uv manages, before any `uv run`:
 uv lock --check                                               # the lock file matches pyproject.toml, or exit 1
 uv export -q --frozen --no-dev --no-emit-project --format requirements-txt > locked.txt
 uvx pip-audit -r locked.txt --disable-pip                     # known vulnerabilities of exactly what is pinned

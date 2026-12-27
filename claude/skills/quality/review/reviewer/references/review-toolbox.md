@@ -23,7 +23,8 @@ The diagnostics references type commands that run a tool through `uvx`, `uv run 
 `npm install --no-save`. Each of these fetches a tool that is not there, so first learn whether it is:
 
 - `uvx --offline TOOL --version` answers from uv's cache alone, and
-  `uv run --offline --with TOOL TOOL --version` for a tool that runs on top of the project's environment.
+  `uv run --offline --no-project --with TOOL TOOL --version` for a tool that runs on top of the project's
+  environment. Without `--no-project` the probe writes the project's lock file and environment.
 - `ls node_modules/.bin/TOOL` answers from the project. `npx --no-install TOOL --version` also answers from
   npx's own cache, where another package of the command's name may be the one that runs.
 - `command -v TOOL` answers from the path. It is also the probe for a Go tool: `go run TOOL@latest` asks the
