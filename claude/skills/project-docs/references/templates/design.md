@@ -116,7 +116,7 @@ The epic, its tickets and when their list is updated follow `fid-lifecycle`.
 ## Specification of a part
 
 Level 3 of a product with a roadmap, for one part. Sections 3 to 9, 11 and 12 of the full form, under the same status line, for
-everything the part will do; why, what stays out and going live stand on the pages above it. Then its steps, which fill "Planned"
+everything the part will do; why and what stays out stand on the pages above it, going live on the page of its release. Then its steps, which fill "Planned"
 on the page of the part. Their dates stay in the roadmap.
 
 ```markdown

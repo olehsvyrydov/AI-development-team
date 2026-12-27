@@ -144,6 +144,9 @@ SENTENCES = [
     ("references/context-to-code.md", "the short pages of the parts, and with a roadmap its map"),
     ("references/templates/system.md", "The arrow starts at the side that begins the exchange"),
     ("references/confluence.md", "and link to that file"),
+    ("references/templates/design.md", "going live on the page of its release"),
+    ("references/context-to-code.md", "a change on level 1 or 2 is drawn there as planned at once"),
+    ("references/scenarios.md", "Described and approved already: check that it still holds, and go on with step 2."),
 ]
 
 

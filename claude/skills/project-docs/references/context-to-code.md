@@ -48,12 +48,13 @@ data layer" cannot.
 
 ## Drawings
 
-- **The source is text in the repository**, Mermaid, PlantUML or Structurizr DSL, one folder for each level: `docs/diagrams/1-context/`,
+- **The source is text in the repository**, Mermaid, PlantUML or Structurizr DSL (there one file holds all levels), one folder for each level: `docs/diagrams/1-context/`,
   `2-containers/`, `3-components/`, `4-code/`, and `domain/` for contexts and things. The file is named after what it shows:
   `3-components/08-returns.mmd`. It changes in the same commit as what it shows. What is planned is drawn dashed or has "planned"
   in its name. The target of a rebuild has its drawings in `target/`, and they stay there with the record.
 - **Drawings of one design** (its flow, its states, the levels as they will be) live in `designs/fid-014/` and stay there with the
-  record. When the feature ships, the drawings of the levels change.
+  record. The drawings of the levels are others: a change on level 1 or 2 is drawn there as planned at once, the rest follows when
+  the feature ships.
 - **One source.** A wiki page shows the picture the build made from it, or an app of the wiki draws a copy, and links to the source. A page that is itself a file in the
   repository, where the viewer draws Mermaid, holds the drawing and no second file exists. No repository: the source stands under
   the picture.

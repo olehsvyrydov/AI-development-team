@@ -51,6 +51,7 @@ the user has the list of open questions.
 1. Describe what runs today, from the code and from the people who use it, status `Current`: levels 1 and 2 on the system overview,
    and under "Weak points we know" what it costs, in numbers; from the second part on also the domain page and a page for each part.
    **Ask** the approver to confirm the two levels; after the yes each is `Approved`, version 1.0. Nothing is to be rebuilt: stop here.
+   Described and approved already: check that it still holds, and go on with step 2.
 2. Write the target on a page of its own, with the way there and the result at which you stop. **Ask** for its approval, naming the
    version: level 1 first where it changes, then level 2, with a roadmap through their gates (`product-roadmap`). Until then nothing
    is built.
