@@ -255,6 +255,15 @@ def scenario_steps() -> list[tuple[str, list[str]]]:
     return [(title, re.findall(r"^\d+\. .+(?:\n   .+)*", body, re.M)) for title, body in scenarios]
 
 
+@pytest.mark.parametrize(
+    ("scenario", "status"),
+    [("Pre-release", "In test"), ("Release", "In test"), ("Release", "Released"), ("Incident", "Closed")],
+)
+def test_a_status_that_decides_is_a_step_of_its_scenario(scenario: str, status: str) -> None:
+    steps = dict(scenario_steps())[scenario]
+    assert [step for step in steps if f"status `{status}`" in step]
+
+
 def test_a_scenario_asks_before_it_archives_or_sets_a_status_that_decides() -> None:
     guarded, unasked = [], []
     for title, steps in scenario_steps():

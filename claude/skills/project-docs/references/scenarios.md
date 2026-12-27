@@ -126,9 +126,10 @@ time, write the project's meaning on the section page of 7. Releases:
 
 1. Create a page for the exact version (`2.0.0-beta.1`) from the pre-release template: audience, how to get it, what to try,
    known issues, where to report, what ends the stage, how to go back, what happens to the data people enter.
-2. Every new build of a stage gets a new number (`beta.2`). A published version never changes its content.
-3. Collect what comes back on that page as numbers and links to tickets. Names of testers stay out.
-4. At the end write the result: go on, repeat, or stop, measured against the end condition written before the start. **Ask**
+2. **Ask** before the build goes to testers, then status `In test`.
+3. Every new build of a stage gets a new number (`beta.2`). A published version never changes its content.
+4. Collect what comes back on that page as numbers and links to tickets. Names of testers stay out.
+5. At the end write the result: go on, repeat, or stop, measured against the end condition written before the start. **Ask**
    for the decision, then set `Ended (2.0.0-beta.2)` or `Ended (stopped)`. A stage that failed keeps its page and its numbers.
 
 **Ends when** the page carries the decision with name and date, and the next version's page links to it. Handing a build to
@@ -139,9 +140,10 @@ testers (`In test`) and releasing it are both the owner's decisions: a release c
 1. Create the page when the version is planned: goal, contents with links to designs, readiness checks each with an owner,
    the way back with the moment when it is no longer possible.
 2. Fill the checks with evidence, a link or a number. "Done" without evidence counts as open.
-3. **Ask** for go or no-go. Record who, when, and which open points were accepted.
-4. After it went out: status `Released`, the real date and time, release notes, known issues, and what the first day showed.
-5. Run "Feature shipped" for each design in it. Update "Now and next".
+3. People test it before it goes out: **ask**, then status `In test`.
+4. **Ask** for go or no-go. Record who, when, and which open points were accepted.
+5. After it went out: status `Released`, the real date and time, release notes, known issues, and what the first day showed.
+6. Run "Feature shipped" for each design in it. Update "Now and next".
 
 **Ends when** Home, the release page, the known issues and the module pages describe the version that is running.
 
@@ -169,13 +171,15 @@ testers (`In test`) and releasing it are both the owner's decisions: a release c
 ### Incident
 
 1. During it: one page, status `Open`, a timeline with times and time zone, what users notice. Facts only.
+   Users no longer notice it: status `Mitigated`, with the time.
 2. Within a few days: cause, what helped, what did not, and actions with an owner and a date each. Describe what the system
    allowed to happen; people are named by role.
 3. An attack or leaked personal data: call the security role at once. Legal deadlines may run from the hour it was noticed, and
    the details may belong in a restricted place. **Ask** before writing them down.
 4. Update the runbook with what was missing that night.
+5. Every action is closed, or refused with a reason: **ask**, then status `Closed`.
 
-**Ends when** every action is closed or refused with a reason, and the runbook would have shortened the incident.
+**Ends when** the status is `Closed` and the runbook would have shortened the incident.
 
 ## Keeping true
 
