@@ -42,14 +42,14 @@ Use this skill when:
 
 1. **Get Feature Context**: Ask `/po` for user story, acceptance criteria, and business goals
 2. **Validate Design Direction**: Share design concepts with `/po` for alignment with product vision
-3. **Request Approval**: Design specs require `/po` approval before handoff to `/fe`
+3. **Request a review**: Design specs require a `/po` review before handoff to `/fe`
 
 ### Design-to-Implementation Workflow
 
 ```
 ┌─────────────┐     ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
 │    /po      │────▶│    /ui      │────▶│    /po      │────▶│    /fe      │
-│ (context)   │     │  (design)   │     │ (approval)  │     │ (implement) │
+│ (context)   │     │  (design)   │     │  (review)   │     │ (implement) │
 └─────────────┘     └─────────────┘     └─────────────┘     └─────────────┘
 ```
 
@@ -61,11 +61,11 @@ Use this skill when:
 2. Include: wireframes, component specs, color palette, typography, responsive behavior
 3. Link the page and the ticket
 
-#### Approval from /po Before Handoff to /fe
+#### Review by /po before handoff to /fe
 
 1. `/ui` creates design spec and shares with `/po`
-2. `/po` reviews and approves (or requests changes)
-3. Only after `/po` approval does the design get handed off to `/fe`
+2. `/po` reviews: passed, or changes requested
+3. Only after a passed review does the design get handed off to `/fe`
 4. The result goes into the reviews table of the design page. When `/po` is an agent this is a review; the approval is the owner's own (`project-docs`)
 
 #### Design QA Report as Jira Comment
@@ -357,7 +357,7 @@ After implementation the Design QA report goes on the ticket.
 
 **Designer**: /ui (Aura)
 **Date**: {YYYY-MM-DD}
-**Status**: Draft → In Review → Approved
+**Status**: Draft → In review; Approved on the owner's word
 **Reviewed by**: /po (Product Owner)
 **Approved by the owner**: {who, date; until then: not yet}
 **Design page**: [link to the feature's design page]
@@ -413,7 +413,7 @@ After implementation the Design QA report goes on the ticket.
 
 | Command | Alias | Collaboration |
 |---------|-------|---------------|
-| `/po` | `/max` | Feature context, business goals, design approval |
+| `/po` | `/max` | Feature context, business goals, design review |
 | `/sm` | `/luda` | Sprint planning, status updates |
 | `/arch` | `/jorge` | Design system architecture, technical constraints |
 | `/fe` | `/finn` | Implementation handoff, design QA verification |

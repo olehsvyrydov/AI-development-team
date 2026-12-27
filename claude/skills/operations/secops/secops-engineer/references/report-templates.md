@@ -13,7 +13,7 @@ Its home is the security section of the design page, or `approvals/secops-securi
 **Date**: YYYY-MM-DD
 **Sprint**: {N}
 **Ticket(s)**: {IDs}
-**Status**: ✅ APPROVED | ⚠️ APPROVED WITH CONDITIONS | ❌ REJECTED
+**Result**: ✅ passed | ⚠️ passed with conditions | ❌ failed
 
 ## Threat Model Summary
 
@@ -52,7 +52,7 @@ Its home is the security section of the design page, or `approvals/secops-securi
 |-----------|-------------|--------|
 | {GDPR/PCI/SOC2} | {requirement} | ✅/❌ |
 
-## Conditions for Approval
+## Conditions
 
 - [ ] {condition 1}
 - [ ] {condition 2}

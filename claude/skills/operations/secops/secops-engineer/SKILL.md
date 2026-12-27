@@ -86,7 +86,7 @@ Per the proportional workflow (`workflow.yaml`), `/secops` is a **safety-overrid
 
 3. **Record the review on the design page**
    - Add a line to its reviews table: your role, the version, the date, the result
-   - Mark as: APPROVED / APPROVED WITH CONDITIONS / REJECTED
+   - Result: passed / passed with conditions / failed
    - Include summary of threat assessment and any conditions
 
 4. **Security Review of Implementation (Review Phase)**
@@ -100,7 +100,7 @@ The full text lives in one place. With a wiki or tracker configured that is the 
 
 | What | Home with a wiki or tracker | Git file |
 |------|----------|---------|
-| Security review & approval | The security section of the design page | `approvals/secops-security.md` |
+| Security review | The security section of the design page | `approvals/secops-security.md` |
 | Security requirements | Ticket comment | `approvals/secops-security.md` |
 | Implementation review | Threads on the pull request, verdict on the ticket | `reviews/rev-{ticket}.md` (collab), only with no pull request |
 
@@ -120,7 +120,7 @@ Write it to its home (see the table above):
 **Reviewed By**: /secops (Soren)
 **Date**: YYYY-MM-DD
 **Jira Ticket(s)**: {IDs}
-**Status**: APPROVED | APPROVED WITH CONDITIONS | REJECTED
+**Result**: passed | passed with conditions | failed
 
 ## Threat Model Summary
 ...
@@ -129,7 +129,7 @@ Write it to its home (see the table above):
 - [ ] {requirement 1}
 - [ ] {requirement 2}
 
-## Conditions for Approval
+## Conditions
 - [ ] {condition}
 
 ## Recorded on the design page: Yes

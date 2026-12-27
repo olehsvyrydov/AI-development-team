@@ -250,6 +250,8 @@ REFUSALS = [
     ("quality/verify/references/project-docs-design.md", "an audit never writes it into the page."),
     ("../TEAM_WORKFLOW.md", "**Rule**: One home for each text."),
     ("operations/secops/secops-engineer/SKILL.md", "The full text lives in one place."),
+    ("operations/secops/secops-engineer/SKILL.md", "Result: passed / passed with conditions / failed"),
+    ("design/ui-designer/SKILL.md", "#### Review by /po before handoff to /fe"),
 ]
 
 
