@@ -234,7 +234,12 @@ REFUSALS = [
         "stay behind the owner's yes, whatever the tool allows.",
     ),
     ("project-docs/references/audit.md", "# Audit of a space Reading only."),
-    ("quality/verify/references/project-docs-design.md", "A gap in 2, 4 to 7, 9 or 11: FAIL."),
+    (
+        "quality/verify/references/project-docs-design.md",
+        "A gap in Why, What happens, What it refuses, Rules and data, How it is built, How we know it works or Open questions: FAIL.",
+    ),
+    ("quality/verify/references/project-docs-design.md", "FAIL, naming who decides, when any other decision is missing."),
+    ("quality/verify/references/project-docs-design.md", "The gate stays unset until every gap is closed."),
     ("quality/verify/references/project-docs-design.md", "an audit never writes it into the page."),
     ("../TEAM_WORKFLOW.md", "**Rule**: One home for each text."),
     ("operations/secops/secops-engineer/SKILL.md", "The full text lives in one place."),

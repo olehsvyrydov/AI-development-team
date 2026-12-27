@@ -28,6 +28,12 @@ placeholder.
 **Same names everywhere:** actors, states, data and refusal numbers are the same in the flows, the refusals, the exchanges, the
 scenarios and the test plan. A number (a limit, a time) stands in one place or is equal in all.
 
-**Verdict.** All that apply pass: PASS, and `APPROVAL_GATE` may be set. A gap in 1, 3, 8, 10 or 12 that can be closed without a decision:
-PASS WITH NOTES, the gate stays unset until it is closed. A gap in 2, 4 to 7, 9 or 11: FAIL. The approval itself is the owner's; an
-audit never writes it into the page.
+**Verdict.** The lowest one that applies:
+
+- All parts that apply pass: PASS, and `APPROVAL_GATE` may be set.
+- A gap in the status line, What stays out, Security and personal data, Going live or Reviews and approval: PASS WITH NOTES when it
+  can be closed without a decision, or when only the owner's approval is missing. FAIL, naming who decides, when any other decision
+  is missing.
+- A gap in Why, What happens, What it refuses, Rules and data, How it is built, How we know it works or Open questions: FAIL.
+
+The gate stays unset until every gap is closed. The approval itself is the owner's; an audit never writes it into the page.
