@@ -239,7 +239,8 @@ def test_every_page_template_starts_with_a_status_the_agent_may_set(template: Pa
     assert [status for status in first_statuses if status not in statuses_set_alone()] == []
 
 
-REFUSALS = [
+KEPT_SENTENCES = [
+    ("project-docs/references/scenarios.md", "when you last read it, with the version where the tool shows one."),
     ("project-docs/SKILL.md", "the user has their links, and the ones the user named are gone."),
     ("project-docs/SKILL.md", "records a review with its result, and never an approval."),
     (
@@ -272,8 +273,8 @@ REFUSALS = [
 ]
 
 
-@pytest.mark.parametrize(("file", "sentence"), REFUSALS)
-def test_a_refusal_keeps_its_sentence(file: str, sentence: str) -> None:
+@pytest.mark.parametrize(("file", "sentence"), KEPT_SENTENCES)
+def test_a_rule_keeps_its_sentence(file: str, sentence: str) -> None:
     assert sentence in on_one_line(SKILLS / file)
 
 

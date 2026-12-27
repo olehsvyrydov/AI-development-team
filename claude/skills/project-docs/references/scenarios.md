@@ -222,7 +222,7 @@ testers (`In test`) and releasing it are both the approver's decisions: a releas
 ### The wiki cannot be reached
 
 1. Write the page as a file in the project's working notes, `docs-pending/{section}-{title}.md`, with the target section, the page
-   id if it exists, and the version you last read.
+   id if it exists, and when you last read it, with the version where the tool shows one.
 2. Tell the user what waits there. Work goes on.
 3. When the wiki is back: read the current page, merge, write, read back, delete the file.
 
