@@ -628,6 +628,7 @@ def test_an_apostrophe_in_a_comment_or_a_heredoc_does_not_hide_a_guarded_command
     [
         "echo \"a\n# b\"\ngit push\necho \"c\n# d\"",
         "echo a\\\n#b && git push",
+        "echo 'a\\'\n# it's\ngit push\necho 'a\\'",
         "bash <<'EOF'\ngit push\nEOF",
     ],
 )
