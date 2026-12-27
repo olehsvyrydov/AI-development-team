@@ -81,9 +81,10 @@ short of it is for the owner.
 ## Cost and record
 
 - Loading a reference needs no asking.
-- One question to an agent is named in the review plan and goes ahead, a second reading of one blocking claim
-  included. An independent check of every blocking claim, and several agents reading for breadth, belong to
-  the most effective grade and wait until the requester takes it.
+- One question to an agent goes ahead, a second reading of one blocking claim included: it is named in the
+  review plan when the quick pass can see the need, and in the reply when the need shows later. An independent
+  check of every blocking claim, and several agents reading for breadth, belong to the most effective grade
+  and wait until the requester takes it.
 - The reply says what was consulted: the references, the questions put to agents, and what each settled.
 - Nothing that is posted names a role, a persona or an agent. A finding stands on its evidence and its
   source.
