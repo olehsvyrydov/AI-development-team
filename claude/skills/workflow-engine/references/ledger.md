@@ -50,9 +50,9 @@ Which ticket the session is working on is **not** stored in the ledger. It lives
 { "ticket": "TCK-001" }
 ```
 
-`{"ticket": null}`, or no file at all, means no active ticket. The engine writes it after classifying a ticket and sets it to `null` when the ticket is Done or abandoned and when switching to another ticket.
+`{"ticket": null}`, or no file at all, means no active ticket; an empty string is malformed and blocks. The engine writes it after classifying a ticket and sets it to `null` when the ticket is Done or abandoned and when switching to another ticket.
 
-Why a separate file: it is per worktree, so parallel workers each have their own pointer; it is never committed (keep `.aidevteam/state/` in `.gitignore`; this repository ignores all of `.aidevteam/`), so switching tickets never produces a merge conflict or a diff in a PR; and the ledger stays a plain map of tickets that several branches can add to.
+Why a separate file: it is per worktree, so parallel workers each have their own pointer; it is never committed (when the engine creates `.aidevteam/state/` it also writes `.aidevteam/state/.gitignore` containing `*`, so the pointer stays untracked even if the project tracks the rest of `.aidevteam/`), so switching tickets never produces a merge conflict or a diff in a PR; and the ledger stays a plain map of tickets that several branches can add to.
 
 ## Committing the ledger — a per-project choice
 
@@ -60,7 +60,7 @@ The ledger can be committed with the change, which makes gate history diffable i
 
 ## The commit gate hook
 
-When installed as the Claude Code plugin, the plugin blocks `git commit`, `git push` and `gh pr create` while the active ticket has an unmet hard pre-implementation gate (`ARCH_APPROVED`, `SECOPS_APPROVED`, `APPROVAL_GATE`, and the three roadmap gates). Review and verification gates (`CODE_REVIEWED`, `VERIFIED`), soft gates, and everything in Cursor, Kiro and VS Code remain instructions. It is a guardrail against forgetting, not a security boundary: `bash -c`, `eval`, aliases, other commit-creating commands and editing the ledger bypass it, and a missing `python3`, a crash or a timeout lets the command through.
+When installed as the Claude Code plugin, the plugin blocks `git commit`, `git push` and `gh pr create` while the active ticket has an unmet hard pre-implementation gate (`ARCH_APPROVED`, `SECOPS_APPROVED`, `APPROVAL_GATE`, and the three roadmap gates). Review and verification gates (`CODE_REVIEWED`, `VERIFIED`), soft gates, and everything in Cursor, Kiro and VS Code remain instructions. It is a guardrail against forgetting, not a security boundary: `bash -c`, `eval`, aliases, wrapper programs other than `env`, `sudo`, `doas`, `exec`, `command`, `builtin`, `nohup`, `nice`, `ionice`, `timeout`, `time`, `stdbuf`, `chronic` and `xargs`, other commit-creating commands and editing the ledger bypass it, and a missing `python3`, a crash or a timeout lets the command through.
 
 - The hook reads the active-ticket file, then `required_gates` and `gates` for that ticket. A required gate whose `state` is anything but `passed` is unmet.
 - It blocks when the ledger or the active-ticket file is malformed (unreadable, empty, not valid JSON, over 1 MiB, wrong shape) or when the active ticket is missing from the ledger, and the reason names the file and the problem — never its content.

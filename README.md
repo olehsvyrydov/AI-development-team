@@ -30,7 +30,7 @@ The framework is a portable agent layer you install once and use across every pr
 
 ### What is enforced, and what is not
 
-When installed as the Claude Code plugin, the plugin blocks `git commit`, `git push` and `gh pr create` while the active ticket has an unmet hard pre-implementation gate (ARCH_APPROVED, SECOPS_APPROVED, APPROVAL_GATE, and the three roadmap gates). Review and verification gates (CODE_REVIEWED, VERIFIED), soft gates, and everything in Cursor, Kiro and VS Code remain instructions. It is a guardrail against forgetting, not a security boundary: `bash -c`, `eval`, aliases, other commit-creating commands and editing the ledger bypass it, and a missing `python3`, a crash or a timeout lets the command through.
+When installed as the Claude Code plugin, the plugin blocks `git commit`, `git push` and `gh pr create` while the active ticket has an unmet hard pre-implementation gate (ARCH_APPROVED, SECOPS_APPROVED, APPROVAL_GATE, and the three roadmap gates). Review and verification gates (CODE_REVIEWED, VERIFIED), soft gates, and everything in Cursor, Kiro and VS Code remain instructions. It is a guardrail against forgetting, not a security boundary: `bash -c`, `eval`, aliases, wrapper programs other than `env`, `sudo`, `doas`, `exec`, `command`, `builtin`, `nohup`, `nice`, `ionice`, `timeout`, `time`, `stdbuf`, `chronic` and `xargs`, other commit-creating commands and editing the ledger bypass it, and a missing `python3`, a crash or a timeout lets the command through.
 
 The workflow-engine writes each ticket's required gates to the ledger and names the active ticket in `.aidevteam/state/active-ticket.json`; the hook reads only those. If the engine never writes them, the hook allows everything. Details, the file formats and how to clear a block are in [`claude/workflow/README.md`](claude/workflow/README.md).
 
@@ -503,7 +503,7 @@ Edit the relevant `SKILL.md` and add a new subsection under `## Expertise`. Skil
 | Component | Required | Version |
 |-----------|----------|---------|
 | [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | Yes | Latest |
-| Python | For Multi-LLM only | 3.11+ |
+| Python | For the commit gate hook of the Claude Code plugin, and for Multi-LLM | `python3` 3.9+; 3.11+ for Multi-LLM |
 | [OpenRouter API key](https://openrouter.ai/) | For Multi-LLM only | Pay-per-use |
 
 The core framework (15-agent core team + optional specialists) works with just Claude Code — no additional dependencies.
