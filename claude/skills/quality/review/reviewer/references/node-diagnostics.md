@@ -152,13 +152,15 @@ trusted.
 ## What is shipped
 
 ```bash
-npm pack --dry-run --json | node -e 'const p=JSON.parse(require("fs").readFileSync(0))[0]; console.log(p.files.length+" files, "+p.unpackedSize+" bytes"); p.files.forEach(f=>console.log("  "+f.size+"  "+f.path))'
+npm pack --dry-run --json --ignore-scripts | node -e 'const p=JSON.parse(require("fs").readFileSync(0))[0]; console.log(p.files.length+" files, "+p.unpackedSize+" bytes"); p.files.forEach(f=>console.log("  "+f.size+"  "+f.path))'
 gzip -c dist/assets/main.js | wc -c                       # the size of a built file as it is sent
 ```
 
-The first lists what a published package would contain: a test fixture, a source map or an `.env` file in
-that list is the finding. For a bundle, compare the compressed size of each built file before and after the
-change.
+The first lists what a published package would contain, from what is on disk: a test fixture, a source map or
+an `.env` file in that list is the finding. Without `--ignore-scripts`, `npm pack` runs the package's own
+`prepack` and `prepare` scripts, on a dry run too, and what they print ahead of the JSON breaks the reader. A
+package that builds in one of them is built first, with the project's own script. For a bundle, compare the
+compressed size of each built file before and after the change.
 
 ## Not run here
 
