@@ -183,6 +183,17 @@ def test_no_page_asks_for_the_name_of_a_person() -> None:
     assert found == {}
 
 
+def test_no_linked_page_template_asks_for_the_name_of_a_person() -> None:
+    catalogue = SKILL_DIR / "references" / "page-catalogue.md"
+    linked = {
+        (catalogue.parent / link).resolve()
+        for link in re.findall(r"\]\(([^)#\s]+\.md)\)", catalogue.read_text(encoding="utf-8"))
+    }
+    asks = re.compile(r"\| \{[Nn]ame\} \||\[Agent Name\]|\bTeam Member\b|\bPTO\b")
+    assert ROOT / "claude" / "templates" / "sprint-template.md" in linked
+    assert {path.name: hits for path in linked if (hits := asks.findall(path.read_text(encoding="utf-8")))} == {}
+
+
 def test_a_space_instruction_never_lifts_a_rule_of_the_skill() -> None:
     adapter = on_one_line(ADAPTER)
     assert "They rank below what the user says and below this skill" in adapter

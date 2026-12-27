@@ -6,7 +6,7 @@ Use this template when investigating bugs/issues.
 
 # Investigation Report: [Bug ID] - [Bug Title]
 
-**Investigator**: [Agent Name]
+**Investigator**: [Role]
 **Date**: YYYY-MM-DD
 **Bug Report**: [Link to original bug report]
 **Status**: In Progress / Root Cause Found / Cannot Reproduce / Needs More Info

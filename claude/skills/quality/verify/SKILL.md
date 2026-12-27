@@ -109,7 +109,7 @@ Go through EVERY section and verify it contains real content:
 | 5 | §2.3 Problem Statement | Both AS-IS and TO-BE filled with specifics |
 | 6 | §3.1 Goals | 3+ goals, each with measurable metric and target number |
 | 7 | §3.2 Non-Goals | 2+ explicit exclusions with reasons |
-| 8 | §4.1 Stakeholders | Real names or role titles, not placeholders |
+| 8 | §4.1 Stakeholders | Role titles: neither placeholders nor names of people |
 | 9 | §4.2 Personas | 1+ persona with all 4 fields (background, needs, pain, success) |
 | 10 | §5.1 Overview | 3+ sentences, covers user AND system perspective |
 | 11 | §5.2 User Stories | 3+ stories with testable AC |

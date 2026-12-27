@@ -13,7 +13,7 @@
 | 5 | §2.3 Problem Statement | AS-IS and TO-BE | Both filled with specifics |
 | 6 | §3.1 Goals | SMART goals | 3+ goals with metric + target number |
 | 7 | §3.2 Non-Goals | Explicit exclusions | 2+ with reasons |
-| 8 | §4.1 Stakeholders | Real names/titles | Not generic placeholders |
+| 8 | §4.1 Stakeholders | Role titles | Neither generic placeholders nor names of people |
 | 9 | §4.2 Personas | User personas | 1+ with all 4 fields |
 | 10 | §5.1 Overview | Feature description | 3+ sentences, user + system |
 | 11 | §5.2 User Stories | As a/I want/So that | 3+ with testable AC |
