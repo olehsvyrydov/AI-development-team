@@ -186,6 +186,7 @@ GUARDED_COMMANDS = [
     "FOO+=x git push",
     "a[0]=x git push",
     "a[i+1]+=x git commit -m x",
+    "env -S \"git push 'x\"",
 ]
 
 UNGUARDED_COMMANDS = [
@@ -539,6 +540,7 @@ COMMENTS_THAT_MENTION_A_GUARDED_VERB = [
     "git status;# don't push",
     "gh pr view 12 # don't create a new one",
     "git log --grep \\\" # don't commit",
+    "git status # then (maybe) commit, don't",
 ]
 
 
@@ -555,6 +557,7 @@ GUARDED_COMMANDS_BESIDE_A_HASH = [
     "cat > notes.md <<'EOF'\nWe don't wait\nEOF\ngit commit -m 'Close #12'",
     "echo don't # git push",
     "git log a#b don't && git push",
+    "git -C a#b commit -m don't",
     "echo \\# don't && git push",
     "echo \"a \\\" # b\" && git push # don't",
     "# don't stop here \\\ngit push",
@@ -704,6 +707,7 @@ def test_the_size_cap_counts_the_command_after_continuations_are_joined(commit_g
         "gh pr \\\ncreate --fill",
         "git commit \\\n  -m x",
         "git \\\ncommit -m \"unterminated",
+        "gi\\\nt commit -m \"unterminated",
     ],
 )
 def test_a_backslash_newline_continuation_does_not_hide_a_guarded_command(commit_gate, command):
