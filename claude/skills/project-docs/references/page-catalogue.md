@@ -42,7 +42,7 @@ A project with one part keeps "Now and next" on Home and needs no map.
 
 | Page | Question it answers | Kind | Owner | From | Update when | Template |
 |---|---|---|---|---|---|---|
-| Functional design (FID) | How will this feature behave, refusals included, and how is it built and tested? | R after shipping | Business analyst and architect | A feature that takes more than a few days, crosses parts, or brings in new data | Review; a change during the build; shipping | [templates/design.md](templates/design.md) |
+| Functional design (FID) | How will this feature behave, refusals included, and how is it built and tested? | R after shipping | Business analyst and architect | A feature that takes more than a few days, crosses parts, or brings in new data, and every feature that calls for the full form | Review; a change during the build; shipping | [templates/design.md](templates/design.md) |
 | Test plan | How do we show that it works and refuses? | R | Tester | With the design | The design changes | [test plan](../../quality/testing/tester/references/templates.md) |
 | Design log | Which designs exist and in what state? | L | Architect | First design | Any design changes status | [templates/design.md](templates/design.md) |
 | Decision (ADR) | What did we choose, against what, why, and what does it cost us? | R | Whoever writes it; the approver decides | S | Never: a new one replaces it | [ADR](../../../templates/adr-template.md) |

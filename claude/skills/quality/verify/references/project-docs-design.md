@@ -8,10 +8,10 @@ labels.
 | 1 | Status line | Status, owner, date, version and part are filled |
 | 2 | Why | A person with a problem, and a goal with a measure: today's value and a target, or an `Open:` line that names who will say |
 | 3 | What stays out | At least one thing a reader would expect |
-| 4 | Who | Every actor of the flows is there with what they may and may not do. Words with a special sense are explained, and the glossary has them |
+| 4 | Who | Every actor of the flows is there with what they may and may not do. Words with a special sense are explained |
 | 5 | What happens | Every flow has a before, steps and an after. A flow in which somebody can choose or something can fail is drawn |
 | 6 | What it refuses | At least: not allowed, not found, twice, and the other side silent, or a word on why one cannot happen. Each says what the person sees and what is stored |
-| 7 | Rules and data | Every new or changed field has a type, limits, one owner and a time it is kept, whatever the data is about; personal data is named or ruled out; or it says "no new data". More than one thing, or more than two states: drawn |
+| 7 | Rules and data | Every new or changed field has a type, limits, one owner and a time it is kept, whatever the data is about; personal data is named or ruled out; or it says "no new data". Drawn when there is more than one thing or more than two states |
 | 8 | How it is built | Each level says what changes on it, or that nothing does; a level from 1 to 3 that changes and has more than two boxes is drawn. Every exchange says what happens when it fails or arrives twice; the option not taken is there with its reason |
 | 9 | Security and personal data | A new source of input, access, personal data or outside party is named with its review, or it says that none is new |
 | 10 | How we know it works | **Every flow and every refusal has a scenario.** Build the table flow or refusal → scenario and list what is missing |

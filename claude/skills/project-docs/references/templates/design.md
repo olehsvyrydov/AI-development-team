@@ -31,7 +31,7 @@ measure, today's value, target.}
 | Actor | Wants | May | May not |
 |---|---|---|---|
 
-Words this feature brings in or uses in a special sense: {word: meaning here; then into the glossary}
+Words this feature brings in or uses in a special sense: {word: meaning here; into the glossary when the feature ships}
 
 ## 4. What happens
 ### 4.1 {A person does something}
@@ -127,8 +127,8 @@ Status: Draft · Owner: {role} · Date: {date} · Version: 0.1 · Part: {07 Orde
 **Who, and words:** {actors, what they may and may not; words used in a special sense}
 **What happens:** {steps, before and after; a drawing when somebody can choose or something can fail on the way}
 **What it refuses, and what goes wrong:** {table: when, what the person sees, what is stored}
-**Rules and data:** {rules and states; for each new or changed field: type and limits, required or not, owner, kept for, personal data: none; or "no new data"}
-**How it is built:** {what changes in context, containers, components and code, or "as it is"; the option not taken, and why}
+**Rules and data:** {rules and states; for each new or changed field: type and limits, required or not, owner, kept for, personal data: none; or "no new data"; a drawing when there is more than one thing or more than two states}
+**How it is built:** {what changes in context, containers, components and code, or "as it is"; a drawing of a level from 1 to 3 that changes and has more than two boxes; the option not taken, and why}
 **How we know it works:** {scenarios, one for each flow and each refusal}
 **Going live:** {way back; the result at which we take it back}
 **Open questions:** {question, who, since when}

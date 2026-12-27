@@ -189,7 +189,7 @@ def test_no_linked_page_template_asks_for_the_name_of_a_person() -> None:
         (catalogue.parent / link).resolve()
         for link in re.findall(r"\]\(([^)#\s]+\.md)\)", catalogue.read_text(encoding="utf-8"))
     }
-    asks = re.compile(r"\| \{[Nn]ame\} \||\[Agent Name\]|\bTeam Member\b|\bPTO\b")
+    asks = re.compile(r"\| \{[Nn]ame\} \||\[Agent Name\]|\bTeam Members?\b|\bPTO\b", re.I)
     assert ROOT / "claude" / "templates" / "sprint-template.md" in linked
     assert {path.name: hits for path in linked if (hits := asks.findall(path.read_text(encoding="utf-8")))} == {}
 
@@ -264,6 +264,29 @@ def test_the_full_form_asks_for_a_drawing(heading: str) -> None:
 
 def test_the_short_form_asks_for_a_drawing_of_the_flow() -> None:
     assert "a drawing when somebody can choose or something can fail" in label_of_the_short_form("What happens")
+
+
+@pytest.mark.parametrize(
+    ("part", "drawn_when"),
+    [
+        ("What happens", "somebody can choose or something can fail"),
+        ("Rules and data", "more than one thing or more than two states"),
+        ("How it is built", "a level from 1 to 3 that changes and has more than two boxes"),
+    ],
+)
+def test_the_audit_asks_for_a_drawing_where_the_short_form_does(part: str, drawn_when: str) -> None:
+    audit = (SKILLS / "quality" / "verify" / "references" / "project-docs-design.md").read_text(encoding="utf-8")
+    row = next(line for line in audit.splitlines() if re.match(rf"\| \d+ \| {part} \|", line))
+    assert drawn_when in row
+    assert "drawn" in row.lower()
+    label = label_of_the_short_form(part)
+    assert "a drawing" in label
+    assert drawn_when in label
+
+
+def test_the_audit_leaves_the_glossary_to_the_time_after_shipping() -> None:
+    audit = (SKILLS / "quality" / "verify" / "references" / "project-docs-design.md").read_text(encoding="utf-8")
+    assert "glossary" not in audit
 
 
 def test_both_forms_say_who_and_explain_their_words() -> None:
@@ -348,6 +371,15 @@ KEPT_SENTENCES = [
     ("quality/verify/references/project-docs-design.md", "Each level says what changes on it, or that nothing does"),
     ("quality/verify/references/project-docs-design.md", "Short form: every part except Security and personal data. It fails when"),
     ("quality/verify/references/project-docs-design.md", "from who uses it down to each field it stores"),
+    (
+        "project-docs/references/page-catalogue.md",
+        "or brings in new data, and every feature that calls for the full form",
+    ),
+    (
+        "quality/verify/references/project-docs-design.md",
+        "**The whole of it.** From this page and what it links to, can you say how the feature works",
+    ),
+    ("operations/secops/secops-engineer/SKILL.md", "**Result**: passed | passed with conditions | failed"),
     ("design/ui-designer/SKILL.md", "Approved is set on the approver's word"),
     ("management/product-owner/SKILL.md", "Sections 1 to 6 of the design and its open questions"),
     ("project-docs/SKILL.md", "- **Personal data of anyone**, colleagues and the user included:"),
