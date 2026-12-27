@@ -117,5 +117,6 @@ target is a page of its own, approved before the first step, with the way there:
 moved and compared, how to go back. Steps: "Rebuild a system that runs" in [scenarios.md](scenarios.md).
 
 A change that comes with one feature or one part is no rebuild and needs no target page: an added row is "planned" on the overview;
-a row that gains something names it with "(planned)" in its cell; a row in which something is replaced stands there twice under the
-same number, the new form "planned", until the old one goes.
+a row that gains something names it with "(planned)" in its cell; the mark goes when it runs, and the words go with the mark when it
+is dropped; a row in which something is replaced stands there twice under the same number, the new form "planned", until the old one
+goes.

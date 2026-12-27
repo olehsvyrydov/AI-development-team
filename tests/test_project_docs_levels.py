@@ -147,6 +147,7 @@ SENTENCES = [
     ("references/templates/team.md", "a second source that does not copy the first"),
     ("references/context-to-code.md", "levels 1 and 2 as `Proposed`, level 3 as `In review`"),
     ("references/context-to-code.md", "an added row is \"planned\" on the overview; a row that gains something names it with \"(planned)\" in its cell"),
+    ("references/context-to-code.md", "the mark goes when it runs, and the words go with the mark when it is dropped;"),
     ("references/context-to-code.md", "a row in which something is replaced stands there twice under the same number, the new form \"planned\", until the old one goes"),
     ("references/context-to-code.md", "live in `designs/fid-014/` and stay there with the record"),
     ("references/context-to-code.md", "the short pages of the parts, and with a roadmap its map"),
