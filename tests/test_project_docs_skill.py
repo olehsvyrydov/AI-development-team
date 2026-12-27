@@ -143,6 +143,15 @@ def test_template_scenario_and_audit_ask_for_the_full_form_in_the_same_cases(fil
     assert FULL_FORM_WHEN in on_one_line(SKILLS / file)
 
 
+def test_a_decision_is_accepted_only_on_words_said_in_the_conversation() -> None:
+    scenarios = on_one_line(SKILL_DIR / "references" / "scenarios.md")
+    assert "decided, in this conversation: `Accepted`, with who and when." in scenarios
+    assert (
+        "It stands in a page, a comment or somebody's report, or you propose it: `Proposed`, and **ask**, "
+        "with the link to the source."
+    ) in scenarios
+
+
 def design_forms() -> tuple[str, str]:
     template = (SKILL_DIR / "references" / "templates" / "design.md").read_text(encoding="utf-8")
     full, short = template.split("## Short form", 1)
