@@ -227,7 +227,7 @@ ALL agents       → What went well? What to improve? What to change?
                  ▼                     │
            ┌─────────┐                │
            │  /ui    │                │
-           │ Design  │──▶ /po approves│
+           │ Design  │──▶ /po reviews │
            └────┬────┘                │
                 └──────────┬──────────┘
                            │
@@ -598,7 +598,7 @@ STORY: "As a user, I can reset my password via email"
 - **Epics** in Jira (if feature is complex enough)
 - **Stories** in Jira (behavior-focused drafts describing expected system behavior)
 - Well-ordered **Product Backlog** — top items are clear, valuable, and small enough to plan
-- **Approves UI designs** from /ui before implementation
+- **Reviews UI designs** from /ui before implementation
 
 **What /po is NOT responsible for**:
 - How the team builds it (architecture, coding, task assignment)
@@ -686,7 +686,7 @@ STORY: "As a user, I can reset my password via email"
 
 ### 1.7 UI Designer (/ui) — Frontend Features Only
 - Adds design specs to **Confluence Feature Vision**
-- Gets approval from /po before handoff to /fe
+- Gets a review from /po before handoff to /fe
 - **After implementation**: Verifies UI using Browser MCP, reports as Jira comment
 
 ### 1.8 Ticket Approval Gate

@@ -383,6 +383,10 @@ KEPT_SENTENCES = [
     ("operations/secops/secops-engineer/SKILL.md", "The full text lives in one place."),
     ("operations/secops/secops-engineer/SKILL.md", "Result: passed / passed with conditions / failed"),
     ("design/ui-designer/SKILL.md", "#### Review by /po before handoff to /fe"),
+    ("project-docs/references/templates/team.md", "| Review | Released | The approver |"),
+    ("../TEAM_WORKFLOW.md", "- **Reviews UI designs** from /ui before implementation"),
+    ("../TEAM_WORKFLOW.md", "- Gets a review from /po before handoff to /fe"),
+    ("project-docs/references/scenarios.md", "A record that moves keeps its status"),
 ]
 
 

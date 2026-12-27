@@ -267,8 +267,8 @@ Maintainability (Weight: 20%)
 
 | Activity | Frequency | Participants | Output |
 |----------|-----------|--------------|--------|
-| Architecture Review Board | Bi-weekly | Architects, Tech Leads | ADR approvals |
-| Design Review | Per feature | Architect, Dev team | Design doc approval |
+| Architecture Review Board | Bi-weekly | Architects, Tech Leads | ADR reviews |
+| Design Review | Per feature | Architect, Dev team | Design doc review |
 | Tech Radar Update | Quarterly | All engineers | Updated radar |
 | Architecture Health Check | Monthly | Architect | Health report |
 | NFR Validation | Per release | Architect, QA | NFR compliance report |

@@ -18,7 +18,7 @@ says what was left out.
 
 | Look for | How to find it | Harm |
 |---|---|---|
-| **Private data in the open** | Search by shape first: key prefixes, `BEGIN`, `://user:password@`, mail domains, telephone numbers, names of people. Then by word ("password", "secret", "internal", "price") in every language of the space. Compare with who has access | High |
+| **Private data in the open** | Search by shape first: key prefixes, `BEGIN`, `://user:password@`, mail domains, telephone numbers, mentions. Names of people: look beside "Owner", "Decided by", "Approved by" and "Present". Then by word ("password", "secret", "internal", "price") in every language of the space. Compare with who has access | High |
 | **Pages that cannot be read** | Visible tags, a body that is one paragraph of code, an empty heading, a diagram that is gone | High on a page others rely on, else Low |
 | **Two truths** | Equal or similar titles; two series of section numbers; pages created within minutes of each other; one backlog repeated in another | High |
 | **False pages** | Home and the pages it links to: check three statements of each against the code. No code at hand: compare the pages with each other and report "contradicted by", never "false" | High |

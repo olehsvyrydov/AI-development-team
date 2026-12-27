@@ -43,6 +43,8 @@ For: {...}. Against: {...}.
 {The event or number that would change the answer.}
 
 <!--
+While it is Proposed: "Decided by: not yet", and the decision is written as a recommendation. Nothing exists yet: option 3 reads
+"Decide later", with what waits until then.
 An accepted decision is not rewritten. When it changes, write a new ADR, and here change only the status line.
 Shape: MADR 4.0, https://adr.github.io/madr/ (MIT or CC0).
 -->

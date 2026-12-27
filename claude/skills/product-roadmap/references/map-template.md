@@ -9,7 +9,7 @@ Copy the three blocks onto one page, in this order. The example product is a sho
 | **Now** | 07 Orders, level 3: the specification, use cases 4 to 9 |
 | **Next** | 07 Orders, level 4: code |
 | **After that** | 08 Returns, level 3 |
-| **Waiting for** | The owner: approval of the payment provider, since 11 March. Blocks 07, level 4 |
+| **Waiting for** | The approver: the choice of the payment provider, since 11 March. Blocks 07, level 4 |
 
 ## 2. Strategic map
 

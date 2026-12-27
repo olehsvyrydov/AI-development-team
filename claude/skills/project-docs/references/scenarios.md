@@ -38,7 +38,8 @@ the user has the list of open questions.
 
 1. List the files. Mark for each: moves, stays in the repository (see "Wiki or repository" in the skill), or is out of date.
 2. **Ask** for approval of that list.
-3. Create the pages, records with their original dates and numbers. Read each one back against its file.
+3. Create the pages, records with their original dates and numbers. A record that moves keeps its status; the list of step 2 names
+   those that are accepted. Read each one back against its file.
 4. In the same change, replace the moved files with one line that links to the new home, or delete them if the user said so.
 
 **Ends when** every file on the list is accounted for and no fact is editable in two places.
@@ -73,7 +74,8 @@ described on both pages.
    part, level by level from context to code. Then the test plan beneath it. A change on level 1 or 2 changes the system overview
    as well, and with a roadmap its gate goes back to pending (`product-roadmap`).
 4. Decisions that outlive the feature become ADRs; the design links to them.
-5. Status `In review`. **Ask** for approval, naming the version. After the yes: `Approved`, with title, version and date. The epic and the tickets follow `fid-lifecycle`.
+5. Status `In review`. **Ask** for approval, naming the version. After the yes: `Approved`, with title, version and date. The epic and
+   the tickets follow `fid-lifecycle`.
 6. The design changes after its approval: raise the version, list what changed, status back to `In review`, **ask** again. Work on
    the part that changed waits. A correction that leaves the meaning as it was keeps the approval.
 

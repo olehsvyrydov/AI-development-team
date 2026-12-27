@@ -12,7 +12,7 @@ Status: Current · Owner: Scrum master · Verified: {date}
 | Idea | Design | Product owner | It serves a goal |
 | Design | Work | The approver | Approved version, open questions answered |
 | Work | Review | Developer | Tests pass, refusals included |
-| Review | Released | Product owner | Release checks have evidence |
+| Review | Released | The approver | Release checks have evidence |
 | Released | Done | Developer | Module page, runbook and known issues say what runs |
 
 ## Where things live
