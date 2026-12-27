@@ -104,7 +104,7 @@ The /po produces these artifacts as part of the product development process:
 | Output | Tool | Description |
 |--------|------|-------------|
 | **Product Backlog** | Jira | The main artifact. Top items are clear, valuable, and small enough. Ordered by value/risk/urgency. |
-| **Feature Vision** | The feature's design page, first half | Lightweight document: goals, metrics, user stories (high-level), design, architecture overview, open questions. User approves before proceeding. |
+| **Feature Vision** | The feature's design page, first half | Sections 1 to 6 of the design and its open questions: why, what stays out, who and which words, flows with drawings, refusals, data field by field. User approves before proceeding. |
 | **Epics** | Jira | For complex features spanning multiple sprints. Groups related stories under a shared goal. |
 | **Stories** | Jira | Behavior-focused drafts describing expected system behavior. /ba refines with AC, edge cases, business rules. |
 | **Product Goals / Roadmap** | Confluence | Quarterly goal + Now/Next/Later view. Communicates direction without over-committing. |

@@ -374,7 +374,7 @@ Drafts sit in **Backlog** until `/po` reviews priority. `/po` + `/ba` refine and
 
 ## Feature Vision
 
-For every feature (whether Epic or standalone Story), `/po` writes the **Feature Vision**: the first half of the feature's functional design. It says why, what stays out, who, what happens and what the system refuses. The user approves it before architecture starts; the technical half, reviews, tickets and delivery are added to the same page. Template: `skills/project-docs/references/templates/design.md`.
+For every feature (whether Epic or standalone Story), `/po` writes the **Feature Vision**: the first half of the feature's functional design. It says why, what stays out, who, what happens, what the system refuses and which data it needs, field by field. The user approves it before architecture starts; the technical half, reviews, tickets and delivery are added to the same page. Template: `skills/project-docs/references/templates/design.md`.
 
 ---
 

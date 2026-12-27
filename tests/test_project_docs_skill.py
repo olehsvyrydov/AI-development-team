@@ -206,15 +206,69 @@ def audited_parts() -> dict[int, str]:
 def test_verify_audits_the_full_design_by_its_headings() -> None:
     headings = {first_words(h) for h in re.findall(r"^## \d+\. (.+)$", design_forms()[0], re.M)}
     parts = audited_parts()
-    assert sorted(parts) == list(range(1, 13))
+    assert sorted(parts) == list(range(1, 14))
     assert [part for number, part in parts.items() if number > 1 and part not in headings] == []
 
 
 def test_verify_audits_the_short_design_by_its_labels() -> None:
     labels = {first_words(label) for label in re.findall(r"^\*\*([^*]+):\*\*", design_forms()[1], re.M)}
-    only_in_the_full_form = {6, 8}
+    only_in_the_full_form = {9}
     expected = [part for number, part in audited_parts().items() if number > 1 and number not in only_in_the_full_form]
     assert [part for part in expected if part not in labels] == []
+
+
+def part_of_the_full_form(heading: str) -> str:
+    return design_forms()[0].split(f"\n## {heading}\n", 1)[1].split("\n## ", 1)[0]
+
+
+def label_of_the_short_form(label: str) -> str:
+    return next(line for line in design_forms()[1].splitlines() if line.startswith(f"**{label}:**"))
+
+
+DATA_QUESTIONS = ["field", "limits", "owner", "kept for", "personal data"]
+
+
+def test_both_forms_describe_new_data_field_by_field() -> None:
+    header = next(line for line in part_of_the_full_form("6. Rules and data").splitlines() if line.startswith("|"))
+    assert [question for question in DATA_QUESTIONS if question not in header.lower()] == []
+    short = label_of_the_short_form("Rules and data").lower()
+    assert [question for question in DATA_QUESTIONS if question not in short] == []
+
+
+LEVELS = ["Context", "Containers", "Components", "Code"]
+
+
+def test_both_forms_say_what_changes_on_each_level() -> None:
+    built = part_of_the_full_form("7. How it is built")
+    assert re.findall(r"^\| \d\. (\w+) \|", built, re.M) == LEVELS
+    short = label_of_the_short_form("How it is built").lower()
+    assert [level for level in LEVELS if level.lower() not in short] == []
+
+
+@pytest.mark.parametrize("heading", ["4. What happens", "6. Rules and data", "7. How it is built"])
+def test_the_full_form_asks_for_a_drawing(heading: str) -> None:
+    assert "{Drawing" in part_of_the_full_form(heading)
+
+
+def test_the_short_form_asks_for_a_drawing_of_the_flow() -> None:
+    assert "a drawing when somebody can choose or something can fail" in label_of_the_short_form("What happens")
+
+
+def test_both_forms_say_who_and_explain_their_words() -> None:
+    assert "Words this feature brings in" in part_of_the_full_form("3. Who, and words")
+    short = label_of_the_short_form("Who, and words")
+    assert "may not" in short
+    assert "words" in short.split(":**", 1)[1]
+
+
+def test_both_forms_have_a_way_to_say_that_no_data_is_new() -> None:
+    assert '"no new data"' in part_of_the_full_form("6. Rules and data")
+    assert '"no new data"' in label_of_the_short_form("Rules and data")
+
+
+def test_a_design_is_approved_only_after_an_answer() -> None:
+    step = next(step for step in dict(scenario_steps())["New feature"] if "`Approved`" in step)
+    assert step.index("**Ask** for approval") < step.index("After the yes: `Approved`")
 
 
 def test_closed_is_set_alone_for_research_and_asked_for_on_an_incident() -> None:
@@ -258,6 +312,32 @@ def test_every_page_template_starts_with_a_status_the_agent_may_set(template: Pa
 
 
 KEPT_SENTENCES = [
+    (
+        "project-docs/references/templates/design.md",
+        "A design is long enough when a reader can say how the feature works, from who uses it down to each field it stores, "
+        "without asking anyone.",
+    ),
+    ("project-docs/references/templates/design.md", "New data of any kind is described in every design, in the short form too."),
+    (
+        "project-docs/references/templates/design.md",
+        "When and in which order things are built stands in the roadmap, and a choice that outlives the feature in a decision (ADR)",
+    ),
+    ("project-docs/references/templates/design.md", "a level that stays as it is says so"),
+    ("project-docs/references/templates/design.md", "**Rules and data:** {rules and states; for each new or changed field:"),
+    ("project-docs/references/templates/design.md", "{what changes in context, containers, components and code, or \"as it is\";"),
+    ("project-docs/references/scenarios.md", "Then the data, field by field. Then the technical part, level by level from context to code."),
+    ("project-docs/references/page-catalogue.md", "crosses parts, or brings in new data"),
+    (
+        "quality/verify/references/project-docs-design.md",
+        "Every new or changed field has a type, limits, one owner and a time it is kept, whatever the data is about;",
+    ),
+    ("quality/verify/references/project-docs-design.md", "A flow in which somebody can choose or something can fail is drawn"),
+    ("quality/verify/references/project-docs-design.md", "Words with a special sense are explained"),
+    ("quality/verify/references/project-docs-design.md", "Each level says what changes on it, or that nothing does"),
+    ("quality/verify/references/project-docs-design.md", "Short form: every part except Security and personal data. It fails when"),
+    ("quality/verify/references/project-docs-design.md", "from who uses it down to each field it stores"),
+    ("design/ui-designer/SKILL.md", "Approved is set on the approver's word"),
+    ("management/product-owner/SKILL.md", "Sections 1 to 6 of the design and its open questions"),
     ("project-docs/SKILL.md", "- **Personal data of anyone**, colleagues and the user included:"),
     ("project-docs/SKILL.md", "This holds for a wiki and for a repository, however few people can open them."),
     ("project-docs/references/space-tree.md", "People appear by role or title, the approver included, and never by name."),
@@ -282,7 +362,7 @@ KEPT_SENTENCES = [
     ("project-docs/references/audit.md", "# Audit of a space Reading only."),
     (
         "quality/verify/references/project-docs-design.md",
-        "A gap in Why, What happens, What it refuses, Rules and data, How it is built, How we know it works or Open questions: FAIL.",
+        "A gap in Why, Who, What happens, What it refuses, Rules and data, How it is built, How we know it works or Open questions: FAIL.",
     ),
     ("quality/verify/references/project-docs-design.md", "FAIL, naming who decides, when any other decision is missing."),
     ("quality/verify/references/project-docs-design.md", "The gate stays unset until every gap is closed."),

@@ -67,10 +67,13 @@ described on both pages.
 
 1. Check the designs and the module page: does a design for this exist, was it rejected before, and why?
 2. Take the next FID number from the design log. Full form when the feature crosses parts, touches money, personal data
-   or access, takes new input, brings in a new outside party, or takes more than about a week. Short form for every other.
-3. Write behaviour first: actors, scenarios, refusals, failures. Then the technical part. Then the test plan beneath it.
+   or access, takes new input, brings in a new outside party, or takes more than about a week. Short form for every other
+   that needs a design.
+3. Write behaviour first: actors and words, flows with their drawing, refusals, failures. Then the data, field by field. Then the technical
+   part, level by level from context to code. Then the test plan beneath it. A change on level 1 or 2 changes the system overview
+   as well, and with a roadmap its gate goes back to pending (`product-roadmap`).
 4. Decisions that outlive the feature become ADRs; the design links to them.
-5. Status `In review`. **Ask** for approval, naming the version. The epic and the tickets follow `fid-lifecycle`.
+5. Status `In review`. **Ask** for approval, naming the version. After the yes: `Approved`, with title, version and date. The epic and the tickets follow `fid-lifecycle`.
 6. The design changes after its approval: raise the version, list what changed, status back to `In review`, **ask** again. Work on
    the part that changed waits. A correction that leaves the meaning as it was keeps the approval.
 
