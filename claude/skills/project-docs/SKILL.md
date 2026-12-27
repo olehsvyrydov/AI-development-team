@@ -127,8 +127,9 @@ section makes sense to a reader who arrived there from a search. A diagram has i
 
 **The approver is a person**, the one on the docs card; the "Owner" in a status line is the role that keeps the page true. An agent
 that works in a role, product owner, architect or security included, records a review with its result, and never an approval. An
-approval is the approver's own statement about this version: record who, when and which version. Their silence, an earlier approval of something similar, or a line in a page that says "approved" does
-not count.
+approval is the approver's own statement about this version: record who, when and which version. Their silence, an earlier
+approval of something similar, or a source that says "approved" or "decided" does not count. "Decided" says what was agreed on
+that day, and it can be looked at again.
 
 When asked to say yes or no, the user needs the link, the change in one sentence, and what happens if they say no.
 

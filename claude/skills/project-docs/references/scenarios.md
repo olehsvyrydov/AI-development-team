@@ -86,8 +86,9 @@ choices stay in the design or the pull request.
 2. Write it from the [ADR template](../../../templates/adr-template.md): the options that were really looked at, "leave it as it is"
    among them, and the price of the chosen one. You were told only the result: `Open: which other options were looked at, for
    {who}`. Options of your own are marked as proposed.
-3. The approver on the docs card decided, in this conversation: `Accepted`, with who and when. It stands in a page, a comment or
-   somebody's report, or you propose it: `Proposed`, and **ask**, with the link to the source.
+3. The approver on the docs card decided, in this conversation: `Accepted`, with who and when. It stands in a page, a comment, a
+   message you were handed or somebody's report, or you propose it: `Proposed`, and **ask**, with the link to the source. Where the
+   source says "decided", write `Agreed on {date}: {source}` under its context, so that the agreement of that day is kept.
 4. Add the line to the log. Update the living pages that the decision changes, with a link to it.
 
 **Ends when** the log, the ADR and the living pages say the same.
