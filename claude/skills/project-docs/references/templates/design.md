@@ -12,8 +12,8 @@ built stands in the roadmap, and a choice that outlives the feature in a decisio
 
 ## Full form
 
-For a feature that crosses parts, touches money, personal data or access, takes new input, brings in a new outside party, or takes
-more than about a week.
+For a feature that crosses parts, touches money, personal data or access, takes input from a new source (upload, import, another
+system), brings in a new outside party, or takes more than about a week.
 
 ```markdown
 # FID-{nnn} {Feature}
@@ -78,7 +78,7 @@ Go through: not allowed, not found, twice, too late, too many, half done, the ot
 {A choice that outlives this feature becomes a decision of its own: link.}
 
 ## 8. Security and personal data
-{new input, new access, new data, new outside party; the threat model if any of them applies; who reviewed it, when}
+{input from a new source, new access, new personal data, new outside party; the threat model if any of them applies; who reviewed it, when}
 
 ## 9. How we know it works
 | Scenario | Given, when, then | Proves |

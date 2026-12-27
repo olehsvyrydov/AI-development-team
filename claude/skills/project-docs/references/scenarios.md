@@ -67,8 +67,8 @@ described on both pages.
 
 1. Check the designs and the module page: does a design for this exist, was it rejected before, and why?
 2. Take the next FID number from the design log. Full form when the feature crosses parts, touches money, personal data
-   or access, takes new input, brings in a new outside party, or takes more than about a week. Short form for every other
-   that needs a design.
+   or access, takes input from a new source (upload, import, another system), brings in a new outside party, or takes more than
+   about a week. Short form for every other that needs a design.
 3. Write behaviour first: actors and words, flows with their drawing, refusals, failures. Then the data, field by field. Then the technical
    part, level by level from context to code. Then the test plan beneath it. A change on level 1 or 2 changes the system overview
    as well, and with a roadmap its gate goes back to pending (`product-roadmap`).

@@ -134,7 +134,8 @@ def test_an_action_that_is_hard_to_undo_is_asked_for(action: str) -> None:
 
 
 FULL_FORM_WHEN = (
-    "crosses parts, touches money, personal data or access, takes new input, brings in a new outside party, "
+    "crosses parts, touches money, personal data or access, takes input from a new source (upload, import, another system), "
+    "brings in a new outside party, "
     "or takes more than about a week"
 )
 
