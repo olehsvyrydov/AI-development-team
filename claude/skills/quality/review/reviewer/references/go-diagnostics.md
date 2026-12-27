@@ -3,9 +3,11 @@
 The commands a review of Go reaches for, as they are typed. Run them in the scratch copy of the change. The
 first part needs the Go toolchain alone. The tools of the second run through `go run` at `@latest` or at a
 pinned version, which adds nothing to the project and fetches what the module cache lacks; a tool that needs a
-newer toolchain than the machine has makes `go` fetch that toolchain too. A tool that is neither on the path
-nor run by the project is missing in the sense of `review-toolbox.md`: advise it, and run it once the requester
-agrees. Each command was run on Go 1.22 before it was written here.
+newer toolchain than the machine has makes `go` fetch that toolchain too. `@latest` asks the module proxy on
+every run, also for a tool that is in the module cache, so the cache does not make these tools at hand. A tool
+on the path (`command -v staticcheck govulncheck benchstat`) is run by its name, and one the project runs is
+run as the project runs it. Any other is missing in the sense of `review-toolbox.md`: advise it, and run it
+once the requester agrees. Each command was run on Go 1.22 before it was written here.
 
 ## Races and goroutines that never end
 
