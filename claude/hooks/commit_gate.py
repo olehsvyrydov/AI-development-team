@@ -49,7 +49,7 @@ PUNCTUATION = "();<>|&\n"
 COMMENT_MAY_FOLLOW = frozenset(" \t;&|()")
 COMMAND_MAY_FOLLOW = re.compile(r"[;&|(`]")
 HEREDOC_START = re.compile(
-    r"""(?<!<)<<(-?)(?!<)[ \t]*((?:'[^']*'|"[^"]*"|\\.|[^\s;&|()<>'"\\])+)"""
+    r"""(?<!<)<<(-?)[ \t]*((?:'[^'<]*'|"[^"<]*"|\\.|[^\s;&|()<>'"\\])+)"""
 )
 HEREDOC_END_QUOTING = re.compile(r"""['"\\]""")
 QUOTING_STATES = frozenset({"'", '"', "\\"})

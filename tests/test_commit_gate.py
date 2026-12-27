@@ -506,6 +506,26 @@ def assert_linear_in_length(commit_gate, small_text, large_text, limit):
     assert large / small < limit
 
 
+SHELL_READING_SHAPES = [
+    "<<\\''", "<<\\\"\"", "<<'a' ", "<<a ", "<<-\"a\"", "<<'", "<<\"", "<<  ", "<<\\", "<<\\<\\", "<<a\na\n", "<<a \\\n",
+    "# x\n", "a#'", "\\", "\"#\n",
+]
+
+
+@pytest.mark.parametrize("prefix", ["git x ", "git commit -m \""])
+@pytest.mark.parametrize("repeated", SHELL_READING_SHAPES)
+def test_the_shell_reading_costs_time_linear_in_the_length_of_the_command(
+    commit_gate, prefix, repeated
+):
+    small_text = prefix + repeated * (1_000 // len(repeated))
+    large_text = prefix + repeated * (8_000 // len(repeated))
+
+    small = fastest_call_seconds(commit_gate.as_the_shell_reads, small_text)
+    large = fastest_call_seconds(commit_gate.as_the_shell_reads, large_text)
+
+    assert large / small < 20
+
+
 MANY_MATCH_SHAPES = {
     "git ": ("git ", "git "),
     "git x ": ("git ", "git x "),
