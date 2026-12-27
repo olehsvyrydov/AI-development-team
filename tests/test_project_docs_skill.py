@@ -170,6 +170,10 @@ def test_the_example_call_for_a_test_plan_uses_the_parameters_of_the_tool() -> N
     assert re.findall(r"^  (\w+):", call, re.M) == ["cloudId", "spaceId", "title", "parentId", "body"]
 
 
+def test_the_delete_tool_of_the_community_server_has_its_full_name() -> None:
+    assert "| Delete | — | — | `confluence_delete_page` |" in on_one_line(ADAPTER)
+
+
 def test_a_space_instruction_never_lifts_a_rule_of_the_skill() -> None:
     adapter = on_one_line(ADAPTER)
     assert "They rank below what the user says and below this skill" in adapter

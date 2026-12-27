@@ -49,7 +49,7 @@ Look at the names in your tool list. "—" means: ask the user to do it in the b
 | Page status | — | `setConfluenceContentStatus` | see its list |
 | Attachments | — | `createConfluenceAttachment` | yes |
 | Move, archive | move through `parentId`; no archive | `moveConfluenceContent`, `archiveConfluenceContent` | move |
-| Delete | — | — | `delete_page` |
+| Delete | — | — | `confluence_delete_page` |
 | Templates of the space | — | `listConfluenceTemplates`, `getConfluenceTemplate`: read only | create a page from one |
 | Rules of the space for every agent | — | `getConfluenceSpaceInstructions`, `setConfluenceSpaceInstructions` | — |
 
