@@ -12,7 +12,7 @@ labels.
 | 5 | What happens | Every flow has a before, steps and an after. A flow in which somebody can choose or something can fail is drawn |
 | 6 | What it refuses | At least: not allowed, not found, twice, and the other side silent, or a word on why one cannot happen. Each says what the person sees and what is stored |
 | 7 | Rules and data | Every new or changed field has a type, limits, one owner and a time it is kept, whatever the data is about; personal data is named or ruled out; or it says "no new data". Drawn when there is more than one thing or more than two states |
-| 8 | How it is built | Each level says what changes on it, or that nothing does; a level from 1 to 3 that changes and has more than two boxes is drawn. Every exchange says what happens when it fails or arrives twice; the option not taken is there with its reason |
+| 8 | How it is built | Each level says what changes on it, or that nothing does; a level from 1 to 3 that changes and has more than two boxes is drawn; a change on level 1 or 2 is approved on the system overview. Every exchange says what happens when it fails or arrives twice and, when data in several parts changes, what undoes it; the option not taken is there with its reason |
 | 9 | Security and personal data | A new source of input, access, personal data or outside party is named with its review, or it says that none is new |
 | 10 | How we know it works | **Every flow and every refusal has a scenario.** Build the table flow or refusal → scenario and list what is missing |
 | 11 | Going live | The way back and the stop condition are there |
@@ -22,6 +22,9 @@ labels.
 Short form: every part except Security and personal data. It fails when the feature crosses parts, touches
 money, personal data or access, takes input from a new source (upload, import, another system), brings in a new outside party, or
 takes more than about a week: that calls for the full form.
+
+Specification of a part: Why, What stays out and Going live do not apply. Each of its steps says what is built and what proves it.
+Its gate is `SPEC_APPROVED`, set after the approver's yes.
 
 **Left-over placeholders:** any `{…}` from the template, `TBD`, `TODO`, `…` alone in a cell. An `Open:` line with the role that answers is an answer, not a
 placeholder.

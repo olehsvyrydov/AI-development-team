@@ -237,8 +237,8 @@ C4Context
   System(system, "System Name", "Description")
   System_Ext(external, "External System", "Description")
 
-  Rel(user, system, "Uses")
-  Rel(system, external, "Integrates with")
+  Rel(user, system, "What the user gives and gets", "HTTPS")
+  Rel(system, external, "Order number, amount", "HTTPS/JSON")
 ```
 
 ### API Endpoint Documentation

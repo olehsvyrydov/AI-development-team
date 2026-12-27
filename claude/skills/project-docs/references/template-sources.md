@@ -10,6 +10,9 @@ the licences that are named; "see site" means: look there before you copy.
 | | [Collection of ADR templates](https://adr.github.io/adr-templates/) | Nygard's short form, Y-statement and others | See site |
 | A description of the architecture | [arc42](https://arc42.org/overview) | Twelve sections, from goals to risks and glossary | CC BY-SA 4.0 |
 | | [C4 model](https://c4model.com/) | Four levels of diagrams, and what belongs on each | CC BY 4.0 |
+| | [C4-PlantUML](https://github.com/plantuml-stdlib/C4-PlantUML), [C4 in Mermaid](https://mermaid.js.org/syntax/c4.html) | Levels 1 to 3 as text | MIT |
+| Contexts and how they meet | [Bounded context canvas](https://github.com/ddd-crew/bounded-context-canvas), [Context mapping](https://github.com/ddd-crew/context-mapping), [Starter process](https://github.com/ddd-crew/ddd-starter-modelling-process) | One sheet for a context, the kinds of relation, the steps from business to code | CC BY-SA 4.0 |
+| A contract between two programs | [OpenAPI](https://spec.openapis.org/oas/latest.html), [AsyncAPI](https://www.asyncapi.com/docs/reference/specification/latest) | Calls that wait for an answer; events and queues | Apache 2.0 |
 | A design document | [Design docs at Google](https://www.industrialempathy.com/posts/design-docs-at-google/) | When to write one, trade-offs, alternatives | Article: link, do not copy |
 | A proposal many people must agree on | [Rust RFC template](https://github.com/rust-lang/rfcs/blob/main/0000-template.md) | Motivation, explanation for users, drawbacks, open questions | See site |
 | | [Kubernetes enhancement proposal](https://github.com/kubernetes/enhancements/tree/master/keps/NNNN-kep-template) | Graduation from alpha to stable, readiness for production, way back | Apache 2.0 |

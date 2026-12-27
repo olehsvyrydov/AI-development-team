@@ -23,7 +23,9 @@ next level starts.
 | 3. Components | How one part works in full: use cases, refusals, test scenarios | Every use case has scenarios, the negative ones included; no part of the behaviour is left as "first version only" | `SPEC_APPROVED`, one per part |
 | 4. Code | Does it do what level 3 says | The gates of the change itself | `CODE_REVIEWED`, `VERIFIED` |
 
-- The first three are approved by the user. Record what was approved: the part, the version or commit, the date.
+- The first three are approved by the approver on the project's docs card (`project-docs`), and where there is no card by the
+  user. You work with somebody else: ask them to get the approver's yes, and wait. Record what was approved: the part, the version
+  or commit, the date.
 - **An approval covers one version.** Whoever changes what was approved sets that level's gate back to `pending` in the same
   change, and with it the gates of the levels below for every part the change touches: in the ledger entry of each open ticket
   that carries them, with the part and the new version in `note`, and in the rows of the map. Work then goes down again from the
@@ -39,8 +41,8 @@ Two views and a box. Layout and an example: [references/map-template.md](referen
 - **Strategic map**: goals, the stages that reach them, and one measure for each stage. No tasks.
 - **Project map**: one row for each part and level: number, part, goal, state, what it rests on, what proves it is done, link.
 
-Every container, part, specification and package of code carries the same number and name in the map, in its own page and in
-the repository. That sameness is the mirror.
+Every part, specification and package of code carries the same number and name in the map, in its own page and in
+the repository. That sameness is the mirror. Containers have numbers of their own on the system overview.
 
 ## A living map
 
@@ -70,7 +72,7 @@ finished work supports it; otherwise the order stands alone.
 1. **Start** by reading the box and the row of the part. When the work asked for is not in the box, say so and ask whether the
    order changes.
 2. **Cross a level** only through its gate, and only when the version it names is the version at hand. Unmet: stop, name the
-   gate, say what the user has to approve.
+   gate, say what waits for the approver's yes.
 3. **End** by updating the row and the box, then tell the user in two lines what is now, what is next, and what waits for them.
 
 ## Before the map is shown
@@ -82,5 +84,6 @@ finished work supports it; otherwise the order stands alone.
 - [ ] Versions in several languages hold the same rows.
 - [ ] Everything called "later" anywhere in the product's documents has a row.
 
-The pages the map links to, their places and templates, belong to `project-docs`. Bookkeeping of single tickets under a part belongs to `fid-lifecycle`; the map links to the epic and leaves the status of the
+The pages the map links to, their places and templates, belong to `project-docs`; what each level holds and how parts are found is
+in its `references/context-to-code.md`. Bookkeeping of single tickets under a part belongs to `fid-lifecycle`; the map links to the epic and leaves the status of the
 tickets to the tracker.

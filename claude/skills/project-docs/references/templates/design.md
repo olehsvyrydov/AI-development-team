@@ -8,7 +8,7 @@ sections 1 to 6: write it first and have it read before the second half is writt
 without asking anyone. New data of any kind is described in every design, in the short form too. When and in which order things are
 built stands in the roadmap, and a choice that outlives the feature in a decision (ADR): the design links to both.
 
-**Drawings** stand beside the words, never in place of them. How to draw them: the diagrams reference of the solution architect skill.
+**Drawings** stand beside the words, never in place of them. What to draw and where the source lives: [context-to-code.md](../context-to-code.md).
 
 ## Full form
 
@@ -21,7 +21,7 @@ system), brings in a new outside party, or takes more than about a week.
 Status: Draft · Owner: {role} · Date: {date} · Version: 0.1 · Epic: {link} · Parts: {07 Orders, 08 Returns}
 
 ## 1. Why
-{Who has the problem, how often, what it costs. The goal it serves, with a link. What tells us afterwards that it worked:
+{Who has the problem, how often, what it costs. The goal it serves, by its number, with a link. What tells us afterwards that it worked:
 measure, today's value, target.}
 
 ## 2. What stays out
@@ -69,8 +69,8 @@ Go through: not allowed, not found, twice, too late, too many, half done, the ot
 {Drawing of each level from 1 to 3 that changes and has more than two boxes}
 
 ### Exchanges
-| From → to | Content | Twice, late, out of order | Fails | Old and new version side by side |
-|---|---|---|---|---|
+| From → to | Content | Twice, late, out of order | Fails | Undone by | Old and new version side by side |
+|---|---|---|---|---|---|
 
 ### Options we looked at
 | Option | For | Against | Chosen |
@@ -113,6 +113,19 @@ Living pages updated: {links}.
 
 The epic, its tickets and when their list is updated follow `fid-lifecycle`.
 
+## Specification of a part
+
+Level 3 of a product with a roadmap, for one part. Sections 3 to 9, 11 and 12 of the full form, under the same status line, for
+everything the part will do; why and what stays out stand on the pages above it, going live on the page of its release. Then its steps, which fill "Planned"
+on the page of the part. Their dates stay in the roadmap.
+
+```markdown
+## Steps
+| Step | What is built | What proves it |
+|---|---|---|
+| 08.1 | A whole order comes back | A return without an order is refused |
+```
+
 ## Short form
 
 For every other feature that needs a design; which ones do, says the [page catalogue](../page-catalogue.md).
@@ -122,13 +135,13 @@ For every other feature that needs a design; which ones do, says the [page catal
 
 Status: Draft · Owner: {role} · Date: {date} · Version: 0.1 · Part: {07 Orders}
 
-**Why:** {problem, goal, measure: today's value, target}
+**Why:** {problem, goal by its number, measure: today's value, target}
 **What stays out:** {…}
 **Who, and words:** {actors, what they may and may not; words used in a special sense}
 **What happens:** {steps, before and after; a drawing when somebody can choose or something can fail on the way}
 **What it refuses, and what goes wrong:** {table: when, what the person sees, what is stored}
 **Rules and data:** {rules and states; for each new or changed field: type and limits, required or not, owner, kept for, personal data: none; or "no new data"; a drawing when there is more than one thing or more than two states}
-**How it is built:** {what changes in context, containers, components and code, or "as it is"; a drawing of a level from 1 to 3 that changes and has more than two boxes; the option not taken, and why}
+**How it is built:** {what changes in context, containers, components and code, or "as it is"; for each exchange: what happens when it fails or comes twice, and what undoes it when data in several parts changes; a drawing of a level from 1 to 3 that changes and has more than two boxes; the option not taken, and why}
 **How we know it works:** {scenarios, one for each flow and each refusal}
 **Going live:** {way back; the result at which we take it back}
 **Open questions:** {question, who, since when}
