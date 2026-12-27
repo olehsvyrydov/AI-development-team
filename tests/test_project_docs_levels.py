@@ -89,6 +89,13 @@ def test_each_level_carries_its_own_approval() -> None:
         assert re.search(r"State: .*version.*by title.*date", first_line), level
 
 
+def test_the_example_marks_returns_as_planned_wherever_it_names_them() -> None:
+    overview = fenced_block(read(REFERENCES / "templates" / "system.md"), "# System overview")
+    rows = [line for line in overview.splitlines() if re.search(r"^\|.*(?:returns?\b|goods back|money goes back)", line, re.I)]
+    assert len(rows) >= 6
+    assert [row for row in rows if "planned" not in row] == []
+
+
 def test_the_target_waits_for_the_approver() -> None:
     target = fenced_block(read(REFERENCES / "templates" / "system.md"), "# Target: {what will be different}")
     states = re.findall(r"^\| ([12])\. \w+ \| .*version.* \| .*by title.*date.* \|$", target, re.M)

@@ -19,7 +19,7 @@ Goals it serves: {numbers and names, with a link to 1. Product}
 ### People
 | Who | Goals | What they do here | What they never see |
 |---|---|---|---|
-| Customer | G1, G2 | Orders, sends goods back | Orders of others, internal notes |
+| Customer | G1, G2 | Orders; sends goods back (planned) | Orders of others, internal notes |
 | Recipient of a gift (never signs in) | G1 | Name and address are kept for the delivery | Everything else |
 
 ### Outside systems
@@ -35,7 +35,7 @@ State: {Proposed or Approved}, version {1.0} · Approved by: {the approver, by t
 ### Containers
 | No. | Container | Does | Must never | What prevents it | Built with | Runs since |
 |---|---|---|---|---|---|---|
-| C2 | Main application | Orders and returns | Open a file a customer sent | C3 opens it; C2 gets checked values only | {language, version} | 1.0 |
+| C2 | Main application | Orders; returns (planned) | Open a file a customer sent | C3 opens it; C2 gets checked values only | {language, version} | 1.0 |
 
 ### Parts
 | No. | Part | Question it answers | Goals | Runs in | Runs since | Page |
