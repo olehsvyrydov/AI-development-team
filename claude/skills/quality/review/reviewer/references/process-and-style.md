@@ -40,6 +40,10 @@ Every code review uses three passes:
 - PHPStan at level 8+ for null safety
 - `composer audit` for dependency vulnerabilities
 
+**For Python, Go, Rust, C and C++ projects**, the first pass is typed out in `python-diagnostics.md`,
+`go-diagnostics.md`, the Rust skill's `rust-review.md` and `native-diagnostics.md`; for Node.js and TypeScript
+at run time, in `node-diagnostics.md`.
+
 `review-toolbox.md` names the tools for other stacks and for the other questions a review asks: speed, memory,
 concurrency, whether the tests notice a defect, scanners, design.
 
