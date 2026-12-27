@@ -214,7 +214,7 @@ Every sprint folder MUST include a `DECISION_LOG.md` with the small choices of t
 
 | ID | Decision | Category | Rationale | Approved By | Date |
 |----|----------|----------|-----------|-------------|------|
-| ADR-007 | {title, link} | Architecture | see the ADR | the owner | YYYY-MM-DD |
+| ADR-007 | {title, link} | Architecture | see the ADR | the approver | YYYY-MM-DD |
 | D-002 | {decision} | Finance | {why} | /fin | YYYY-MM-DD |
 | D-003 | {decision} | Legal | {why} | /legal | YYYY-MM-DD |
 | D-004 | {decision} | Product | {why} | /po | YYYY-MM-DD |

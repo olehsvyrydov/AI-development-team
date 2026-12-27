@@ -71,4 +71,4 @@ numbers in every space let a person who knows one find their way in all.
 
 ## People
 
-Owners are roles. When a name is needed, use the wiki's own mention, and keep phone numbers and private addresses out. Contacts for emergencies live in the on-call tool, and the page links to it.
+Owners are roles; the approver is a person, written by title. When a name is needed, use the wiki's own mention, and keep phone numbers and private addresses out. Contacts for emergencies live in the on-call tool, and the page links to it.

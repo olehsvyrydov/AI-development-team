@@ -66,7 +66,7 @@ Use this skill when:
 1. `/ui` creates design spec and shares with `/po`
 2. `/po` reviews: passed, or changes requested
 3. Only after a passed review does the design get handed off to `/fe`
-4. The result goes into the reviews table of the design page. When `/po` is an agent this is a review; the approval is the owner's own (`project-docs`)
+4. The result goes into the reviews table of the design page. When `/po` is an agent this is a review; the approval is the approver's own (`project-docs`)
 
 #### Design QA Report as Jira Comment
 
@@ -104,7 +104,7 @@ The full text lives in one place. With a wiki or tracker configured that is the 
    ```
 
 2. **Use Template**: Follow design spec template structure (see Templates section)
-3. **Include Status**: Mark as Draft → In review; Approved is set on the owner's word (`project-docs`)
+3. **Include Status**: Mark as Draft → In review; Approved is set on the approver's word (`project-docs`)
 4. **Production-Ready Code**: Include React/Tailwind code snippets
 
 ### Design Handoff
@@ -112,7 +112,7 @@ The full text lives in one place. With a wiki or tracker configured that is the 
 After the review:
 ```
 Design reviewed by /po (Product Owner): {result}
-Approved by the owner: {who, date, or: not yet}
+Approved by: {the approver, date, or: not yet}
 
 Design saved to:
 - Design page of the feature: {link}
@@ -357,9 +357,9 @@ After implementation the Design QA report goes on the ticket.
 
 **Designer**: /ui (Aura)
 **Date**: {YYYY-MM-DD}
-**Status**: Draft → In review; Approved on the owner's word
+**Status**: Draft → In review; Approved on the approver's word
 **Reviewed by**: /po (Product Owner)
-**Approved by the owner**: {who, date; until then: not yet}
+**Approved by**: {the approver, date; until then: not yet}
 **Design page**: [link to the feature's design page]
 ```
 

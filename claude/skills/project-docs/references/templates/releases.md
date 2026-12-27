@@ -101,7 +101,7 @@ Status: Planned · Owner: Product owner · From: {date} · To: {date or conditio
 ### Before it goes out
 | Has to be settled | Who | State |
 |---|---|---|
-| {what is in it is built; data; access for testers; way back tried out; the owner's yes} | | |
+| {what is in it is built; data; access for testers; way back tried out; the approver's yes} | | |
 
 ### This stage is over when
 - [ ] {for example: 15 of 20 testers finished a return without help}

@@ -77,7 +77,7 @@ Switched on: {all at once, by group, by setting}. Data to convert: {…}. Way ba
 | Version | Reviewed by (role) | Date | Result, conditions |
 |---|---|---|---|
 
-**Approved by the owner:** {person by title, version, date; until then: not yet}
+**Approved by:** {person by title, version, date; until then: not yet}
 
 ## Tickets
 | Ticket | What it covers | Status (the tracker is right) |
@@ -107,7 +107,7 @@ Status: Draft · Owner: {role} · Date: {date} · Version: 0.1 · Part: {07 Orde
 **How we know it works:** {scenarios, one for each flow and each refusal}
 **Going live:** {way back; the result at which we take it back}
 **Open questions:** {question, who, since when}
-**Reviews and approval:** {role, version, date, result} · Approved by the owner: {who, when, version, or: not yet}
+**Reviews and approval:** {role, version, date, result} · Approved by: {the approver, when, version, or: not yet}
 **Tickets:** {link, what it covers, status}
 **Delivered:** {version, date, differences, living pages updated}
 ```
@@ -123,7 +123,7 @@ The section page of 5. Designs.
 ```markdown
 | No. | Design | Parts | Status | Since | Approved by |
 |---|---|---|---|---|---|
-| FID-012 | Returns | 07, 08 | Shipped in 2.4.0 | {date} | {the owner, by title} |
+| FID-012 | Returns | 07, 08 | Shipped in 2.4.0 | {date} | {the approver, by title} |
 ```
 
 Dropped designs stay in the log with the reason: they answer the next person who has the same idea.

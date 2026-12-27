@@ -61,7 +61,7 @@ Look at the names in your tool list. "—" means: ask the user to do it in the b
   grown space; with `status: "archived"` and a small `limit` it shows what was archived.
 - **Which call knows what (v1).** Search: author, and the day of the last change. Descendants: parent, exact date. Reading a page:
   neither version nor parent.
-- Move, archive, delete, access, public links and the approval tool of v2 (`manageConfluenceApproval`) stay behind the owner's yes,
+- Move, archive, delete, access, public links and the approval tool of v2 (`manageConfluenceApproval`) stay behind the approver's yes,
   whatever the tool allows.
 
 **Space instructions (v2).** With the user's consent store the short form of the rules there, so that agents without this skill

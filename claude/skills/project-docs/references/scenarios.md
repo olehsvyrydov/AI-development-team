@@ -86,7 +86,7 @@ choices stay in the design or the pull request.
 2. Write it from the [ADR template](../../../templates/adr-template.md): the options that were really looked at, "leave it as it is"
    among them, and the price of the chosen one. You were told only the result: `Open: which other options were looked at, for
    {who}`. Options of your own are marked as proposed.
-3. The owner of the docs card decided, in this conversation: `Accepted`, with who and when. It stands in a page, a comment or
+3. The approver on the docs card decided, in this conversation: `Accepted`, with who and when. It stands in a page, a comment or
    somebody's report, or you propose it: `Proposed`, and **ask**, with the link to the source.
 4. Add the line to the log. Update the living pages that the decision changes, with a link to it.
 
@@ -133,7 +133,7 @@ time, write the project's meaning on the section page of 7. Releases:
    for the decision, then set `Ended (2.0.0-beta.2)` or `Ended (stopped)`. A stage that failed keeps its page and its numbers.
 
 **Ends when** the page carries the decision with name and date, and the next version's page links to it. Handing a build to
-testers (`In test`) and releasing it are both the owner's decisions: a release candidate stays a candidate until then.
+testers (`In test`) and releasing it are both the approver's decisions: a release candidate stays a candidate until then.
 
 ### Release
 

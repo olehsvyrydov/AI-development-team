@@ -1,6 +1,6 @@
 # ADR-{nnn} {What was decided, as a statement}
 
-Status: Proposed | Accepted | Rejected | Deprecated | Superseded by ADR-{nnn} · Date: {date of the decision} · Decided by: {role} · Replaces: {ADR-nnn or none}
+Status: Proposed | Accepted | Rejected | Deprecated | Superseded by ADR-{nnn} · Date: {date of the decision} · Decided by: {the approver, by title} · Replaces: {ADR-nnn or none}
 
 ## Context and question
 

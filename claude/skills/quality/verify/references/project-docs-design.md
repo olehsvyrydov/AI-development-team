@@ -32,8 +32,8 @@ scenarios and the test plan. A number (a limit, a time) stands in one place or i
 
 - All parts that apply pass: PASS, and `APPROVAL_GATE` may be set.
 - A gap in the status line, What stays out, Security and personal data, Going live or Reviews and approval: PASS WITH NOTES when it
-  can be closed without a decision, or when only the owner's approval is missing. FAIL, naming who decides, when any other decision
+  can be closed without a decision, or when only the approver's yes is missing. FAIL, naming who decides, when any other decision
   is missing.
 - A gap in Why, What happens, What it refuses, Rules and data, How it is built, How we know it works or Open questions: FAIL.
 
-The gate stays unset until every gap is closed. The approval itself is the owner's; an audit never writes it into the page.
+The gate stays unset until every gap is closed. The approval itself is the approver's; an audit never writes it into the page.

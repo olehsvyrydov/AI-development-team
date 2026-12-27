@@ -940,7 +940,7 @@ Every sprint folder MUST include a `DECISION_LOG.md`. It holds the choices that 
 
 | ID | Decision | Category | Rationale | Approved By | Date |
 |----|----------|----------|-----------|-------------|------|
-| ADR-007 | REST between the parts (link) | Architecture | see the ADR | the owner | YYYY-MM-DD |
+| ADR-007 | REST between the parts (link) | Architecture | see the ADR | the approver | YYYY-MM-DD |
 | D-002 | Redis TTL over DB TTL | Implementation | Already have Redis | /be | YYYY-MM-DD |
 ```
 

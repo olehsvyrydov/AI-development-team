@@ -16,7 +16,7 @@ Status: Current · Owner: Product owner · Verified: {date} against {version}
 |---|---|
 | Now | {one thing} |
 | Next | {one thing} |
-| Waiting for | {what we need, from whom, since when: "the approval of FID-012, from the owner, since 11 March"} |
+| Waiting for | {what we need, from whom, since when: "the approval of FID-012, from the approver, since 11 March"} |
 | Running version | {version, link to its release page} |
 
 ## Where to find what
@@ -74,7 +74,7 @@ A goal without a measure is a wish: write the measure, or write `Open: how do we
 
 | Role | Decides | Is asked about | Reached through |
 |---|---|---|---|
-| {The owner of the docs card, by title} | Approves designs, decisions and releases | Goals, priorities | {channel} |
+| {The approver on the docs card, by title} | Approves designs, decisions and releases | Goals, priorities | {channel} |
 
 ## Outside parties
 | Who | What we get, what we give | Agreement | Contact kept in |
