@@ -161,6 +161,90 @@ def test_a_link_with_the_name_of_a_framework_file_is_not_written_through(checkou
     assert [path.name for path in home.rglob("ai-dev-team.bak-*/skills/*") if path.is_symlink()] == ["kept.md"]
 
 
+@pytest.mark.parametrize("target_exists", [True, False])
+def test_a_content_folder_linked_to_ones_own_stays_linked_or_is_kept(checkout: Path, home: Path, tmp_path: Path, target_exists: bool) -> None:
+    own = tmp_path / "dotfiles" / "skills"
+    if target_exists:
+        (own / "mine").mkdir(parents=True)
+        (own / "mine" / "SKILL.md").write_text("mine\n", encoding="utf-8")
+    link = home / ".claude" / "skills"
+    link.parent.mkdir()
+    link.symlink_to(own)
+
+    assert run(checkout, home, "--scope=user", "--uninstall").returncode == 0
+    assert link.is_symlink() and link.readlink() == own
+
+    assert run(checkout, home, "--scope=user").returncode == 0
+    assert (link / "kept.md").exists() and not link.is_symlink()
+    assert [path.readlink() for path in link.parent.glob("skills.bak-*")] == [own]
+    assert not (own / "kept.md").exists()
+
+
+def test_a_link_made_by_the_installer_goes_when_its_checkout_is_gone(checkout: Path, home: Path, tmp_path: Path) -> None:
+    other = tmp_path / "other"
+    shutil.copytree(checkout, other)
+    assert run(other, home, "--scope=user", "--link").returncode == 0
+    shutil.rmtree(other)
+
+    assert run(checkout, home, "--scope=user", "--uninstall").returncode == 0
+
+    assert files_below(home) == []
+
+
+def test_a_link_into_a_checkout_without_a_record_goes_without_a_copy(checkout: Path, home: Path) -> None:
+    (home / ".claude").mkdir()
+    for folder in CONTENT:
+        (home / ".claude" / folder).symlink_to(checkout / "claude" / folder)
+
+    assert run(checkout, home, "--scope=user", "--uninstall").returncode == 0
+
+    assert files_below(home) == []
+    assert (checkout / "claude" / "skills" / "kept.md").exists()
+
+
+def test_linking_keeps_ones_own_files_where_it_says(checkout: Path, home: Path, tmp_path: Path) -> None:
+    shared = home / "shared"
+    shared.mkdir()
+    (shared / "SKILL.md").write_text("shared skill\n", encoding="utf-8")
+    skills = home / ".claude" / "skills"
+    skills.mkdir(parents=True)
+    (skills / "relative").symlink_to("../../shared")
+    assert run(checkout, home, "--scope=user").returncode == 0
+    (skills / "kept.md").write_text("changed\n", encoding="utf-8")
+
+    result = run(checkout, home, "--scope=user", "--link")
+
+    assert result.returncode == 0, result.stderr
+    assert skills.is_symlink() and skills.resolve() == checkout / "claude" / "skills"
+    (moved,) = skills.parent.glob("skills.bak-*")
+    assert str(moved) in result.stdout
+    assert (moved / "relative" / "SKILL.md").read_text(encoding="utf-8") == "shared skill\n"
+    assert not (checkout / "claude" / "skills" / "skills").exists()
+    assert anywhere_below(home, "changed\n")
+
+
+@pytest.mark.parametrize("scope", ["user", "project"])
+def test_uninstall_leaves_an_example_of_the_project_alone(checkout: Path, home: Path, scope: str) -> None:
+    example = home / "project" / ".mcp.json.example"
+    example.parent.mkdir()
+    example.write_text('{"mcpServers": {}}\n', encoding="utf-8")
+
+    assert run(checkout, home, f"--scope={scope}", "--uninstall").returncode == 0
+
+    assert files_below(home) == ["project/.mcp.json.example"]
+    assert example.read_text(encoding="utf-8") == '{"mcpServers": {}}\n'
+
+
+def test_uninstall_for_the_user_leaves_what_a_project_installed(checkout: Path, home: Path) -> None:
+    assert run(checkout, home, "--scope=project", "--editors=all").returncode == 0
+    before = files_below(home / "project")
+    assert run(checkout, home, "--scope=user").returncode == 0
+
+    assert run(checkout, home, "--scope=user", "--uninstall").returncode == 0
+
+    assert files_below(home) == [f"project/{name}" for name in before]
+
+
 def test_a_changed_file_is_copied_however_long_the_record_has_grown(checkout: Path, home: Path) -> None:
     assert run(checkout, home, "--scope=user").returncode == 0
     with (home / ".claude" / ".ai-dev-team-written").open("a", encoding="utf-8") as record:

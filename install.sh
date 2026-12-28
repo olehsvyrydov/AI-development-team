@@ -106,10 +106,26 @@ keep_a_copy() {
   warn "$1 is not as the installer left it; a copy is in $copy"
 }
 
+carries_our_text() {
+  [ -f "$1" ] && grep -qE "AI Dev Team — agent & workflow instructions|the framework needs none by default" "$1" 2>/dev/null
+}
+
 remove_file() {
   [ -e "$1" ] || [ -L "$1" ] || return 0
   was_written_here "$1" || keep_a_copy "$1"
   run rm -f "$1"
+}
+
+is_checkout_content() { # the claude/ folder beside this installer or an earlier one of it
+  [ "$(basename "$1")" = claude ] && grep -qE '^# AI Dev(elopment)? Team .*[Ii]nstaller$' "$1/../install.sh" 2>/dev/null
+}
+
+# A link of --link leads into a checkout. When the checkout is gone, only the record still knows it.
+link_line() { printf 'link %s' "$(readlink "$1" | cksum)"; }
+is_link_of_ours() {
+  local target
+  if [ -f "$(record_path)" ] && grep -qxF "$(link_line "$1")" "$(record_path)"; then return 0; fi
+  target="$(cd -P "$1" 2>/dev/null && pwd)" && is_checkout_content "$(dirname "$target")"
 }
 
 # ~/.claude can itself be a link to the claude/ folder of a checkout (an older --link made it so).
@@ -119,14 +135,14 @@ refuse_linked_checkout() {
   local target
   target="$(cd -P "$1" 2>/dev/null && pwd)" \
     || die "$1 is a link to a folder that does not exist ($(readlink "$1")). Remove the link or create the folder, then run this again."
-  [ "$(basename "$target")" = claude ] || return 0
-  grep -qE '^# AI Dev(elopment)? Team .*[Ii]nstaller$' "$target/../install.sh" 2>/dev/null || return 0
+  is_checkout_content "$target" || return 0
   die "$1 is a link to a checkout of the framework ($target). Remove the link first (rm \"$1\"), then run this again."
 }
 
 # Copies of content go beside the content folders: inside skills/ or commands/ they could be loaded.
 kept_folder() { printf '%s/ai-dev-team.bak-%s' "$(content_dir)" "$STAMP"; }
 set_aside() { # path below the content folder
+  if [ -L "$(content_dir)/$1" ]; then info "$(content_dir)/$1 is a link to $(readlink "$(content_dir)/$1")"; fi
   [ "$DRY_RUN" = 1 ] && return 0
   mkdir -p "$(dirname "$(kept_folder)/$1")"
   mv "$(content_dir)/$1" "$(kept_folder)/$1"
@@ -139,7 +155,10 @@ clear_content() { # skills | commands | templates | workflow
   local folder="$1" dest from known foreign links path changed=0
   dest="$(content_dir)"; from="$SOURCE_DIR/claude"; OWN_FILES=0
   if [ -L "$dest/$folder" ]; then
-    info "$dest/$folder is a link to $(readlink "$dest/$folder"): only the link is removed"
+    if ! is_link_of_ours "$dest/$folder"; then
+      if [ "$UNINSTALL" = 1 ]; then info "$dest/$folder is a link of your own and stays"; return 0; fi
+      keep_a_copy "$dest/$folder"
+    fi
     run rm -f "$dest/$folder"
     return 0
   fi
@@ -185,11 +204,12 @@ install_content() {
   for d in skills commands templates workflow; do
     clear_content "$d"
     if [ "$LINK" = 1 ]; then
-      if [ "$OWN_FILES" -gt 0 ]; then
-        set_aside "$d"
-        warn "$dest/$d becomes a link; $OWN_FILES file(s) of your own go to $(kept_folder)/$d"
+      if [ "$OWN_FILES" -gt 0 ]; then # beside it, so that relative links in it still lead somewhere
+        warn "$dest/$d becomes a link; $OWN_FILES file(s) of your own go to $dest/$d.bak-$STAMP"
+        run mv "$dest/$d" "$dest/$d.bak-$STAMP"
       fi
       run ln -s "$SOURCE_DIR/claude/$d" "$dest/$d"
+      if [ "$DRY_RUN" != 1 ]; then { link_line "$dest/$d"; echo; } >> "$(record_path)"; fi
     else
       if [ "$OWN_FILES" -gt 0 ]; then info "$dest/$d: $OWN_FILES file(s) that are not part of this version stay"; fi
       run mkdir -p "$dest/$d"
@@ -324,15 +344,16 @@ do_uninstall() {
   # the workflow override (+ its dir if now empty)
   remove_file "$(override_path)"
   [ "$DRY_RUN" = 1 ] || rmdir "$(dirname "$(override_path)")" 2>/dev/null || true
-  for f in "$PWD/.cursor/rules/ai-dev-team.mdc" "$PWD/.kiro/steering/ai-dev-team.md" "$PWD/.mcp.json.example"; do remove_file "$f"; done
-  # generic filenames — remove only if they carry our header (don't nuke unrelated files)
-  local instructions=("$PWD/AGENTS.md" "$PWD/CLAUDE.md" "$PWD/.github/copilot-instructions.md")
-  if [ "$SCOPE" = user ]; then instructions+=("$HOME/.claude/CLAUDE.md"); fi
-  for f in "${instructions[@]}"; do
-    if [ -f "$f" ] && grep -q "AI Dev Team — agent & workflow instructions" "$f" 2>/dev/null; then
-      remove_file "$f"
+  # In a project, a file is the installer's when it is in the record or, at project scope, carries its text.
+  for f in "$PWD/AGENTS.md" "$PWD/CLAUDE.md" "$PWD/.github/copilot-instructions.md" \
+           "$PWD/.cursor/rules/ai-dev-team.mdc" "$PWD/.kiro/steering/ai-dev-team.md" "$PWD/.mcp.json.example"; do
+    if was_written_here "$f"; then remove_file "$f"
+    elif carries_our_text "$f"; then
+      if [ "$SCOPE" = project ]; then remove_file "$f"
+      else info "$f stays: it is not as this installation wrote it, or belongs to one in the project (--scope=project)"; fi
     fi
   done
+  if [ "$SCOPE" = user ] && carries_our_text "$HOME/.claude/CLAUDE.md"; then remove_file "$HOME/.claude/CLAUDE.md"; fi
   run rm -f "$(record_path)"
   ok "Uninstalled."
 }
