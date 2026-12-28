@@ -39,13 +39,13 @@ Vision  HUB   Arch.   Finance   Legal    Design   TDD Dev    Review   Testing
 |--------------|-------|-----------------|
 | `/po` | `/max` | Feature requests, scope, priorities |
 | `/ba` | `/anna` | Domain research, requirements |
-| `/arch` | `/jorge` | **ALWAYS before implementation** |
+| `/arch` | `/jorge` | Before implementation, when `ARCH_APPROVED` is required |
 | `/fin` | `/inga` | Finance/payment/billing features |
 | `/legal` | `/alex` | Data/privacy/legal features |
 | `/ui` | `/aura` | Frontend features |
 | `/fe` | `/finn` | Frontend implementation |
 | `/be` | `/james` | Backend implementation |
-| `/rev` | — | After every implementation (MANDATORY) |
+| `/rev` | — | After implementation, when `CODE_REVIEWED` is required |
 | `/qa` | `/rob` | After code review passes |
 | `/e2e` | `/adam` | After code review passes |
 | `/mkt` | `/apex` | Pre-launch, marketing |

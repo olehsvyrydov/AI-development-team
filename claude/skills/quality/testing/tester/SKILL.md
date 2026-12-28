@@ -7,7 +7,7 @@ description: /qa - Senior QA Engineer specializing in test case design, BDD spec
 
 ## Gate Check (workflow)
 Consult the **`workflow-engine`** skill first. `/qa` runs after **`CODE_REVIEWED`** is `passed`.
-- **Before:** refuse to start formal testing until `CODE_REVIEWED` is set (hand back to `/rev` if not).
+- **Before:** where `CODE_REVIEWED` is required, refuse to start formal testing until it is set (hand back to `/rev` if not).
 - **On completion:** record the outcome to the ledger as `qa: { outcome, by, at, evidence }` (the canonical structure `/verify` reads before setting `VERIFIED` — see `workflow-engine/references/ledger.md`). On failure, **return the ticket to the Dev/Implementation stage** for the developer to address, listing the failing scenarios. Final sign-off is `/verify`'s `VERIFIED` gate.
 
 **Project wiki or `docs/` pages:** load the **`project-docs`** skill before writing one. It says where the page belongs, which template it follows, and what needs the owner's word.

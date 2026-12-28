@@ -25,6 +25,7 @@ change_classes:
   standard:    { desc: "a feature/story; new logic spanning files",                   track: standard }
   significant: { desc: "new service/dependency/schema/boundary, or security-sensitive", track: full }
 
+# A step that has a gate runs when that gate is required, by its trigger or by the preset.
 tracks:
   floor_min: [implement, self_review]
   floor:     [state_behavior, write_test, implement, self_review]

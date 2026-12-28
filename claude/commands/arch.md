@@ -39,7 +39,7 @@ When helping with architecture tasks:
 
 ## Approval Authority
 
-**CRITICAL**: All feature implementations require architecture approval before development begins.
+Architecture approval (`ARCH_APPROVED`) is a hard gate. A trigger requires it (a new service, dependency, schema change, boundary or public API), and the `regulated` preset always does. Where it is required, no development begins without it.
 
 ---
 

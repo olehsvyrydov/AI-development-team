@@ -15,8 +15,8 @@ description: List all available AI Development Team agents and their specializat
 | `/po` | `/max` | Max | Product Owner — vision, backlog, Epics | — |
 | `/ba` | `/anna` | Anna | Business Analyst — research, requirements | — |
 | `/sm` | `/luda` | Luda | Scrum Master — board integrity, retrospection | — |
-| `/arch` | `/jorge` | Jorge | Solution Architect (**MANDATORY** gate) | GraphQL |
-| `/secops` | `/soren` | Soren | Security Engineer (**MANDATORY** gate) | — |
+| `/arch` | `/jorge` | Jorge | Solution Architect (hard gate, when triggered) | GraphQL |
+| `/secops` | `/soren` | Soren | Security Engineer (hard gate, when triggered) | — |
 | `/fe` | `/finn` | Finn | Frontend Developer | React/Next (default), Angular, Vue, Flutter, JavaFX desktop |
 | `/be` | `/james` | James | Backend Developer | Java/Spring (default), Kotlin, Python/FastAPI, PHP/Laravel, Quarkus, Kafka, HMRC MTD, Rust (via the `rust` language skill) |
 | `/rev` | — | Rev | Code Reviewer | backend (Java/Kotlin), frontend (TS/React), PHP, Rust & SQL (via the language skills) |

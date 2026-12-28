@@ -38,13 +38,13 @@ Vision  HUB   Arch.   Finance  Legal    Design   TDD Dev    Review  Testing
 |-------|------|-----------------|
 | `/po` | Product Owner | Feature requests, scope, priorities |
 | `/ba` | Business Analyst | Domain research, requirements |
-| `/arch` | Solution Architect | **ALWAYS before implementation** |
+| `/arch` | Solution Architect | Before implementation, when `ARCH_APPROVED` is required |
 | `/fin` | Accountant | Finance/payment/billing features |
 | `/legal` | Legal Counsel | Data/privacy/legal features |
 | `/ui` | UI Designer | Frontend features |
 | `/fe` | Frontend Dev | Frontend implementation |
 | `/be` | Backend Dev | Backend implementation |
-| `/rev` | Code Reviewer | After every implementation (MANDATORY) |
+| `/rev` | Code Reviewer | After implementation, when `CODE_REVIEWED` is required |
 | `/qa` | QA Tester | After code review passes |
 | `/e2e` | E2E Tester | After code review passes |
 | `/mkt` | Marketing | Pre-launch, marketing |

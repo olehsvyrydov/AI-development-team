@@ -325,8 +325,8 @@ Detailed product-management methodology lives in `references/` — read the rele
 ```
 User: "I want to build a new feature"
 → /po: Define the problem, write Feature Vision, draft stories
-→ /arch: Architecture review (MANDATORY)
-→ /secops: Security review (MANDATORY)
+→ /arch: Architecture review (if a trigger of `ARCH_APPROVED` is present)
+→ /secops: Security review (if a trigger of `SECOPS_APPROVED` is present)
 → /fin: Finance review (if billing/payments)
 → /legal: Legal review (if data/compliance)
 → /ui: Design specs (if frontend)

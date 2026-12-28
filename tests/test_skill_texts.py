@@ -28,20 +28,50 @@ def on_one_line(path: Path) -> str:
 )
 def test_a_security_review_is_required_by_its_triggers(file: Path) -> None:
     text = on_one_line(file)
-    assert not re.search(r"mandatory\W+(?:approval gate\W+)?for all features", text, re.I)
+    assert re.search(r"(?:\*\*Required by a trigger\*\*|[Aa] trigger requires (?:it|the security review)) \(auth, secrets, PII", text)
     assert "however small the change, and always in the `regulated` preset" in text
 
 
-@pytest.mark.parametrize("skill", ["frontend/react/frontend-developer", "backend/java/backend-developer"])
+GATE = r"/arch\b|/jorge\b|/secops\b|/soren\b|/rev\b|architecture (?:approval|review)|approve architecture|security review|code review"
+FOR_EVERYTHING = (
+    r"\ball features\b|every feature (?:needs|requires|must)|all feature implementations|always required(?! in the `regulated`)|"
+    r"\*\*always(?! required in the `regulated`)|\(always|every implementation|no exceptions|[(*]mandatory|mandatory (?:code|security|architecture|approval|for all)|"
+    r"does not need it"
+)
+
+
+def test_no_text_requires_a_gate_with_triggers_from_every_change() -> None:
+    files = [*(ROOT / "claude").rglob("*.md"), ROOT / "docs" / "TEAM_WORKFLOW.md", ROOT / "README.md"]
+    found = [
+        f"{file.relative_to(ROOT)}:{number}: {line.strip()[:120]}"
+        for file in files
+        for number, line in enumerate(read(file).splitlines(), 1)
+        if re.search(GATE, line, re.I) and re.search(FOR_EVERYTHING, line, re.I)
+    ]
+    assert found == []
+
+
+@pytest.mark.parametrize("file", ["claude/workflow/workflow.yaml", "examples/demo/.aidevteam/workflow.yaml"])
+def test_a_step_with_a_gate_runs_when_the_gate_is_required(file: str) -> None:
+    text = read(ROOT / file)
+    comment = " ".join(text[: text.index("\ntracks:")].split("\n\n")[-1].replace("#", " ").split())
+    assert "A step that has a gate runs when that gate is required, by its trigger or by the preset." in comment
+
+
+@pytest.mark.parametrize("skill", ["frontend/react/frontend-developer", "backend/java/backend-developer", "mobile/native/native-mobile-developer"])
 def test_a_developer_hands_over_to_the_reviewer_where_the_track_asks_for_it(skill: str) -> None:
-    assert ("then hand to `/rev` where `CODE_REVIEWED` is required, and review the change yourself on the tracks that end "
-            "there (`floor_min`, `floor`).") in on_one_line(SKILLS / "development" / skill / "SKILL.md")
+    text = on_one_line(SKILLS / "development" / skill / "SKILL.md")
+    assert "green, then review the change yourself, and hand to `/rev` where `CODE_REVIEWED` is required." in text
 
 
 @pytest.mark.parametrize("skill", ["quality/review/reviewer", "quality/testing/e2e-tester"])
 def test_a_role_stops_at_a_required_gate_that_is_not_passed(skill: str) -> None:
     gate_check = on_one_line(SKILLS / skill / "SKILL.md").split("## Gate Check (workflow)")[1].split(" ## ")[0]
     assert "STOP, name the gate and hand to its owner" in gate_check
+
+
+def test_formal_testing_waits_for_the_review_where_a_review_is_required() -> None:
+    assert "where `CODE_REVIEWED` is required, refuse to start formal testing until it is set" in on_one_line(SKILLS / "quality/testing/tester/SKILL.md")
 
 
 def test_a_test_plan_has_a_home_without_a_wiki() -> None:
@@ -97,9 +127,21 @@ def test_a_dockerfile_is_not_shown_as_a_shell_script() -> None:
 
 def test_a_third_party_action_is_pinned_to_a_commit() -> None:
     text = read(SKILLS / "operations/secops/secops-engineer/references/supply-chain-and-scanning.md")
-    actions = [action for action in re.findall(r"uses: (\S+)", text) if not action.startswith(("actions/", "github/"))]
-    assert len(actions) == 7
-    assert [action for action in actions if not re.search(r"@[0-9a-f]{40}$", action)] == []
+    used = [line for line in re.findall(r"uses: (.+)", text) if not line.startswith(("actions/", "github/"))]
+    assert len(used) == 6
+    assert [line for line in used if not re.search(r"@[0-9a-f]{40}  # v\d+\.\d+\.\d+$", line)] == []
+    assert re.search(r"image: semgrep/semgrep@sha256:[0-9a-f]{64}  # \d+\.\d+\.\d+\n", text)
+    rule = " ".join(text.split("### GitHub Actions Security Workflow Template")[1].split("```yaml")[0].split())
+    assert "Pin a third-party action to a commit id and write its release beside it." in rule
+    assert "GHSA-69fq-xp46-6x23" in rule
+    assert "the commit id does not fix the image" in rule
+
+
+def test_the_report_of_a_failed_image_scan_is_uploaded() -> None:
+    text = read(SKILLS / "operations/secops/secops-engineer/references/supply-chain-and-scanning.md")
+    scan, upload = text.split("- name: Scan with Trivy")[1].split("- name: Upload SARIF")
+    assert "limit-severities-for-sarif: true" in scan
+    assert "if: always()" in upload.split("with:")[0]
 
 
 @pytest.mark.parametrize("file", ["claude/workflow/workflow.yaml", "examples/demo/.aidevteam/workflow.yaml"])
