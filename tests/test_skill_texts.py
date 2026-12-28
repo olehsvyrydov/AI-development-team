@@ -184,3 +184,12 @@ def test_the_heading_of_the_backends_names_all_four(file: str) -> None:
 
 def test_the_comparison_table_names_its_first_column() -> None:
     assert "\n| Aspect | One mega-prompt | **AI Dev Team** |\n" in read(ROOT / "README.md")
+
+
+@pytest.mark.parametrize("language", ["java", "rust", "sql", "typescript"])
+def test_a_language_skill_names_its_file_signals_before_the_list_is_cut(language: str) -> None:
+    text = read(SKILLS / "development" / "languages" / language / "SKILL.md")
+    signal = {"java": ".java", "rust": ".rs", "sql": ".sql", "typescript": ".ts"}[language]
+    description = re.search(r'^description: "(.*)"$', text, re.M)
+    assert description
+    assert re.search(rf"(?<!\w){re.escape(signal)}\b", description.group(1)[:80])
