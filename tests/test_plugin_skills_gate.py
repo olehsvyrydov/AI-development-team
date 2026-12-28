@@ -145,13 +145,22 @@ def test_a_command_with_the_name_of_a_skill_has_to_include_its_file(validator, r
 
 @pytest.mark.parametrize("text", ["*Invoke the marketing skill for more.*", "Invoke `marketing` skill", "Invoke the **marketing** skill"])
 def test_a_command_that_invokes_a_skill_that_does_not_exist_fails(validator, report, plugin, text):
-    root = plugin(None, "apex", mkt=text, go="Invoke the **apex** skill.")
+    root = plugin(None, "apex", mkt=text, go="Invoke the **apex** skill.", so="Invoke the skill. Then invoke a skill.")
 
     validator.gate_plugin_skills(report, root=root)
 
     assert len(report.failures) == 1
     assert "claude/commands/mkt.md" in report.failures[0]
     assert "'marketing'" in report.failures[0]
+
+
+def test_a_skill_name_with_a_digit_is_read_in_full(validator, report, plugin):
+    root = plugin(None, "e2e-tester", adam="Invoke the e2e-tester skill.", e2e="Invoke the e2e-automation skill.")
+
+    validator.gate_plugin_skills(report, root=root)
+
+    assert len(report.failures) == 1
+    assert "claude/commands/e2e.md invokes the skill 'e2e-automation'" in report.failures[0]
 
 
 @pytest.mark.parametrize("content", ["{", "[]", None], ids=["not JSON", "a list", "missing"])

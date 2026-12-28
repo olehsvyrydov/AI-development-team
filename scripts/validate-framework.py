@@ -896,7 +896,7 @@ def gate_workflow_phases(report: Report, root: Path = ROOT) -> None:
 # The documentation names a skill by its frontmatter and a session by its folder, so both are one.
 # A command wins over a skill of the same name, so it includes the file of that skill: an include
 # (`@`) needs no permission, and a file to read does.
-INVOKED_SKILL = re.compile(r"\binvoke (?:the )?[`*]*([a-z][a-z-]*)[`*]* skill\b", re.I)
+INVOKED_SKILL = re.compile(r"\binvoke (?:the )?(?!(?:the|a) skill\b)[`*]*([a-z][a-z0-9-]*)[`*]* skill\b", re.I)
 DECLARED_NAME = re.compile(r"\A---\n(?:(?!---).*\n)*?name:[ \t]*(.*?)[ \t]*\n")
 
 
