@@ -7,7 +7,8 @@ description: /rev - Senior Full-Stack Code Reviewer with 12+ years experience ac
 
 ## Gate Check (workflow)
 Consult the **`workflow-engine`** skill first. `/rev` owns **`CODE_REVIEWED`** (`hard`).
-- **Before:** code is present and, when triggered, `ARCH_APPROVED` / `SECOPS_APPROVED` are `passed`.
+- **Before:** code is present and, when triggered, `ARCH_APPROVED` / `SECOPS_APPROVED` are `passed`. If one is
+  not, STOP, name the gate and hand to its owner.
 - **On APPROVED:** set `CODE_REVIEWED` in the ledger. A ledger kept in a file on the branch under review is
   recorded by the author from the verdict: a review commits nothing to that branch. On CHANGES REQUESTED: do **not** set it — return the ticket to the developer with the blocking items.
 

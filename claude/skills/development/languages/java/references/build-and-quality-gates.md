@@ -25,6 +25,7 @@ pitestJunit5Plugin = "1.2.1" # JUnit Platform engines are NOT built into pitest 
 pitestPlugin = "1.15.0"
 testcontainers = "1.21.3"    # Spring Boot's BOM manages this when present
 assertj = "3.27.3"
+postgresql = "42.7.7"
 cyclonedxPlugin = "2.3.0"
 
 [libraries]
@@ -39,7 +40,7 @@ archunit = { module = "com.tngtech.archunit:archunit", version.ref = "archunit" 
 testcontainers-junit = { module = "org.testcontainers:junit-jupiter", version.ref = "testcontainers" }
 testcontainers-postgresql = { module = "org.testcontainers:postgresql", version.ref = "testcontainers" }
 assertj = { module = "org.assertj:assertj-core", version.ref = "assertj" }
-postgresql = { module = "org.postgresql:postgresql", version = "42.7.7" }
+postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
 pitest-junit5 = { module = "org.pitest:pitest-junit5-plugin", version.ref = "pitestJunit5Plugin" }
 
 [plugins]
@@ -104,12 +105,15 @@ at ERROR.
   <maven.compiler.release>25</maven.compiler.release>
   <errorprone.version>2.41.0</errorprone.version><!-- NullAway requires >= 2.36 -->
   <nullaway.version>0.12.10</nullaway.version>
+  <maven-compiler-plugin.version>3.14.0</maven-compiler-plugin.version>
+  <pitest.version>1.19.4</pitest.version>
+  <pitest-junit5-plugin.version>1.2.1</pitest-junit5-plugin.version>
 </properties>
 
 <plugin>
   <groupId>org.apache.maven.plugins</groupId>
   <artifactId>maven-compiler-plugin</artifactId>
-  <version>3.14.0</version>
+  <version>${maven-compiler-plugin.version}</version>
   <configuration>
     <compilerArgs>
       <arg>-Xlint:all</arg>
@@ -238,7 +242,7 @@ pitest {
 <plugin>
   <groupId>org.pitest</groupId>
   <artifactId>pitest-maven</artifactId>
-  <version>1.19.4</version>
+  <version>${pitest.version}</version>
   <configuration>
     <threads>4</threads>
     <mutationThreshold>75</mutationThreshold>
@@ -248,7 +252,7 @@ pitest {
     <dependency>
       <groupId>org.pitest</groupId>
       <artifactId>pitest-junit5-plugin</artifactId>
-      <version>1.2.1</version>
+      <version>${pitest-junit5-plugin.version}</version>
     </dependency>
   </dependencies>
 </plugin>

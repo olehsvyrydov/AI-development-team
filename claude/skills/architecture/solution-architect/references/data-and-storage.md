@@ -1,4 +1,4 @@
-# Architecture — Data & Storage (DB, CDN/Edge, Data Platforms)
+# Architecture — Data & Storage, AI/ML, Cloud, Templates and Checklists
 
 ## Database Architecture
 

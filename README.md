@@ -21,7 +21,7 @@ The framework is a portable agent layer you install once and use across every pr
 
 ### vs. a single "do everything" agent
 
-| | One mega-prompt | **AI Dev Team** |
+| Aspect | One mega-prompt | **AI Dev Team** |
 |---|---|---|
 | Process | hope it remembers | **recorded gates** the agent must name and stop at; commits, pushes and PR creation blocked in Claude Code while a hard pre-implementation gate is unmet |
 | Right-sizing | same weight for a typo and a feature | **proportional** (change-class + presets) |

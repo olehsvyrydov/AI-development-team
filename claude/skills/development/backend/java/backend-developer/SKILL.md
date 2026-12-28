@@ -11,7 +11,7 @@ description: "Backend Developer (/be, alias: James, /james) - Senior Backend Dev
 ## Gate Check (workflow)
 Consult the **`workflow-engine`** skill first — it determines which gates this ticket requires.
 - **Before implementing:** the **hard** gates that apply must be `passed` — `ARCH_APPROVED` / `SECOPS_APPROVED` when their triggers fire, and `APPROVAL_GATE` on the `full` track (or when a preset forces it). If a required hard gate is unmet, STOP and hand to its owner.
-- **On completion (TDD):** tests written and green, then hand to `/rev` for `CODE_REVIEWED`. Record progress in the ticket.
+- **On completion (TDD):** tests written and green, then hand to `/rev` where `CODE_REVIEWED` is required, and review the change yourself on the tracks that end there (`floor_min`, `floor`). Record progress in the ticket.
 
 **Project wiki or `docs/` pages:** load the **`project-docs`** skill before writing one. It says where the page belongs, which template it follows, and what needs the owner's word.
 

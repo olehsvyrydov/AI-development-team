@@ -66,7 +66,7 @@ ledger:
   - mcp: "workflow"                # a stateful workflow MCP, if you provide one (none ships)
   - jira                           # optional; used by the `regulated` preset
 
-# --- 4. Tickets & knowledge base (the Jira/Confluence replacement) ----------
+# --- 4. Backends: tickets, knowledge base, memory, design -------------------
 tickets:
   default: backlog_md              # markdown tickets in the repo (Backlog.md). Fallback: .aidevteam/tickets/*.md
   optional_mcp: [jira]

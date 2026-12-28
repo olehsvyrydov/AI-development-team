@@ -124,7 +124,7 @@ Detailed domain knowledge lives in `references/` — read the relevant file when
 - `references/diagrams.md` — Mermaid, C4, and UML standards & selection.
 - `references/mcp-and-research.md` — MCP-server integration, the custom MCP server proposal template, staying-current sources.
 - `references/architecture-patterns.md` — scaling & legacy modernization, microservices, microfrontends.
-- `references/data-and-storage.md` — database (sharding/replication/pooling/NewSQL), CDN & edge, data-platform architectures.
+- `references/data-and-storage.md` — database (sharding/replication/pooling/NewSQL), CDN & edge, data platforms; also AI/ML and cloud (AWS, GCP) architecture, design principles, templates, anti-patterns, working with developers, and checklists.
 - `references/security-architecture.md` — STRIDE/threat modeling, Zero Trust, authn, API & supply-chain security, privacy by design.
 - `references/event-driven.md` — Saga, CQRS, Event Sourcing, transactional outbox, exactly-once, Kafka patterns.
 - `references/design-for-predictability.md` — contract sheets, state tables, lightweight FMEA, test-case-first planning, blast radius, extension points. Load when setting `ARCH_APPROVED` on standard/full-track work.

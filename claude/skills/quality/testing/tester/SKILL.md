@@ -105,7 +105,8 @@ The full text lives in the **ticket or KB page** (Backlog.md by default, or the 
 
 ### Writing Test Plans (in the KB)
 
-For every feature, /qa creates a **Test Plan** in the KB, beneath the design page of the feature:
+For every feature, /qa creates a **Test Plan** in the KB, beneath the design page of the feature. In files, it is a
+markdown file beside the design, in the shape of `references/templates.md`. With the Confluence overlay, it is a page:
 
 ```
 Tool: createConfluencePage

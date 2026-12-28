@@ -433,9 +433,9 @@ VERIFY-003: ⚠️ [CPn] Description — exact location — how to fix
 
 After completing the audit, save the report:
 ```
-audit-report-YYYY-MM-DD-[checkpoint].md
+audit-report-YYYY-MM-DD-[ticket]-[checkpoint].md
 ```
-Example: `audit-report-2026-03-25-proposal.md`
+Example: `audit-report-2026-03-25-TCK-001-proposal.md`
 
 Place it under the ticket's docs so it's versioned and discoverable — an `approvals/` folder when using sprint folders, or alongside the ticket in the file-based default — not the repo root.
 
