@@ -287,9 +287,31 @@ def test_a_no_to_a_row_never_counts_as_an_approval_of_the_rest(rule: str) -> Non
     assert rule in template.split("- **The approver says no to a row.** ", 1)[1].split(" - **", 1)[0]
 
 
+USER_APPROVES = re.compile(
+    r"(?<!without a card the )\buser (?:approves|must approve|has to approve|signs off)\b"
+    r"|\bapproved by the user\b|\buser's approval\b",
+    re.I,
+)
+
+
+@pytest.mark.parametrize(
+    ("sentence", "is_found"),
+    [
+        ("The user approves the design.", True),
+        ("The design is approved by the user.", True),
+        ("The user must approve every design and every release.", True),
+        ("Wait for the user's approval of the design.", True),
+        ("The user signs off the Feature Vision.", True),
+        ("The approver on the docs card approves the design; without a card the user approves it.", False),
+    ],
+)
+def test_the_search_for_a_user_who_approves_knows_its_wordings(sentence: str, is_found: bool) -> None:
+    assert bool(USER_APPROVES.search(sentence)) is is_found
+
+
 def test_no_file_lets_the_user_approve_where_a_docs_card_names_somebody() -> None:
     files = sorted((ROOT / "claude").rglob("*.md"))
-    assert [str(file) for file in files if re.search(r"\buser approves\b", on_one_line(file), re.I)] == []
+    assert [str(file) for file in files if USER_APPROVES.search(on_one_line(file))] == []
 
 
 def test_every_ask_of_the_scenarios_leads_to_the_rule_for_a_no() -> None:
