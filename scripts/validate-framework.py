@@ -618,7 +618,6 @@ def commit_message_body(text: str, comment_prefixes: list[str], source: str | No
     scissors_at = next((i for i, line in enumerate(lines) if line.startswith(scissors_lines)), None)
     editor_ran = (
         scissors_at is not None
-        or source is None
         or source in EDITOR_TEMPLATE_MESSAGE_SOURCES
     )
     body = lines if scissors_at is None else lines[:scissors_at]

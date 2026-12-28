@@ -71,7 +71,7 @@ Before implementing ANY UI feature:
 | Agent | When |
 |-------|------|
 | /ui | Design specs, visual QA (ALWAYS before UI features) |
-| /arch | Architecture decisions (ALWAYS before implementation) |
+| /arch | Architecture decisions (before implementation, when `ARCH_APPROVED` is required) |
 | /sm | Sprint status, blockers, AC clarification |
 | /po | Requirements ambiguity |
 | /rev | Code quality review |

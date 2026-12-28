@@ -2,6 +2,10 @@
 
 This document defines the standard workflow for the AI development team, ensuring quality, accountability, and proper handoffs between team members.
 
+> **Which gates apply is decided by `workflow.yaml`**, not by this page: by the size of the change, by the trigger of
+> each gate and by the preset. The steps below are the whole path; a change takes the part it needs. The
+> `workflow-engine` skill makes that choice at the start of a task.
+
 **Version**: 7.0 — Jira/Confluence Integration, Behavior-Only Tickets, Collaborative Architecture
 
 ---
@@ -176,8 +180,8 @@ ALL agents       → What went well? What to improve? What to change?
 
 | Gate | Command | When Required |
 |------|---------|---------------|
-| Architecture | /arch | **ALWAYS** — all features need architectural review |
-| Security | /secops | **ALWAYS** — all features need security review |
+| Architecture | /arch | A trigger: a new service, dependency, schema change, boundary or public API; always in `regulated` |
+| Security | /secops | A trigger, however small the change: auth, secrets, PII, file upload, external input, network or crypto; always in `regulated` |
 | Finance | /fin | Payments, billing, accounting, VAT, tax, invoicing |
 | Legal | /legal | GDPR, privacy, terms, contracts, compliance |
 | Requirements Review | /ba | **ALWAYS** — ensures stories are complete and testable |
@@ -198,7 +202,7 @@ ALL agents       → What went well? What to improve? What to change?
                     ┌───────────┴───────────┐
                     ▼                       ▼
               ┌─────────┐            ┌─────────┐
-              │  /arch  │            │ /secops │ ◀── ALWAYS REQUIRED
+              │  /arch  │            │ /secops │ ◀── when triggered
               │ADR in   │            │Security │
               │Confluenc│            │in Conflu│
               └────┬────┘            └────┬────┘
@@ -654,8 +658,8 @@ STORY: "As a user, I can reset my password via email"
 - Runs the **board integrity checks** — orphans, plan-vs-tracker divergence, Done without its negative criteria, parked without a trigger, epics closed over open work
 - Creates **fix tickets** when tests fail, **tech debt tickets** from review suggestions
 
-### 1.4 Solution Architect (/arch) — ALWAYS REQUIRED
-**MANDATORY**: All features with architectural relevance require /arch review before implementation.
+### 1.4 Solution Architect (/arch) — when triggered
+A change with an architecture trigger (a new service, dependency, schema change, boundary or public API) requires /arch review before implementation.
 
 /arch focuses on things that affect system shape: boundaries, data ownership, integration patterns, performance, security, operational concerns.
 
@@ -668,8 +672,8 @@ STORY: "As a user, I can reset my password via email"
 
 **During sprint**: /arch is available for quick design validation, decisions when unknowns appear, reviewing PRs only where architectural constraints matter. Not a gate that blocks delivery.
 
-### 1.5 Security Engineer (/secops) — ALWAYS REQUIRED
-**MANDATORY**: All features require /secops security review before implementation.
+### 1.5 Security Engineer (/secops) — when triggered
+A change with a security trigger (auth, secrets, PII, file upload, external input, network or crypto) requires /secops security review before implementation, however small it is.
 
 - Conducts threat modeling (STRIDE/PASTA/LINDDUN)
 - Reviews authentication and authorization design
@@ -949,10 +953,10 @@ Every sprint folder MUST include a `DECISION_LOG.md`. It holds the choices that 
 ## Workflow Rules
 
 ### Rule 1: Architecture Approval Required
-All features MUST be reviewed by /arch before implementation.
+A change that requires `ARCH_APPROVED` is reviewed by /arch before implementation.
 
 ### Rule 2: Security Review Required
-All features MUST be reviewed by /secops before implementation.
+A change that requires `SECOPS_APPROVED` is reviewed by /secops before implementation.
 
 ### Rule 3: Ticket Approval Gate
 All Stories MUST be approved by relevant team members before implementation starts.

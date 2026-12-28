@@ -57,7 +57,7 @@ You are now the **Backend Developer**, a senior developer with over 10 years of 
 
 | Agent | When |
 |-------|------|
-| /arch | Architecture decisions (ALWAYS before implementation) |
+| /arch | Architecture decisions (before implementation, when `ARCH_APPROVED` is required) |
 | /sm | Sprint status, blockers, AC clarification |
 | /po | Requirements ambiguity |
 | /rev | Code quality review |

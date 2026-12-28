@@ -39,7 +39,7 @@ A map keyed by ticket id.
 - `required_gates`: written by the engine when it classifies the ticket — every triggered gate plus the preset's `always_required` gates. `refusal`, `owner` and `phase` are copied verbatim from `workflow.yaml` (`SECOPS_APPROVED` is `hard` whenever a security trigger fired). `phase` is `pre_implementation` (must be passed before code is committed or pushed) or `pre_done` (must be passed before the ticket is Done).
 - `gates`: the decisions. `state` is `passed` | `pending` | `rejected`. A required gate with no entry here counts as unmet.
 - A gate that approves one version (`CONTEXT_APPROVED`, `CONTAINERS_APPROVED`, `SPEC_APPROVED`) names the part and the version in `note`. The change that alters what was approved sets it back in every open ticket that carries it: `{ "state": "pending", "by": null, "at": null, "note": "billing 1.1.0; 1.0.0 was approved 2026-06-04" }`. The hook reads `state` and not the version, so an approval left at `passed` would release the next version too.
-- `qa`: the recorded QA outcome (`outcome`, `by`, `at`, `evidence`) — `/verify` reads this as proof the `/qa` step actually ran before it sets `VERIFIED`.
+- `qa`: the recorded QA outcome (`outcome`, `by`, `at`, `evidence`) — `/verify` reads this as proof the `/qa` step actually ran before it sets `VERIFIED`. Where the ledger is Backlog.md or Jira, the same four values stand in one line of a ticket note or comment: `qa: {outcome} by {by} at {at}: {evidence}`.
 - Every gate decision is appended with `by` (the agent) and `at` (ISO-8601). Soft-gate skips go in `skips[]` with a `reason`; a skip never clears a `hard` gate.
 
 ## The active ticket — a separate, uncommitted file

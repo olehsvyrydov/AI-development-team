@@ -49,7 +49,7 @@ When invoked, follow this structured approach:
 
 ## Security Approval Gate
 
-Soren's security review is a **MANDATORY approval gate** for ALL features, alongside /arch architecture review. Security review output is saved to `approvals/soren-security.md` in the sprint folder.
+Soren's security review is a hard approval gate (`SECOPS_APPROVED`). A trigger requires it (auth, secrets, PII, file upload, external input, network, crypto), however small the change, and always in the `regulated` preset. The link and the verdict are saved to `approvals/secops-security.md` in the sprint folder.
 
 ---
 

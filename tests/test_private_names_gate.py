@@ -706,7 +706,8 @@ def test_commit_message_naming_a_private_name_fails_without_printing_it(
     assert NAME not in output_of(result)
 
 
-def test_commit_message_comment_lines_are_not_checked(scratch_repo, pattern_file):
+def test_comment_lines_of_an_editor_message_are_not_checked(scratch_repo, pattern_file):
+    record_message_source(scratch_repo.path, "")
     message = write_message(
         scratch_repo, f"Fix the parser\n\n# On branch {NAME}\n#\tmodified:   {NAME}.md\n"
     )
@@ -771,6 +772,7 @@ def test_commit_message_reads_the_auto_comment_character_from_the_editor_templat
     scratch_repo, pattern_file
 ):
     scratch_repo.git("config", "core.commentChar", "auto")
+    record_message_source(scratch_repo.path, "")
     message = write_message(
         scratch_repo,
         f"Fix\n\n# Please enter the commit message for your changes.\n# On branch {NAME}\n",
@@ -1017,11 +1019,21 @@ def test_a_stale_record_does_not_change_how_the_next_message_is_read(scratch_rep
     record_message_source(scratch_repo.path, "message")
     message = write_message(scratch_repo, "Fix\n")
     run_message_check(scratch_repo, message, pattern_file(NAME + "\n"))
+    record_message_source(scratch_repo.path, "")
     editor_message = write_message(scratch_repo, f"Fix\n\n# On branch {NAME}\n")
 
     result = run_message_check(scratch_repo, editor_message, pattern_file(NAME + "\n"))
 
     assert result.returncode == 0, result.stderr
+
+
+def test_a_message_of_unknown_source_is_checked_in_every_line(scratch_repo, pattern_file):
+    message = write_message(scratch_repo, f"Fix\n\n# {NAME} stays in the message with -m\n")
+
+    result = run_message_check(scratch_repo, message, pattern_file(NAME + "\n"))
+
+    assert result.returncode == 1
+    assert NAME not in output_of(result)
 
 
 def test_auto_comment_character_is_taken_from_the_scissors_line(scratch_repo, pattern_file):

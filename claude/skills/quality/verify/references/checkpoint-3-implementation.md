@@ -130,7 +130,7 @@ For EACH criterion in §3 (Done Criteria):
 grep -rn "@PreAuthorize\|@Secured\|@RolesAllowed\|auth.*middleware\|:auth" src/
 
 # 2. Hardcoded secrets (MUST find 0 results)
-grep -rni "password\s*=\|secret\s*=\|api.key\s*=\|api_key\s*=\|token\s*=" src/ \
+grep -rniE "(password|secret|api.key|api_key|token)[[:space:]]*=" src/ \
   --include="*.java" --include="*.el" --include="*.ts" --include="*.py" \
   | grep -v test | grep -v ".class" | grep -v "node_modules"
 

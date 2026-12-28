@@ -21,7 +21,7 @@ The framework is a portable agent layer you install once and use across every pr
 
 ### vs. a single "do everything" agent
 
-| | One mega-prompt | **AI Dev Team** |
+| Aspect | One mega-prompt | **AI Dev Team** |
 |---|---|---|
 | Process | hope it remembers | **recorded gates** the agent must name and stop at; commits, pushes and PR creation blocked in Claude Code while a hard pre-implementation gate is unmet |
 | Right-sizing | same weight for a typo and a feature | **proportional** (change-class + presets) |
@@ -185,7 +185,9 @@ so the always-on contract ships as the `ai-dev-team` skill instead.
 
 **Via `install.sh`**, content is copied (or symlinked with `--link`) into the target scope. Only
 `skills/`, `commands/`, `templates/` and `workflow/` are deployed (not `hooks/`, so the commit
-gate is not installed); the instructions file is generated at the destination:
+gate is not installed); the instructions file is generated at the destination. The installer records what it
+wrote (`.claude/.ai-dev-team-written`): updating and uninstalling touch only those files. Files of your own stay,
+and a file you changed is copied (`*.bak-<date>`) before it is replaced or removed:
 
 ```
 ~/.claude/

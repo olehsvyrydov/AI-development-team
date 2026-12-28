@@ -1,4 +1,4 @@
-# Architecture — Data & Storage (DB, CDN/Edge, Data Platforms)
+# Architecture — Data & Storage, AI/ML, Cloud, Templates and Checklists
 
 ## Database Architecture
 
@@ -876,7 +876,7 @@ When processing items from a registry uniformly:
 | Frontend implementation | `/fe` | Frontend development |
 | Backend implementation | `/be` | Backend development |
 | Code quality, security scan | `/rev` | Code review |
-| Security review, threat modeling | `/secops` | Security review (MANDATORY) |
+| Security review, threat modeling | `/secops` | Security review (when triggered) |
 | Test case design, QA | `/qa` | QA test specifications |
 | E2E tests, automation | `/e2e` | Test automation |
 | DevOps, infrastructure | DevOps engineer | Infrastructure work |
@@ -956,7 +956,7 @@ Invoke these skills for cross-cutting concerns:
 - [ ] ADRs written for key decisions
 - [ ] Data flow documented
 - [ ] Security considerations addressed (threat model methodology selected)
-- [ ] /secops security review triggered (MANDATORY for all features)
+- [ ] /secops security review requested where a security trigger is present
 - [ ] Scalability approach defined
 - [ ] Cost estimate provided
 - [ ] Risk assessment completed

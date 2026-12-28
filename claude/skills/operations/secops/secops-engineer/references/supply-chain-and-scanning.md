@@ -60,13 +60,15 @@ slsa-verifier verify-artifact myapp.jar \
 
 ### Container Image Supply Chain
 
-```bash
+```dockerfile
 # Use distroless base images (no shell, no package manager)
 FROM gcr.io/distroless/java21-debian12:nonroot
 
 # Pin images by digest (not tag)
 FROM eclipse-temurin:21-jre-jammy@sha256:abc123...
+```
 
+```bash
 # Sign images with cosign
 cosign sign --key cosign.key myregistry.com/myapp:v1.0.0
 
@@ -120,14 +122,14 @@ regex = '''(?i)api[_-]?key\s*[:=]\s*['"][a-zA-Z0-9]{32,}['"]'''
 pip install semgrep
 
 # Run with OWASP rules
-semgrep scan --config p/owasp-top-ten --config p/java-security-audit --config p/typescript
+semgrep scan --config p/owasp-top-ten --config p/java --config p/typescript
 
 # Run with custom rules
 semgrep scan --config .semgrep/ --sarif -o semgrep-results.sarif
 
 # Key rulesets
 # p/owasp-top-ten — OWASP Top 10 rules
-# p/java-security-audit — Java-specific security
+# p/java — Java rules
 # p/typescript — TypeScript security
 # p/secrets — Secrets detection
 # p/supply-chain — Supply chain rules
@@ -182,6 +184,12 @@ docker run -t ghcr.io/zaproxy/zaproxy:stable zap-full-scan.py \
 
 ### GitHub Actions Security Workflow Template
 
+Pin a third-party action to a commit id and write its release beside it. A tag can be moved: in March 2026 nearly
+every `aquasecurity/trivy-action` tag was pointed at malware that steals credentials
+([GHSA-69fq-xp46-6x23](https://github.com/advisories/GHSA-69fq-xp46-6x23)). Where the action starts a container,
+the commit id does not fix the image: see which one it names. Before you copy the template, look up the current
+releases and their advisories.
+
 ```yaml
 name: Security Scanning Pipeline
 on:
@@ -204,22 +212,23 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@v2
+      - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7  # v2.3.9
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   sast:
     name: Static Analysis (SAST)
     runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep@sha256:7addb2e70ff1a67e571b3b5ace219c6148b3cb0ba533008a6e1cf5d6ef164402  # 1.190.0
     steps:
       - uses: actions/checkout@v4
-      - uses: returntocorp/semgrep-action@v1
-        with:
-          config: >-
-            p/owasp-top-ten
-            p/java-security-audit
-            p/typescript
-            p/secrets
+      - run: >-
+          semgrep scan --error
+          --config p/owasp-top-ten
+          --config p/java
+          --config p/typescript
+          --config p/secrets
 
   sca:
     name: Dependency Scanning (SCA)
@@ -227,7 +236,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: OSV-Scanner
-        uses: google/osv-scanner-action@v1
+        uses: google/osv-scanner-action/osv-scanner-action@b063649de1d90608953d3544d68935524358a428  # v2.8.1
         with:
           scan-args: |-
             --lockfile=pom.xml
@@ -242,20 +251,22 @@ jobs:
       - name: Build image
         run: docker build -t myapp:${{ github.sha }} .
       - name: Generate SBOM
-        uses: anchore/sbom-action@v0
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56  # v0.24.4
         with:
           image: myapp:${{ github.sha }}
           format: cyclonedx-json
           output-file: sbom.cdx.json
       - name: Scan with Trivy
-        uses: aquasecurity/trivy-action@0.28.0  # pin to a release tag or, better, a commit SHA; bump deliberately
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
         with:
           image-ref: myapp:${{ github.sha }}
           severity: HIGH,CRITICAL
           exit-code: 1
           format: sarif
+          limit-severities-for-sarif: true
           output: trivy-results.sarif
       - name: Upload SARIF
+        if: always()  # a scan that finds something fails, and its report is wanted then
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: trivy-results.sarif
@@ -266,7 +277,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Checkov
-        uses: bridgecrewio/checkov-action@v12  # pin to a release tag or, better, a commit SHA; bump deliberately
+        uses: bridgecrewio/checkov-action@094c149ca280ac4d3a19155f44f6bcd46ee14724  # v12.3154.0
         with:
           directory: .
           framework: terraform,kubernetes,dockerfile
@@ -279,7 +290,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     steps:
       - name: ZAP Baseline Scan
-        uses: zaproxy/action-baseline@v0.13.0
+        uses: zaproxy/action-baseline@0619037bb784a56e2e06b104f0ebe157e076f075  # v0.13.0
         with:
           target: https://staging.yourdomain.com
           rules_file_name: .zap/rules.tsv

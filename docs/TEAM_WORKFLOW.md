@@ -2,6 +2,10 @@
 
 This document defines the standard workflow for the AI development team, ensuring quality, accountability, and proper handoffs between team members.
 
+> **Which gates apply is decided by `workflow.yaml`**, not by this page: by the size of the change, by the trigger of
+> each gate and by the preset. The steps below are the whole path; a change takes the part it needs. The
+> `workflow-engine` skill makes that choice at the start of a task.
+
 ## Team Roles Overview
 
 | Agent | Name | Role | Responsibility |
@@ -39,7 +43,7 @@ Vision   AC    Arch.    Finance   Legal    Design     TDD Dev              Revie
 
 | Gate | Agent | When Required |
 |------|-------|---------------|
-| Architecture | /jorge | **ALWAYS** - all features need architectural approval |
+| Architecture | /jorge | A trigger: a new service, dependency, schema change, boundary or public API; always in `regulated` |
 | Finance | /inga | Features involving: payments, billing, accounting, VAT, tax, invoicing |
 | Legal | /alex | Features involving: GDPR, privacy, terms, contracts, compliance |
 | UI Design | /aura | Features with frontend/UI changes only |
@@ -50,7 +54,7 @@ Vision   AC    Arch.    Finance   Legal    Design     TDD Dev              Revie
 └─────────────────────────────────────────────────────────────────────────────┘
 
    ┌─────────┐      ┌─────────┐      ┌─────────┐
-   │  /max   │─────▶│ /luda   │─────▶│ /jorge  │ ◀── ALWAYS REQUIRED
+   │  /max   │─────▶│ /luda   │─────▶│ /jorge  │ ◀── when triggered
    │ Vision  │      │Sprint AC│      │Arch.Appr│
    └─────────┘      └─────────┘      └────┬────┘
                                           │
@@ -175,8 +179,8 @@ Users can log in using email and password to access their account.
 - Security: Account lockout
 ```
 
-### 1.3 Solution Architect (/jorge) - ALWAYS REQUIRED
-**MANDATORY**: All features require /jorge approval before implementation.
+### 1.3 Solution Architect (/jorge) - when triggered
+A change with an architecture trigger (a new service, dependency, schema change, boundary or public API) requires /jorge approval before implementation.
 
 - Reviews architectural impact
 - Validates patterns and design decisions
@@ -525,7 +529,7 @@ After /adam implements tests:
 ## Workflow Rules
 
 ### Rule 1: Architecture Approval Required
-All features MUST be approved by /jorge before implementation begins.
+A change that requires `ARCH_APPROVED` is approved by /jorge before implementation begins.
 
 ### Rule 2: No Feature Without Acceptance Criteria
 Features cannot proceed to QA without documented acceptance criteria from /luda.
@@ -555,15 +559,15 @@ Every phase produces a report/status update that triggers the next phase.
 |------|-------|------|
 | Write user stories | /max + /luda | Always |
 | Write acceptance criteria | /luda | Always |
-| Approve architecture | /jorge | **Always** |
+| Approve architecture | /jorge | When `ARCH_APPROVED` is required |
 | Approve finance features | /inga | If `[finance]` tag |
 | Approve legal features | /alex | If `[legal]` tag |
 | Design UI | /aura | If `[frontend]` tag |
 | Write unit tests | /finn or /james | Always (TDD) |
 | Write integration tests | /finn or /james | Always (TDD) |
 | Implement feature | /finn or /james | Always |
-| Review code quality | /rev | Always |
-| Review security | /rev | Always |
+| Review code quality | /rev | When `CODE_REVIEWED` is required |
+| Review security | /rev | In every code review |
 | Verify UI implementation | /aura | If `[frontend]` tag |
 | Black-box testing | /rob | Always |
 | E2E tests | /adam | Always |

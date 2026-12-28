@@ -25,6 +25,7 @@ change_classes:
   standard:    { desc: "a feature/story; new logic spanning files",                   track: standard }
   significant: { desc: "new service/dependency/schema/boundary, or security-sensitive", track: full }
 
+# A step that has a gate runs when that gate is required, by its trigger or by the preset.
 tracks:
   floor_min: [implement, self_review]
   floor:     [state_behavior, write_test, implement, self_review]
@@ -66,7 +67,7 @@ ledger:
   - mcp: "workflow"                # a stateful workflow MCP, if you provide one (none ships)
   - jira                           # optional; used by the `regulated` preset
 
-# --- 4. Tickets & knowledge base (the Jira/Confluence replacement) ----------
+# --- 4. Backends: tickets, knowledge base, memory, design -------------------
 tickets:
   default: backlog_md              # markdown tickets in the repo (Backlog.md). Fallback: .aidevteam/tickets/*.md
   optional_mcp: [jira]

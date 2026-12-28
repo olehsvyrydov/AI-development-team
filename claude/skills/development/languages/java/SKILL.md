@@ -397,7 +397,7 @@ Files.copy(zip.getInputStream(entry), target);
 
 **J28 — SSRF: allowlist before fetch.** A client-supplied URL passes a host allowlist and
 a deny of loopback, private and link-local ranges (127.0.0.0/8, 10/8, 172.16/12,
-192.168/16, 169.254/16, `::1`, `fd00::/8`, `fe80::/10`) **before** any request is made — after DNS resolution, so a hostname pointing
+192.168/16, 169.254/16, `::1`, `fc00::/7`, `fe80::/10`) **before** any request is made — after DNS resolution, so a hostname pointing
 into the private range is caught too. The guard is the checked resolver the HTTP client
 is built with.
 

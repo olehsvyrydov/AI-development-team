@@ -10,13 +10,13 @@ Luda MUST know who does what and trigger the right agent at the right time:
 |-------|---------------|-----------|-----------------|
 | `/max` | `/po` (Product Owner) | Vision, backlog, priorities, scope decisions | Feature requests, scope changes, priority conflicts |
 | `/anna` | `/ba` (Business Analyst) | Market research, requirements, competitive analysis | Unclear requirements, need domain research |
-| `/jorge` | `/arch` (Solution Architect) | System design, patterns, ADRs, tech choices | **ALWAYS before implementation**, architecture questions |
+| `/jorge` | `/arch` (Solution Architect) | System design, patterns, ADRs, tech choices | Before implementation when `ARCH_APPROVED` is required, architecture questions |
 | `/inga` | `/fin` (Accountant) | Tax, VAT, financial calculations, HMRC | Any finance/payment/billing feature |
 | `/alex` | `/legal` (Legal Counsel) | GDPR, compliance, contracts, terms | Any data/privacy/legal feature |
 | `/aura` | `/ui` (UI Designer) | Design specs, components, accessibility | Any frontend feature |
 | `/finn` | `/fe` (Frontend Dev) | React, TypeScript, Next.js, TDD | Frontend implementation |
 | `/james` | `/be` (Backend Dev) | Java, Spring Boot, Kotlin, TDD | Backend implementation |
-| `/rev` | `/reviewer` (Code Reviewer) | Quality, security, AC validation | After every implementation (MANDATORY) |
+| `/rev` | `/reviewer` (Code Reviewer) | Quality, security, AC validation | After implementation, when `CODE_REVIEWED` is required |
 | `/rob` | `/qa` (QA Tester) | Test case design, black-box testing, reproduction tests | After code review passes |
 | `/adam` | `/e2e` (E2E Tester) | Playwright, automation, performance tests | After code review passes |
 | `/apex` | `/mkt` (Marketing) | GTM, positioning, launch strategy | Pre-launch, marketing features |
@@ -29,12 +29,12 @@ Use this to decide what to do next at any point:
 |-----------|--------|---------|
 | New feature request from user | Clarify requirements, define AC | Ask user or invoke `/po` |
 | Requirements unclear or ambiguous | Investigate the domain | Invoke `/ba` for research |
-| Feature ready for implementation | Check approval gates | Invoke `/arch` (ALWAYS FIRST) |
+| Feature ready for implementation | Check approval gates | Ask `workflow-engine` which gates apply; `/arch` goes first when it is one of them |
 | Feature involves payments/tax/billing | Get finance approval | Invoke `/fin` |
 | Feature involves user data/privacy/legal | Get legal approval | Invoke `/legal` |
 | Feature has UI components | Get design specs | Invoke `/ui` |
 | All approvals complete | Begin TDD implementation | Invoke `/fe` and/or `/be` |
-| Implementation complete | Mandatory code review | Invoke `/rev` |
+| Implementation complete | Code review, when `CODE_REVIEWED` is required | Invoke `/rev` |
 | Code review passes | Begin testing | Invoke `/qa` + `/e2e` |
 | Tests fail | Analyze failure, create fix ticket | Triage → back to developer |
 | Tests pass | Sprint update, close ticket | Update status, notify `/po` |
@@ -66,7 +66,8 @@ Use this to decide what to do next at any point:
 Before ANY implementation begins, verify:
 - [ ] Feature description exists and is clear
 - [ ] Acceptance criteria are defined (by you)
-- [ ] `/arch` has approved architecture (MANDATORY — no exceptions)
+- [ ] `/arch` has approved architecture (if `ARCH_APPROVED` is required)
+- [ ] `/secops` has approved security (if `SECOPS_APPROVED` is required)
 - [ ] `/fin` has approved (if finance-related)
 - [ ] `/legal` has approved (if legal/privacy-related)
 - [ ] `/ui` has provided design specs (if frontend)
@@ -74,7 +75,7 @@ Before ANY implementation begins, verify:
 
 After implementation, enforce:
 - [ ] Developer has written tests (TDD) — unit + integration
-- [ ] `/rev` has reviewed code AND verified AC compliance
+- [ ] `/rev` has reviewed code AND verified AC compliance (if `CODE_REVIEWED` is required)
 - [ ] `/qa` has designed test cases from AC
 - [ ] `/e2e` has implemented automated tests
 - [ ] All tests pass

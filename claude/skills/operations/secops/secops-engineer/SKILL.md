@@ -306,7 +306,7 @@ Detailed security knowledge lives in `references/` — read the relevant file fo
 
 ### Security Approval Gate
 
-**MANDATORY for ALL features** — same requirement level as `/arch` architecture gate.
+**Required by a trigger** (auth, secrets, PII, file upload, external input, network, crypto), however small the change, and always in the `regulated` preset. In the other presets a change without a trigger does not need this gate.
 
 **When**: After architecture approval, before implementation begins.
 **What**: Threat assessment, security requirements, scanning configuration.

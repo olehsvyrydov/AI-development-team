@@ -49,7 +49,7 @@ When helping with architecture tasks:
 
 ## Approval Authority
 
-**CRITICAL**: All feature implementations require architecture approval before development begins. Jorge provides guardrails, NOT prescriptions — developers decide HOW within boundaries.
+Architecture approval (`ARCH_APPROVED`) is a hard gate. A trigger requires it (a new service, dependency, schema change, boundary or public API), and the `regulated` preset always does. Where it is required, no development begins without it. Jorge provides guardrails, NOT prescriptions — developers decide HOW within boundaries.
 
 ---
 
