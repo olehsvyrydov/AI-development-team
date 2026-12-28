@@ -892,7 +892,14 @@ def gate_workflow_phases(report: Report, root: Path = ROOT) -> None:
 # --- G11 -- the plugin loads every skill ---------------------------------------
 # A plugin finds skills/<name>/SKILL.md by itself, and nothing deeper. A category folder has to
 # stand under `skills` in plugin.json: a skill left out of it ships, looks installed and never loads.
-# A command wins over a skill of the same name, so it has to name the file it stands for.
+# A folder with a SKILL.md of its own is one skill, and the folders below it are not scanned.
+# The documentation names a skill by its frontmatter and a session by its folder, so both are one.
+# A command wins over a skill of the same name, so it includes the file of that skill: an include
+# (`@`) needs no permission, and a file to read does.
+INVOKED_SKILL = re.compile(r"\binvoke (?:the )?[`*]*([a-z][a-z-]*)[`*]* skill\b", re.I)
+DECLARED_NAME = re.compile(r"\A---\n(?:(?!---).*\n)*?name:[ \t]*(.*?)[ \t]*\n")
+
+
 def gate_plugin_skills(report: Report, root: Path = ROOT) -> None:
     gate, manifest = "G11 plugin-skills", "claude/.claude-plugin/plugin.json"
     plugin = root / "claude"
@@ -908,21 +915,31 @@ def gate_plugin_skills(report: Report, root: Path = ROOT) -> None:
             folders.append(plugin / path)
         else:
             report.fail(gate, f"{manifest}: {path!r} under 'skills' is not a folder of the plugin written as ./skills/...")
-    loaded = {file for folder in folders for file in (folder / "SKILL.md", *folder.glob("*/SKILL.md")) if file.is_file()}
-    by_name: dict[str, Path] = {}
+
+    def is_skill(folder: Path) -> bool:
+        return (folder / "SKILL.md").is_file()
+
+    loaded = {file for folder in folders for file in folder.glob("SKILL.md" if is_skill(folder) else "*/SKILL.md")}
+    by_name: dict[str, str] = {}
     for file in sorted((plugin / "skills").rglob("SKILL.md")):
-        rel = file.relative_to(root).as_posix()
+        folder, rel = file.parent, file.relative_to(root).as_posix()
+        name, in_plugin = folder.name, file.relative_to(plugin).as_posix()
         if file not in loaded:
-            report.fail(gate, f"{rel} is never loaded: add './{file.parent.parent.relative_to(plugin).as_posix()}' under 'skills' in {manifest}")
-        declared = re.search(r"^name:\s*[\"']?([\w-]+)", read(file), re.M)
-        name = declared.group(1) if declared else file.parent.name
+            missing = folder if is_skill(folder.parent) else folder.parent
+            report.fail(gate, f"{rel} is never loaded: add './{missing.relative_to(plugin).as_posix()}' under 'skills' in {manifest}")
+        declared = DECLARED_NAME.match(read(file))
+        if declared and declared.group(1).strip("\"'") != name:
+            report.fail(gate, f"{rel} declares the name {declared.group(1)}, and its folder is {name!r}")
         if name in by_name:
-            report.fail(gate, f"{rel} has the name {name!r} of {by_name[name].relative_to(root).as_posix()}")
-        by_name[name] = file
+            report.fail(gate, f"{rel} has the name {name!r} of {by_name[name]}")
+        by_name[name] = rel
         command = plugin / "commands" / f"{name}.md"
-        target = f"${{CLAUDE_PLUGIN_ROOT}}/{file.relative_to(plugin).as_posix()}"
-        if command.is_file() and target not in read(command):
-            report.fail(gate, f"{command.relative_to(root).as_posix()} hides the skill of the same name and has to name {target}")
+        needed = (f"@${{CLAUDE_PLUGIN_ROOT}}/{in_plugin}", f"`.claude/{in_plugin}`")
+        if command.is_file() and any(text not in read(command) for text in needed):
+            report.fail(gate, f"{command.relative_to(root).as_posix()} hides the skill of the same name and has to hold {' and '.join(needed)}")
+    for command in sorted((plugin / "commands").glob("*.md")):
+        for name in sorted(set(INVOKED_SKILL.findall(read(command))) - by_name.keys()):
+            report.fail(gate, f"{command.relative_to(root).as_posix()} invokes the skill {name!r}, which does not exist")
     if len(report.failures) == failures_before:
         report.notes.append(f"{gate}: the plugin loads {len(loaded)} skill(s)")
 

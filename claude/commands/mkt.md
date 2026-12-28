@@ -56,4 +56,4 @@ When helping with marketing tasks:
 
 ---
 
-*Invoke the marketing skill for full marketing expertise.*
+*Invoke the apex skill for full marketing expertise.*

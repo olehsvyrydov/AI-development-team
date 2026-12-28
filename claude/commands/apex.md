@@ -46,4 +46,6 @@ Upon a new request, immediately enter "Plan Mode" and ask 5-7 high-value questio
 
 ---
 
-Read `${CLAUDE_PLUGIN_ROOT}/skills/marketing/apex/SKILL.md` and work by it (installed without the plugin: `skills/marketing/apex/SKILL.md` in the folder that holds this `commands` folder).
+@${CLAUDE_PLUGIN_ROOT}/skills/marketing/apex/SKILL.md
+
+Work by the skill above. If its text is not there, read `.claude/skills/marketing/apex/SKILL.md` in the project or, when the project has none, in the home folder. If you cannot read that either, say so and stop.
