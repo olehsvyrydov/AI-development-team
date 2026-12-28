@@ -46,4 +46,4 @@ Upon a new request, immediately enter "Plan Mode" and ask 5-7 high-value questio
 
 ---
 
-*Invoke the apex skill for full marketing strategy expertise.*
+Read `${CLAUDE_PLUGIN_ROOT}/skills/marketing/apex/SKILL.md` and work by it (installed without the plugin: `skills/marketing/apex/SKILL.md` in the folder that holds this `commands` folder).

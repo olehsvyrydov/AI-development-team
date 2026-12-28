@@ -889,7 +889,45 @@ def gate_workflow_phases(report: Report, root: Path = ROOT) -> None:
         report.notes.append(f"G10 phases: {checked} gate(s) declare a valid phase")
 
 
-STANDALONE_GATES = (gate_frontmatter, gate_manifests, gate_hooks, gate_workflow_phases)
+# --- G11 -- the plugin loads every skill ---------------------------------------
+# A plugin finds skills/<name>/SKILL.md by itself, and nothing deeper. A category folder has to
+# stand under `skills` in plugin.json: a skill left out of it ships, looks installed and never loads.
+# A command wins over a skill of the same name, so it has to name the file it stands for.
+def gate_plugin_skills(report: Report, root: Path = ROOT) -> None:
+    gate, manifest = "G11 plugin-skills", "claude/.claude-plugin/plugin.json"
+    plugin = root / "claude"
+    try:
+        named = json.loads(read(root / manifest)).get("skills", [])
+    except (OSError, ValueError, AttributeError) as exc:
+        report.fail(gate, f"{manifest}: cannot read it -- {type(exc).__name__}")
+        return
+    failures_before = len(report.failures)
+    folders = [plugin / "skills"]
+    for path in named if isinstance(named, list) else [named]:
+        if isinstance(path, str) and path.startswith("./") and ".." not in path and (plugin / path).is_dir():
+            folders.append(plugin / path)
+        else:
+            report.fail(gate, f"{manifest}: {path!r} under 'skills' is not a folder of the plugin written as ./skills/...")
+    loaded = {file for folder in folders for file in (folder / "SKILL.md", *folder.glob("*/SKILL.md")) if file.is_file()}
+    by_name: dict[str, Path] = {}
+    for file in sorted((plugin / "skills").rglob("SKILL.md")):
+        rel = file.relative_to(root).as_posix()
+        if file not in loaded:
+            report.fail(gate, f"{rel} is never loaded: add './{file.parent.parent.relative_to(plugin).as_posix()}' under 'skills' in {manifest}")
+        declared = re.search(r"^name:\s*[\"']?([\w-]+)", read(file), re.M)
+        name = declared.group(1) if declared else file.parent.name
+        if name in by_name:
+            report.fail(gate, f"{rel} has the name {name!r} of {by_name[name].relative_to(root).as_posix()}")
+        by_name[name] = file
+        command = plugin / "commands" / f"{name}.md"
+        target = f"${{CLAUDE_PLUGIN_ROOT}}/{file.relative_to(plugin).as_posix()}"
+        if command.is_file() and target not in read(command):
+            report.fail(gate, f"{command.relative_to(root).as_posix()} hides the skill of the same name and has to name {target}")
+    if len(report.failures) == failures_before:
+        report.notes.append(f"{gate}: the plugin loads {len(loaded)} skill(s)")
+
+
+STANDALONE_GATES = (gate_frontmatter, gate_manifests, gate_hooks, gate_workflow_phases, gate_plugin_skills)
 ARCHIVE_SCANNING_GATES = (gate_private_names,)
 FILE_GATES = (
     gate_counts,

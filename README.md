@@ -172,7 +172,7 @@ AI-development-team/
     ├── .claude-plugin/
     │   └── plugin.json          # the manifest. `version` is deliberately omitted,
     │                            #   so the commit SHA is the version and every push
-    │                            #   is an update
+    │                            #   is an update. `skills` names every category folder
     ├── skills/                  # loaded as ai-dev-team:<name>, short aliases intact
     ├── commands/
     ├── hooks/                   # hooks.json + commit_gate.py — plugin install only
