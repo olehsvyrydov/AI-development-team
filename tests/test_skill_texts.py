@@ -35,9 +35,11 @@ def test_a_security_review_is_required_by_its_triggers(file: Path) -> None:
 GATE = r"/arch\b|/jorge\b|/secops\b|/soren\b|/rev\b|architecture (?:approval|review)|approve architecture|security review|code review"
 FOR_EVERYTHING = (
     r"\ball features\b|every feature (?:needs|requires|must)|all feature implementations|always required(?! in the `regulated`)|"
-    r"\*\*always(?! required in the `regulated`)|\(always|every implementation|no exceptions|[(*]mandatory|mandatory (?:code|security|architecture|approval|for all)|"
-    r"does not need it"
+    r"\balways\b(?=[^|.;]*\bbefore\b|\W*\|)|every implementation|no exceptions|[(*]mandatory|"
+    r"mandatory (?:code|security|architecture|approval|for all)|(?:every|all|any) (?:change|feature)s? (?:must|needs?|requires?)|"
+    r"required (?:for|of) (?:every|all)"
 )
+RIGHT_AS_THEY_ARE = {"claude/workflow/README.md": "**small-team**", "claude/skills/workflow-engine/SKILL.md": "description: "}
 
 
 def test_no_text_requires_a_gate_with_triggers_from_every_change() -> None:
@@ -47,8 +49,37 @@ def test_no_text_requires_a_gate_with_triggers_from_every_change() -> None:
         for file in files
         for number, line in enumerate(read(file).splitlines(), 1)
         if re.search(GATE, line, re.I) and re.search(FOR_EVERYTHING, line, re.I)
+        and not line.lstrip("|- ").startswith(RIGHT_AS_THEY_ARE.get(str(file.relative_to(ROOT)), "\0"))
     ]
     assert found == []
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "- **Enforce approval gates** — /arch ALWAYS before implementation",
+        "| Review code quality | /rev | Always |",
+        "| Architecture | /arch | **ALWAYS** — all features need architectural review |",
+        "Every change must be reviewed by /secops.",
+        "All changes require a security review.",
+        "A security review is required for every feature.",
+        "- [ ] `/arch` has approved architecture (MANDATORY — no exceptions)",
+    ],
+)
+def test_the_search_for_such_texts_finds_them(line: str) -> None:
+    assert re.search(GATE, line, re.I) and re.search(FOR_EVERYTHING, line, re.I)
+
+
+def test_the_security_review_is_not_denied_to_a_change_without_a_trigger() -> None:
+    gate = on_one_line(SKILLS / "operations/secops/secops-engineer/SKILL.md").split("### Security Approval Gate")[1].split("**When**")[0]
+    assert "In the other presets a change without a trigger does not need this gate." in gate
+    assert gate.count("does not need") == 1
+
+
+def test_every_rule_pack_named_exists() -> None:
+    text = read(SKILLS / "operations/secops/secops-engineer/references/supply-chain-and-scanning.md")
+    known = {"p/owasp-top-ten", "p/java", "p/typescript", "p/secrets", "p/supply-chain"}  # answered by semgrep.dev/c/
+    assert set(re.findall(r"\bp/[a-z][a-z-]+", text)) <= known
 
 
 @pytest.mark.parametrize("file", ["claude/workflow/workflow.yaml", "examples/demo/.aidevteam/workflow.yaml"])

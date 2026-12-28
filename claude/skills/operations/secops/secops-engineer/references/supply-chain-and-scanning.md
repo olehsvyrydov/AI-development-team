@@ -122,14 +122,14 @@ regex = '''(?i)api[_-]?key\s*[:=]\s*['"][a-zA-Z0-9]{32,}['"]'''
 pip install semgrep
 
 # Run with OWASP rules
-semgrep scan --config p/owasp-top-ten --config p/java-security-audit --config p/typescript
+semgrep scan --config p/owasp-top-ten --config p/java --config p/typescript
 
 # Run with custom rules
 semgrep scan --config .semgrep/ --sarif -o semgrep-results.sarif
 
 # Key rulesets
 # p/owasp-top-ten — OWASP Top 10 rules
-# p/java-security-audit — Java-specific security
+# p/java — Java rules
 # p/typescript — TypeScript security
 # p/secrets — Secrets detection
 # p/supply-chain — Supply chain rules

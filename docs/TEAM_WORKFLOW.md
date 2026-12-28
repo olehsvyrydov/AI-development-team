@@ -566,8 +566,8 @@ Every phase produces a report/status update that triggers the next phase.
 | Write unit tests | /finn or /james | Always (TDD) |
 | Write integration tests | /finn or /james | Always (TDD) |
 | Implement feature | /finn or /james | Always |
-| Review code quality | /rev | Always |
-| Review security | /rev | Always |
+| Review code quality | /rev | When `CODE_REVIEWED` is required |
+| Review security | /rev | In every code review |
 | Verify UI implementation | /aura | If `[frontend]` tag |
 | Black-box testing | /rob | Always |
 | E2E tests | /adam | Always |
