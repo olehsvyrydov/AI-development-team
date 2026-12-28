@@ -148,7 +148,7 @@ SENTENCES = [
     ("references/context-to-code.md", "levels 1 and 2 as `Proposed`, level 3 as `In review`"),
     ("references/context-to-code.md", "an added row is \"planned\" on the overview; a row that gains something names it with \"(planned)\" in its cell"),
     ("references/context-to-code.md", "the mark goes when it runs, and the words go with the mark when it is dropped;"),
-    ("references/context-to-code.md", "a row in which something is replaced stands there twice under the same number, the new form \"planned\", until the old one goes"),
+    ("references/context-to-code.md", "a row in which something is replaced or taken away stands there twice under the same number, the new form \"planned\", until the old one goes"),
     ("references/context-to-code.md", "live in `designs/fid-014/` and stay there with the record"),
     ("references/context-to-code.md", "the short pages of the parts, and with a roadmap its map"),
     ("references/templates/system.md", "The arrow starts at the side that begins the exchange"),
@@ -263,13 +263,99 @@ def test_every_way_of_changing_a_level_says_what_becomes_of_its_approval(rule: s
 
 
 @pytest.mark.parametrize(
+    "rule",
+    [
+        "It can be changed and asked again with a higher version: until the yes the level stays `Proposed`.",
+        "It leaves the page and the drawing, the domain page and the pages of the parts it joins, and a changed row goes back to its "
+        "approved form.",
+        "Rows of the level below that rest on it leave with it. With a roadmap the gate is `rejected` in a ticket that still builds "
+        "it, and a yes to the rest of the level leaves it so. 2. ",
+        "A row that says what runs, because it was built differently, corrected or described for the first time, stays as it is: the level stays `Proposed` until "
+        "the system matches what was approved or the approver says yes.",
+        "The level says again what its last approved version said: it takes back that version with its approval, and with a roadmap "
+        "its gate takes back the entry it had.",
+        "What was sent back only because of that row takes back its approval in the same way.",
+        "The level says something else, because another row waits or has its yes already, one was dropped in the meantime, or no "
+        "version was approved yet: it gets a higher version, stays `Proposed`, and you **ask**.",
+        "The design or the page of the part, or where neither exists a decision with the status `Rejected`, keeps the no with the "
+        "refused version, its date and reason.",
+        "The number of that version is not used again.",
+    ],
+)
+def test_a_no_to_a_row_never_counts_as_an_approval_of_the_rest(rule: str) -> None:
+    template = on_one_line(REFERENCES / "templates" / "system.md")
+    assert rule in template.split("- **The approver says no to a row.** ", 1)[1].split(" - **", 1)[0]
+
+
+USER_APPROVES = re.compile(
+    r"(?<!without a card the )\buser (?:approves|must approve|has to approve|signs off)\b"
+    r"|\bapproved by the user\b|\buser's approval\b",
+    re.I,
+)
+
+
+@pytest.mark.parametrize(
+    ("sentence", "is_found"),
+    [
+        ("The user approves the design.", True),
+        ("The design is approved by the user.", True),
+        ("The user must approve every design and every release.", True),
+        ("Wait for the user's approval of the design.", True),
+        ("The user signs off the Feature Vision.", True),
+        ("The approver on the docs card approves the design; without a card the user approves it.", False),
+    ],
+)
+def test_the_search_for_a_user_who_approves_knows_its_wordings(sentence: str, is_found: bool) -> None:
+    assert bool(USER_APPROVES.search(sentence)) is is_found
+
+
+def test_no_file_lets_the_user_approve_where_a_docs_card_names_somebody() -> None:
+    files = sorted((ROOT / "claude").rglob("*.md"))
+    assert [str(file) for file in files if USER_APPROVES.search(on_one_line(file))] == []
+
+
+def test_every_ask_of_the_scenarios_leads_to_the_rule_for_a_no() -> None:
+    introduction = on_one_line(REFERENCES / "scenarios.md").split("| Starting and taking over |")[0]
+    assert ("The answer is no to something on level 1 or 2: \"The approver says no to a row\" in "
+            "[templates/system.md](templates/system.md).") in introduction
+
+
+def test_a_refusal_gives_a_gate_back_its_entry_and_closes_it_for_what_was_refused() -> None:
+    rules = on_one_line(ROOT / "claude" / "skills" / "workflow-engine" / "references" / "gate-check.md")
+    assert ("The one exception: the approver refused the change, and the level says again what was approved. Then the gate takes "
+            "back the entry it had, with the date of that yes (`project-docs`, \"The approver says no to a row\").") in rules
+    assert ("In a ticket that still builds what was refused the gate is `rejected`, and a yes to the rest of the level leaves it "
+            "so.") in rules
+
+
+@pytest.mark.parametrize(
+    ("file", "sentence"),
+    [
+        ("TEAM_WORKFLOW.md", "The approver on the docs card, without a card the user, approves it before architecture starts"),
+        ("TEAM_WORKFLOW.md", "**The approver on the docs card, without a card the user, approves the Feature Vision** before proceeding to refinement."),
+        ("TEAM_WORKFLOW.md", "→ THE APPROVER (docs card; without a card the user) APPROVES the Feature Vision before proceeding"),
+        ("skills/management/product-owner/SKILL.md", "Approved by the approver on the docs card, without a card by the user, before proceeding."),
+        ("skills/management/product-owner/references/templates.md", "The approver on the docs card, without a card the user, approves or asks for changes"),
+    ],
+)
+def test_the_first_half_of_a_design_has_the_approver_of_the_whole(file: str, sentence: str) -> None:
+    assert sentence in on_one_line(ROOT / "claude" / file)
+
+
+@pytest.mark.parametrize(
     ("title", "words", "rule"),
     [
+        ("New part", "Update the system overview", "A refused part keeps its number: its row in the roadmap is `dropped (date, "
+         "reason)`, its page `Outdated: refused on {date}, {reason}`."),
+        ("New feature", "Status `In review`", "After a no: change it and **ask** again, or **ask** whether it is dropped, see step 6."),
+        ("Part dropped", "Remove it from the system overview", "An outside system or a person that only this part served leaves level 1 "
+         "in the same way, when the question named it; otherwise **ask**."),
+        ("Withdrawn release", "status `Withdrawn`", "**Ask** the approver, then status `Withdrawn`"),
         ("Rebuild a system that runs", "After each step", "With a roadmap the gates stay passed: their notes name the version of the "
          "target, and that version has not changed."),
         ("System, level by level", "Level 4", "A row that runs as it was approved leaves the version and the approval of its level alone."),
-        ("New feature", "The design changes after its approval", "The design is dropped: **ask** the approver, and after the yes take its \"planned\" rows off the "
-         "system overview, see \"A level changes\" in [templates/system.md](templates/system.md)."),
+        ("New feature", "The design changes after its approval", "The design is dropped: **ask** the approver, and after the yes set `Dropped`, with the date and "
+         "the reason, and take its \"planned\" rows off the system overview, see \"A level changes\" in [templates/system.md](templates/system.md)."),
         ("Part dropped", "Remove it from the system overview", "Level 2 gets a higher version, approved with the approver's yes to "
          "dropping the part, unless another row still waits for its yes; without such a yes, **ask**."),
         ("Part dropped", "Remove it from the system overview", "With a roadmap its gate follows, see \"A level changes\" in "

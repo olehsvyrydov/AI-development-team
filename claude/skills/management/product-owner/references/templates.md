@@ -9,8 +9,8 @@ technical half, reviews, tickets and delivery are added to it.
 
 **Process:**
 1. /po drafts sections 1 to 6 and the open questions, with a measure for the goal: today's value, target, and what must not get worse
-2. /po presents to the user (stakeholder) for discussion
-3. User approves (or requests changes)
+2. /po presents it to the user for discussion
+3. The approver on the docs card, without a card the user, approves or asks for changes
 4. Approved Feature Vision triggers the workflow: /arch -> /secops -> [/fin] -> [/legal] -> [/ui] -> /fe|/be
 
 

@@ -95,6 +95,19 @@ Retired numbers: {C4 since 2.0.0, X7 since 2.1.0, or: none}
   waits for its yes: then the level stays `Proposed`. With a roadmap its gate follows: recorded again with the new version and that
   yes, or left pending with the new version. A planned row that starts to run as it was approved, and a correction that leaves the
   meaning as it was, keep the version and the approval.
+- **The approver says no to a row.** It can be changed and asked again with a higher version: until the yes the level stays
+  `Proposed`. Otherwise:
+  1. It leaves the page and the drawing, the domain page and the pages of the parts it joins, and a changed row goes back to its
+     approved form. Rows of the level below that rest on it leave with it. With a roadmap the gate is `rejected` in a ticket that
+     still builds it, and a yes to the rest of the level leaves it so.
+  2. A row that says what runs, because it was built differently, corrected or described for the first time, stays as it is: the
+     level stays `Proposed` until the system matches what was approved or the approver says yes.
+  3. The level says again what its last approved version said: it takes back that version with its approval, and with a roadmap its
+     gate takes back the entry it had. What was sent back only because of that row takes back its approval in the same way.
+  4. The level says something else, because another row waits or has its yes already, one was dropped in the meantime, or no version
+     was approved yet: it gets a higher version, stays `Proposed`, and you **ask**.
+  5. The design or the page of the part, or where neither exists a decision with the status `Rejected`, keeps the no with the refused
+     version, its date and reason. The number of that version is not used again.
 - **Exchanges** join parts, containers, outside systems or people. The arrow starts at the side that begins the exchange, and what
   comes back stands in the same row. At level 1 they are named in words, at level 2 each gets a number.
   An exchange stands on the page of each part it joins. One that all parts use, signing in for example, stands on the page of the

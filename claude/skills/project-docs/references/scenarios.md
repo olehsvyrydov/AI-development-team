@@ -1,7 +1,8 @@
 # Scenarios
 
 Find the case. Each has its steps and the condition that ends it. Every write follows "Writing a page" in the skill, and every
-step marked **ask** waits for the answer: the approver's where something is approved, the user's otherwise.
+step marked **ask** waits for the answer: the approver's where something is approved, the user's otherwise. The answer is no to
+something on level 1 or 2: "The approver says no to a row" in [templates/system.md](templates/system.md).
 
 | Starting and taking over | Building | Shipping | Keeping true |
 |---|---|---|---|
@@ -102,7 +103,8 @@ of the parts it joins, and every part runs or has a line that says when it comes
 2. Create its page from the module template. What is not built yet carries "Planned", with a link to its design.
 3. Update the system overview: the container, the data it owns, each exchange on **both** sides, marked "planned" until they run. This
    changes level 2, and level 1 when a new outside system comes with it: its state goes back to `Proposed`, with a roadmap its gate
-   to pending (`product-roadmap`). **Ask** for approval.
+   to pending (`product-roadmap`). **Ask** for approval. A refused part keeps its number: its row in the
+   roadmap is `dropped (date, reason)`, its page `Outdated: refused on {date}, {reason}`.
 4. Then its specification: "System, level by level", step 3.
 
 **Ends when** the part has the same number and name on its page, in the roadmap and in the repository, and every exchange is
@@ -120,11 +122,11 @@ described on both pages.
    **Ask** for approval before the design goes deeper.
 4. Decisions that outlive the feature become ADRs; the design links to them.
 5. Status `In review`. **Ask** for approval, naming the version. After the yes: `Approved`, with title, version and date. The epic and
-   the tickets follow `fid-lifecycle`.
+   the tickets follow `fid-lifecycle`. After a no: change it and **ask** again, or **ask** whether it is dropped, see step 6.
 6. The design changes after its approval: raise the version, list what changed, status back to `In review`, **ask** again. Work on
    the part that changed waits. A correction that leaves the meaning as it was keeps the approval. The design is dropped: **ask**
-   the approver, and after the yes take its "planned" rows off the system overview, see "A level changes" in
-   [templates/system.md](templates/system.md).
+   the approver, and after the yes set `Dropped`, with the date and the reason, and take its "planned" rows off the system overview,
+   see "A level changes" in [templates/system.md](templates/system.md).
 
 **Ends when** every goal has a scenario that proves it, every refusal has a test, every open question has a role that answers it, and the log
 shows the design.
@@ -166,6 +168,8 @@ A fact in an old record turns out to have been wrong: leave the text, and add un
 4. Remove it from the system overview, and its exchanges from the pages of its neighbours. Their numbers go to "Retired numbers".
    Level 2 gets a higher version, approved with the approver's yes to dropping the part, unless another row still waits for its yes;
    without such a yes, **ask**. With a roadmap its gate follows, see "A level changes" in [templates/system.md](templates/system.md).
+   An outside system or a person that only this part served leaves level 1 in the same way, when the question named it; otherwise
+   **ask**.
 
 **Ends when** no living page counts on the part, and its number is marked as used.
 
@@ -219,7 +223,7 @@ testers (`In test`) and releasing it are both the approver's decisions: a releas
 
 ### Withdrawn release
 
-1. **Ask**, then status `Withdrawn`, on top: since when, why, what users should do now, which version to use.
+1. **Ask** the approver, then status `Withdrawn`, on top: since when, why, what users should do now, which version to use.
 2. Leave contents and notes as they were. The corrected version gets its own number and page.
 3. The living pages describe what runs now: undo what "Feature shipped" moved there.
 4. People were harmed or work was lost: write an incident as well.
