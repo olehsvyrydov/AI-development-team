@@ -87,8 +87,17 @@ content_dir() {
   if [ "$SCOPE" = user ]; then printf '%s/.claude' "$HOME"; else printf '%s/.claude' "$PWD"; fi
 }
 
+# ~/.claude can itself be a link to the claude/ folder of a checkout (an older --link made it so).
+# Removing folders through that link deletes the checkout.
+refuse_linked_checkout() {
+  local target; target="$(cd -P "$1" 2>/dev/null && pwd)" || return 0
+  [ -L "$1" ] && [ "$(basename "$target")" = claude ] && [ -f "$target/../install.sh" ] || return 0
+  die "$1 is a link to a checkout of the framework ($target). Remove the link first (rm \"$1\"), then run this again."
+}
+
 install_content() {
   local dest; dest="$(content_dir)"
+  refuse_linked_checkout "$dest"
   # Prerequisite: the framework content must be present next to this script
   local d
   for d in skills commands templates workflow; do
@@ -158,6 +167,14 @@ approval gates apply, and may refuse to proceed past an unmet gate). Preset: **$
 EOF
 }
 
+is_generated_unchanged() { instructions_body | cmp -s - "$1"; }
+
+keep_a_copy() {
+  local copy; copy="$1.bak-$(date +%Y%m%d%H%M%S)"
+  run cp -p "$1" "$copy"
+  warn "$1 has text the installer did not write; a copy is in $copy"
+}
+
 # write the instructions file, but don't clobber a pre-existing file that isn't ours
 write_instructions() {
   local path="$1"
@@ -166,6 +183,7 @@ write_instructions() {
     warn "$path exists and isn't AI Dev Team-managed."
     read -r -p "Overwrite it? [y/N] " c; case "$c" in y|Y) ;; *) warn "Kept your $path (skipped)."; return 0 ;; esac
   fi
+  if [ -f "$path" ] && ! is_generated_unchanged "$path"; then keep_a_copy "$path"; fi
   instructions_body | write_file "$path"
 }
 
@@ -226,16 +244,21 @@ do_uninstall() {
     read -r -p "Continue? [y/N] " c; case "$c" in y|Y) ;; *) die "Aborted." ;; esac
   fi
   local dest d f; dest="$(content_dir)"
+  refuse_linked_checkout "$dest"
   for d in skills commands templates workflow; do run rm -rf "$dest/$d"; done
   # the workflow override (+ its dir if now empty)
   run rm -f "$(override_path)"
   [ "$DRY_RUN" = 1 ] || rmdir "$(dirname "$(override_path)")" 2>/dev/null || true
-  [ "$SCOPE" = user ] && run rm -f "$HOME/.claude/CLAUDE.md"
   # ai-dev-team-specific filenames — safe to remove
   run rm -f "$PWD/.cursor/rules/ai-dev-team.mdc" "$PWD/.kiro/steering/ai-dev-team.md" "$PWD/.mcp.json.example"
   # generic filenames — remove only if they carry our header (don't nuke unrelated files)
-  for f in "$PWD/AGENTS.md" "$PWD/CLAUDE.md" "$PWD/.github/copilot-instructions.md"; do
-    [ -f "$f" ] && grep -q "AI Dev Team — agent & workflow instructions" "$f" 2>/dev/null && run rm -f "$f"
+  local instructions=("$PWD/AGENTS.md" "$PWD/CLAUDE.md" "$PWD/.github/copilot-instructions.md")
+  if [ "$SCOPE" = user ]; then instructions+=("$HOME/.claude/CLAUDE.md"); fi
+  for f in "${instructions[@]}"; do
+    if [ -f "$f" ] && grep -q "AI Dev Team — agent & workflow instructions" "$f" 2>/dev/null; then
+      is_generated_unchanged "$f" || keep_a_copy "$f"
+      run rm -f "$f"
+    fi
   done
   ok "Uninstalled."
 }
