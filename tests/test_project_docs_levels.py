@@ -268,12 +268,12 @@ def test_every_way_of_changing_a_level_says_what_becomes_of_its_approval(rule: s
         "It can be changed and asked again with a higher version: until the yes the level stays `Proposed`.",
         "It leaves the page and the drawing, the domain page and the pages of the parts it joins, and a changed row goes back to its "
         "approved form.",
-        "Rows of the level below that rest on it leave with it.",
-        "A row that says what runs, because it was built differently or corrected, stays as it is: the level stays `Proposed` until "
+        "Rows of the level below that rest on it leave with it. With a roadmap the gate is `rejected` in a ticket that still builds "
+        "it, and a yes to the rest of the level leaves it so. 2. ",
+        "A row that says what runs, because it was built differently, corrected or described for the first time, stays as it is: the level stays `Proposed` until "
         "the system matches what was approved or the approver says yes.",
         "The level says again what its last approved version said: it takes back that version with its approval, and with a roadmap "
-        "its gate takes back the entry it had",
-        "; in a ticket that still builds the refused row the gate is `rejected`.",
+        "its gate takes back the entry it had.",
         "What was sent back only because of that row takes back its approval in the same way.",
         "The level says something else, because another row waits or has its yes already, one was dropped in the meantime, or no "
         "version was approved yet: it gets a higher version, stays `Proposed`, and you **ask**.",
@@ -322,9 +322,10 @@ def test_every_ask_of_the_scenarios_leads_to_the_rule_for_a_no() -> None:
 
 def test_a_refusal_gives_a_gate_back_its_entry_and_closes_it_for_what_was_refused() -> None:
     rules = on_one_line(ROOT / "claude" / "skills" / "workflow-engine" / "references" / "gate-check.md")
-    assert ("The one exception: the approver refused the change, and what was approved stands again word for word. Then the gate "
-            "takes back the entry it had, with the date of that yes, and in a ticket that still builds what was refused it is "
-            "`rejected` (`project-docs`, \"The approver says no to a row\").") in rules
+    assert ("The one exception: the approver refused the change, and the level says again what was approved. Then the gate takes "
+            "back the entry it had, with the date of that yes (`project-docs`, \"The approver says no to a row\").") in rules
+    assert ("In a ticket that still builds what was refused the gate is `rejected`, and a yes to the rest of the level leaves it "
+            "so.") in rules
 
 
 @pytest.mark.parametrize(
