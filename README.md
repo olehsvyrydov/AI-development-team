@@ -185,7 +185,9 @@ so the always-on contract ships as the `ai-dev-team` skill instead.
 
 **Via `install.sh`**, content is copied (or symlinked with `--link`) into the target scope. Only
 `skills/`, `commands/`, `templates/` and `workflow/` are deployed (not `hooks/`, so the commit
-gate is not installed); the instructions file is generated at the destination:
+gate is not installed); the instructions file is generated at the destination. The installer records what it
+wrote (`.claude/.ai-dev-team-written`): updating and uninstalling touch only those files. Files of your own stay,
+and a file you changed is copied (`*.bak-<date>`) before it is replaced or removed:
 
 ```
 ~/.claude/

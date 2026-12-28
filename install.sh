@@ -87,12 +87,80 @@ content_dir() {
   if [ "$SCOPE" = user ]; then printf '%s/.claude' "$HOME"; else printf '%s/.claude' "$PWD"; fi
 }
 
+# ---- what the installer wrote ----------------------------------------------
+# The record tells the installer's own files from a person's. A line is a checksum: with the path
+# below the content folder for the framework's files, alone for every other file, so that the
+# record names no place on the machine.
+STAMP="$(date +%Y%m%d%H%M%S)-$$"
+record_path() { printf '%s/.ai-dev-team-written' "$(content_dir)"; }
+checksums() { (cd "$1" && find "$2" -type f -exec cksum {} +); } # folder, folder below it
+# The paths of the checksum lines on stdin that are among the known lines, or with -v are not.
+# The known lines are a file for grep: as an argument they would outgrow what one may hold.
+matching() { { grep "$1" -xFf <(printf '%s\n' "$2") || [ $? = 1 ]; } | cut -d' ' -f3-; }
+was_written_here() { [ -f "$1" ] && [ -f "$(record_path)" ] && grep -qxF "$(cksum < "$1")" "$(record_path)"; }
+
+keep_a_copy() {
+  local copy="$1.bak-$STAMP"
+  if [ "$DRY_RUN" = 1 ]; then warn "$1 is not as the installer left it; a copy would be kept in $copy"; return 0; fi
+  cp -RpP "$1" "$copy"
+  warn "$1 is not as the installer left it; a copy is in $copy"
+}
+
+remove_file() {
+  [ -e "$1" ] || [ -L "$1" ] || return 0
+  was_written_here "$1" || keep_a_copy "$1"
+  run rm -f "$1"
+}
+
 # ~/.claude can itself be a link to the claude/ folder of a checkout (an older --link made it so).
 # Removing folders through that link deletes the checkout.
 refuse_linked_checkout() {
-  local target; target="$(cd -P "$1" 2>/dev/null && pwd)" || return 0
-  [ -L "$1" ] && [ "$(basename "$target")" = claude ] && [ -f "$target/../install.sh" ] || return 0
+  [ -L "$1" ] || return 0
+  local target
+  target="$(cd -P "$1" 2>/dev/null && pwd)" \
+    || die "$1 is a link to a folder that does not exist ($(readlink "$1")). Remove the link or create the folder, then run this again."
+  [ "$(basename "$target")" = claude ] || return 0
+  grep -qE '^# AI Dev(elopment)? Team .*[Ii]nstaller$' "$target/../install.sh" 2>/dev/null || return 0
   die "$1 is a link to a checkout of the framework ($target). Remove the link first (rm \"$1\"), then run this again."
+}
+
+# Copies of content go beside the content folders: inside skills/ or commands/ they could be loaded.
+kept_folder() { printf '%s/ai-dev-team.bak-%s' "$(content_dir)" "$STAMP"; }
+set_aside() { # path below the content folder
+  [ "$DRY_RUN" = 1 ] && return 0
+  mkdir -p "$(dirname "$(kept_folder)/$1")"
+  mv "$(content_dir)/$1" "$(kept_folder)/$1"
+}
+
+# Remove the framework's files from one content folder. A file the framework does not have stays;
+# one it has, but with another text, is set aside. OWN_FILES counts what stays.
+OWN_FILES=0
+clear_content() { # skills | commands | templates | workflow
+  local folder="$1" dest from known foreign links path changed=0
+  dest="$(content_dir)"; from="$SOURCE_DIR/claude"; OWN_FILES=0
+  if [ -L "$dest/$folder" ]; then
+    info "$dest/$folder is a link to $(readlink "$dest/$folder"): only the link is removed"
+    run rm -f "$dest/$folder"
+    return 0
+  fi
+  [ -d "$dest/$folder" ] || return 0
+  known="$(checksums "$from" "$folder"; if [ -f "$(record_path)" ]; then cat "$(record_path)"; fi)"
+  foreign="$(checksums "$dest" "$folder" | matching -v "$known")"
+  links="$(cd "$dest" && find "$folder" -type l)"
+  while IFS= read -r path; do
+    [ -n "$path" ] || continue
+    if [ -e "$from/$path" ]; then set_aside "$path"; changed=$((changed + 1)); else OWN_FILES=$((OWN_FILES + 1)); fi
+  done <<LIST
+$foreign
+$links
+LIST
+  if [ "$changed" -gt 0 ]; then
+    if [ "$DRY_RUN" = 1 ]; then warn "$dest/$folder: $changed file(s) not as the installer left them; a copy would be kept in $(kept_folder)"
+    else warn "$dest/$folder: $changed file(s) not as the installer left them; a copy is in $(kept_folder)"; fi
+  fi
+  if [ "$DRY_RUN" = 1 ]; then printf '%s[dry-run]%s remove the files of the framework from %s\n' "$DIM" "$NC" "$dest/$folder"; return 0; fi
+  checksums "$dest" "$folder" | matching -h "$known" | while IFS= read -r path; do rm -f "$dest/$path"; done
+  find "$dest/$folder" -depth -type d -exec rmdir {} \; 2>/dev/null || true
 }
 
 install_content() {
@@ -103,30 +171,36 @@ install_content() {
   for d in skills commands templates workflow; do
     [ -d "$SOURCE_DIR/claude/$d" ] || die "Framework content not found: $SOURCE_DIR/claude/$d — run install.sh from a full checkout of the repo."
   done
-  # Guard: don't silently wipe existing content (especially ~/.claude in user scope)
+  # Guard: don't silently replace existing content (especially ~/.claude in user scope)
   if [ "$DRY_RUN" != 1 ] && [ "$ASSUME_YES" != 1 ]; then
     local existing="" d
     for d in skills commands templates workflow; do [ -e "$dest/$d" ] && existing="$existing $d"; done
     if [ -n "$existing" ]; then
-      warn "Existing framework content in $dest:$existing — it will be replaced."
+      warn "$dest already has:$existing. The files of the framework in them are replaced; a changed one is copied first, and files of your own stay."
       read -r -p "Continue? [y/N] " c; case "$c" in y|Y) ;; *) die "Aborted." ;; esac
     fi
   fi
   info "Installing framework content → $dest"
   run mkdir -p "$dest"
   for d in skills commands templates workflow; do
-    run rm -rf "$dest/$d"
-    if [ "$LINK" = 1 ]; then run ln -s "$SOURCE_DIR/claude/$d" "$dest/$d"
-    else run cp -R "$SOURCE_DIR/claude/$d" "$dest/$d"; fi
+    clear_content "$d"
+    if [ "$LINK" = 1 ]; then
+      if [ "$OWN_FILES" -gt 0 ]; then
+        set_aside "$d"
+        warn "$dest/$d becomes a link; $OWN_FILES file(s) of your own go to $(kept_folder)/$d"
+      fi
+      run ln -s "$SOURCE_DIR/claude/$d" "$dest/$d"
+    else
+      if [ "$OWN_FILES" -gt 0 ]; then info "$dest/$d: $OWN_FILES file(s) that are not part of this version stay"; fi
+      run mkdir -p "$dest/$d"
+      run cp -R "$SOURCE_DIR/claude/$d/." "$dest/$d/"
+      if [ "$DRY_RUN" != 1 ]; then checksums "$SOURCE_DIR/claude" "$d" >> "$(record_path)"; fi
+    fi
   done
   # The active preset is set via the workflow OVERRIDE (workflow-engine reads it first),
   # NOT the shipped default — so this works even when the content is symlinked.
-  local ov; ov="$(override_path)"
-  run mkdir -p "$(dirname "$ov")"
-  run cp "$SOURCE_DIR/claude/workflow/workflow.yaml" "$ov"
-  # set only the preset VALUE, preserving the inline comment
-  run sed -i.bak -E "s/^(preset:[[:space:]]*)[A-Za-z-]+/\\1$PRESET/" "$ov"
-  run rm -f "$ov.bak"
+  # Only the preset VALUE is set; the inline comment stays.
+  sed -E "s/^(preset:[[:space:]]*)[A-Za-z-]+/\\1$PRESET/" "$SOURCE_DIR/claude/workflow/workflow.yaml" | write_file "$(override_path)"
   ok "Content installed; preset '$PRESET' written to $(override_ref)"
 }
 
@@ -139,10 +213,17 @@ override_path() { if [ "$SCOPE" = user ]; then printf '%s/.aidevteam/workflow.ya
 override_ref()  { if [ "$SCOPE" = user ]; then printf '~/.aidevteam/workflow.yaml'; else printf '.aidevteam/workflow.yaml'; fi; }
 
 # ---- editor configs --------------------------------------------------------
-write_file() { # path, heredoc-content via stdin
-  local path="$1"
-  if [ "$DRY_RUN" = 1 ]; then printf '%s[dry-run]%s write %s\n' "$DIM" "$NC" "$path"; cat >/dev/null; return; fi
-  mkdir -p "$(dirname "$path")"; cat > "$path"
+write_file() { # path; the text comes on stdin
+  local path="$1" text
+  text="$(cat; printf .)"; text="${text%.}"
+  if [ -e "$path" ] || [ -L "$path" ]; then
+    was_written_here "$path" || printf '%s' "$text" | cmp -s - "$path" || keep_a_copy "$path"
+  fi
+  if [ "$DRY_RUN" = 1 ]; then printf '%s[dry-run]%s write %s\n' "$DIM" "$NC" "$path"; return 0; fi
+  mkdir -p "$(dirname "$path")"
+  if [ -L "$path" ]; then rm -f "$path"; fi # what the link points to stays as it is
+  printf '%s' "$text" > "$path"
+  cksum < "$path" >> "$(record_path)"
 }
 
 instructions_body() {
@@ -167,14 +248,6 @@ approval gates apply, and may refuse to proceed past an unmet gate). Preset: **$
 EOF
 }
 
-is_generated_unchanged() { instructions_body | cmp -s - "$1"; }
-
-keep_a_copy() {
-  local copy; copy="$1.bak-$(date +%Y%m%d%H%M%S)"
-  run cp -p "$1" "$copy"
-  warn "$1 has text the installer did not write; a copy is in $copy"
-}
-
 # write the instructions file, but don't clobber a pre-existing file that isn't ours
 write_instructions() {
   local path="$1"
@@ -183,7 +256,6 @@ write_instructions() {
     warn "$path exists and isn't AI Dev Team-managed."
     read -r -p "Overwrite it? [y/N] " c; case "$c" in y|Y) ;; *) warn "Kept your $path (skipped)."; return 0 ;; esac
   fi
-  if [ -f "$path" ] && ! is_generated_unchanged "$path"; then keep_a_copy "$path"; fi
   instructions_body | write_file "$path"
 }
 
@@ -239,27 +311,29 @@ EOF
 
 # ---- uninstall -------------------------------------------------------------
 do_uninstall() {
-  warn "This removes AI Dev Team content + editor configs (scope: $SCOPE), incl. $(content_dir)/{skills,commands,templates,workflow} and $(override_ref)."
+  warn "This removes what the installer wrote (scope: $SCOPE): the framework's files in $(content_dir)/{skills,commands,templates,workflow}, the editor configs and $(override_ref). A changed file is copied first, and files of your own stay."
   if [ "$DRY_RUN" != 1 ] && [ "$ASSUME_YES" != 1 ]; then
     read -r -p "Continue? [y/N] " c; case "$c" in y|Y) ;; *) die "Aborted." ;; esac
   fi
   local dest d f; dest="$(content_dir)"
   refuse_linked_checkout "$dest"
-  for d in skills commands templates workflow; do run rm -rf "$dest/$d"; done
+  for d in skills commands templates workflow; do
+    clear_content "$d"
+    if [ "$OWN_FILES" -gt 0 ]; then info "$dest/$d: $OWN_FILES file(s) that are not part of this version stay"; fi
+  done
   # the workflow override (+ its dir if now empty)
-  run rm -f "$(override_path)"
+  remove_file "$(override_path)"
   [ "$DRY_RUN" = 1 ] || rmdir "$(dirname "$(override_path)")" 2>/dev/null || true
-  # ai-dev-team-specific filenames — safe to remove
-  run rm -f "$PWD/.cursor/rules/ai-dev-team.mdc" "$PWD/.kiro/steering/ai-dev-team.md" "$PWD/.mcp.json.example"
+  for f in "$PWD/.cursor/rules/ai-dev-team.mdc" "$PWD/.kiro/steering/ai-dev-team.md" "$PWD/.mcp.json.example"; do remove_file "$f"; done
   # generic filenames — remove only if they carry our header (don't nuke unrelated files)
   local instructions=("$PWD/AGENTS.md" "$PWD/CLAUDE.md" "$PWD/.github/copilot-instructions.md")
   if [ "$SCOPE" = user ]; then instructions+=("$HOME/.claude/CLAUDE.md"); fi
   for f in "${instructions[@]}"; do
     if [ -f "$f" ] && grep -q "AI Dev Team — agent & workflow instructions" "$f" 2>/dev/null; then
-      is_generated_unchanged "$f" || keep_a_copy "$f"
-      run rm -f "$f"
+      remove_file "$f"
     fi
   done
+  run rm -f "$(record_path)"
   ok "Uninstalled."
 }
 
@@ -280,6 +354,7 @@ main() {
   emit_kiro
   emit_vscode
   emit_mcp
+  if [ "$DRY_RUN" != 1 ]; then sort -u -o "$(record_path)" "$(record_path)"; fi
 
   log ""
   ok "${BOLD}Done.${NC}"

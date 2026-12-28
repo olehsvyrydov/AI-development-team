@@ -49,17 +49,187 @@ def backups(path: Path) -> list[str]:
     return [backup.read_text(encoding="utf-8") for backup in sorted(path.parent.glob(path.name + ".bak-*"))]
 
 
-def test_uninstall_removes_what_the_installer_wrote(checkout: Path, home: Path) -> None:
-    assert run(checkout, home, "--scope=user").returncode == 0
-    instructions = home / ".claude" / "CLAUDE.md"
-    assert instructions.exists()
+def files_below(folder: Path) -> list[str]:
+    return sorted(str(path.relative_to(folder)) for path in folder.rglob("*") if path.is_file() or path.is_symlink())
 
-    result = run(checkout, home, "--scope=user", "--uninstall")
+
+def anywhere_below(folder: Path, text: str) -> bool:
+    return any(text in path.read_text(encoding="utf-8") for path in folder.rglob("*") if path.is_file())
+
+
+@pytest.mark.parametrize("scope", ["user", "project"])
+@pytest.mark.parametrize("preset", ["solo", "regulated"])
+def test_uninstall_removes_what_the_installer_wrote(checkout: Path, home: Path, scope: str, preset: str) -> None:
+    assert run(checkout, home, f"--scope={scope}", "--editors=all", f"--preset={preset}").returncode == 0
+    assert (home / (".claude" if scope == "user" else "project") / "CLAUDE.md").exists()
+
+    result = run(checkout, home, f"--scope={scope}", "--uninstall")
 
     assert result.returncode == 0, result.stderr
-    assert not instructions.exists()
-    assert backups(instructions) == []
-    assert not any((home / ".claude" / folder).exists() for folder in CONTENT)
+    assert files_below(home) == []
+
+
+@pytest.mark.parametrize("scope", ["user", "project"])
+def test_installing_a_newer_version_leaves_no_copy_of_the_older_one(checkout: Path, home: Path, scope: str) -> None:
+    assert run(checkout, home, f"--scope={scope}", "--editors=all").returncode == 0
+    (checkout / "claude" / "skills" / "kept.md").write_text("newer\n", encoding="utf-8")
+    (checkout / "claude" / "commands" / "kept.md").rename(checkout / "claude" / "commands" / "renamed.md")
+    (checkout / "claude" / "workflow" / "workflow.yaml").write_text("preset: solo  # newer\n", encoding="utf-8")
+
+    result = run(checkout, home, f"--scope={scope}", "--editors=all", "--preset=small-team")
+
+    assert result.returncode == 0, result.stderr
+    assert not any(".bak-" in name for name in files_below(home))
+    content = home / ("" if scope == "user" else "project") / ".claude"
+    assert (content / "skills" / "kept.md").read_text(encoding="utf-8") == "newer\n"
+    assert files_below(content / "commands") == ["renamed.md"]
+
+
+@pytest.mark.parametrize("last_step", [["--uninstall"], ["--editors=all"], ["--editors=all", "--link"]])
+def test_skills_and_commands_of_ones_own_survive(checkout: Path, home: Path, tmp_path: Path, last_step: list[str]) -> None:
+    content = home / ".claude"
+    shared = tmp_path / "shared"
+    shared.mkdir()
+    (shared / "SKILL.md").write_text("shared skill\n", encoding="utf-8")
+    (content / "skills" / "my-skill").mkdir(parents=True)
+    (content / "skills" / "my-skill" / "SKILL.md").write_text("my own skill\n", encoding="utf-8")
+    (content / "skills" / "linked").symlink_to(shared)
+    (content / "commands").mkdir()
+    (content / "commands" / "my.md").write_text("my own command\n", encoding="utf-8")
+
+    assert run(checkout, home, "--scope=user").returncode == 0
+    assert (content / "skills" / "my-skill" / "SKILL.md").exists()
+    assert (content / "skills" / "linked").is_symlink()
+    result = run(checkout, home, "--scope=user", *last_step)
+
+    assert result.returncode == 0, result.stderr
+    assert anywhere_below(home, "my own skill")
+    assert anywhere_below(home, "my own command")
+    assert files_below(shared) == ["SKILL.md"]
+    if "--link" not in last_step:
+        assert (content / "commands" / "my.md").exists()
+        assert not any(".bak-" in name for name in files_below(home))
+
+
+@pytest.mark.parametrize("last_step", [["--uninstall"], ["--editors=all"]])
+def test_a_file_a_person_changed_is_copied_before_it_goes(checkout: Path, home: Path, last_step: list[str]) -> None:
+    assert run(checkout, home, "--scope=project", "--editors=all").returncode == 0
+    project = home / "project"
+    changed = [
+        ".claude/skills/kept.md",
+        ".aidevteam/workflow.yaml",
+        ".cursor/rules/ai-dev-team.mdc",
+        ".kiro/steering/ai-dev-team.md",
+        ".github/copilot-instructions.md",
+        ".mcp.json.example",
+        "AGENTS.md",
+        "CLAUDE.md",
+    ]
+    for name in changed:
+        with (project / name).open("a", encoding="utf-8") as file:
+            file.write(f"changed in {name}\n")
+
+    result = run(checkout, home, "--scope=project", *last_step)
+
+    assert result.returncode == 0, result.stderr
+    assert [name for name in changed if not anywhere_below(project, f"changed in {name}\n")] == []
+    assert [name for name in changed if (project / name).exists() and "changed in" in (project / name).read_text(encoding="utf-8")] == []
+
+
+def test_a_copy_never_lands_where_a_skill_would_be_loaded_from(checkout: Path, home: Path) -> None:
+    assert run(checkout, home, "--scope=user").returncode == 0
+    (home / ".claude" / "skills" / "kept.md").write_text("changed\n", encoding="utf-8")
+
+    assert run(checkout, home, "--scope=user").returncode == 0
+
+    assert files_below(home / ".claude" / "skills") == ["kept.md"]
+    assert anywhere_below(home, "changed\n")
+
+
+def test_a_link_with_the_name_of_a_framework_file_is_not_written_through(checkout: Path, home: Path, tmp_path: Path) -> None:
+    notes = tmp_path / "notes.md"
+    notes.write_text("my notes\n", encoding="utf-8")
+    link = home / ".claude" / "skills" / "kept.md"
+    link.parent.mkdir(parents=True)
+    link.symlink_to(notes)
+
+    result = run(checkout, home, "--scope=user")
+
+    assert result.returncode == 0, result.stderr
+    assert notes.read_text(encoding="utf-8") == "my notes\n"
+    assert link.read_text(encoding="utf-8") == "content\n"
+    assert [path.name for path in home.rglob("ai-dev-team.bak-*/skills/*") if path.is_symlink()] == ["kept.md"]
+
+
+def test_a_changed_file_is_copied_however_long_the_record_has_grown(checkout: Path, home: Path) -> None:
+    assert run(checkout, home, "--scope=user").returncode == 0
+    with (home / ".claude" / ".ai-dev-team-written").open("a", encoding="utf-8") as record:
+        record.writelines(f"{number} 1 skills/{'x' * 60}/{number}.md\n" for number in range(4000))
+    (home / ".claude" / "skills" / "kept.md").write_text("changed\n", encoding="utf-8")
+
+    result = run(checkout, home, "--scope=user")
+
+    assert result.returncode == 0, result.stderr
+    assert anywhere_below(home, "changed\n")
+
+
+def test_the_record_of_written_files_names_no_place_on_the_machine(checkout: Path, home: Path) -> None:
+    assert run(checkout, home, "--scope=project", "--editors=all").returncode == 0
+
+    record = (home / "project" / ".claude" / ".ai-dev-team-written").read_text(encoding="utf-8")
+
+    assert "skills/kept.md" in record
+    assert str(home) not in record
+
+
+def test_uninstall_from_a_project_leaves_the_instructions_of_the_user(checkout: Path, home: Path) -> None:
+    assert run(checkout, home, "--scope=user").returncode == 0
+
+    assert run(checkout, home, "--scope=project", "--uninstall").returncode == 0
+
+    assert (home / ".claude" / "CLAUDE.md").exists()
+
+
+def test_a_dry_run_changes_nothing_and_does_not_claim_a_copy(checkout: Path, home: Path) -> None:
+    assert run(checkout, home, "--scope=user").returncode == 0
+    instructions = home / ".claude" / "CLAUDE.md"
+    instructions.write_text(HEADER + "\nMy own rule.\n", encoding="utf-8")
+    skill = home / ".claude" / "skills" / "kept.md"
+    skill.write_text("changed\n", encoding="utf-8")
+    before = files_below(home)
+
+    for arguments in [[], ["--uninstall"]]:
+        result = run(checkout, home, "--scope=user", "--dry-run", *arguments)
+        assert result.returncode == 0, result.stderr
+        assert "a copy is in" not in result.stdout
+        assert "a copy would be kept in" in result.stdout
+
+    assert files_below(home) == before
+    assert skill.read_text(encoding="utf-8") == "changed\n"
+    assert instructions.read_text(encoding="utf-8") == HEADER + "\nMy own rule.\n"
+
+
+def test_linked_instructions_are_replaced_and_what_they_point_to_stays(checkout: Path, home: Path, tmp_path: Path) -> None:
+    notes = tmp_path / "notes.md"
+    notes.write_text("my notes\n", encoding="utf-8")
+    instructions = home / ".claude" / "CLAUDE.md"
+    instructions.parent.mkdir()
+    instructions.symlink_to(notes)
+
+    assert run(checkout, home, "--scope=user").returncode == 0
+
+    assert notes.read_text(encoding="utf-8") == "my notes\n"
+    assert not instructions.is_symlink()
+    assert instructions.read_text(encoding="utf-8").startswith(HEADER)
+
+
+def test_a_content_folder_that_is_a_broken_link_is_named(checkout: Path, home: Path, tmp_path: Path) -> None:
+    (home / ".claude").symlink_to(tmp_path / "gone")
+
+    result = run(checkout, home, "--scope=user")
+
+    assert result.returncode != 0
+    assert "is a link to a folder that does not exist" in result.stderr
 
 
 def test_uninstall_leaves_instructions_that_are_not_ours(checkout: Path, home: Path) -> None:
@@ -122,12 +292,14 @@ def test_a_link_into_another_checkout_is_refused_too(checkout: Path, home: Path,
 def test_a_link_to_a_folder_of_ones_own_is_installed_into(checkout: Path, home: Path, tmp_path: Path) -> None:
     dotfiles = tmp_path / "dotfiles" / "claude"
     dotfiles.mkdir(parents=True)
+    (tmp_path / "dotfiles" / "install.sh").write_text("#!/bin/sh\n# My dotfiles; also runs the AI Dev Team installer\n", encoding="utf-8")
     (home / ".claude").symlink_to(dotfiles)
 
     result = run(checkout, home, "--scope=user")
 
     assert result.returncode == 0, result.stderr
     assert (dotfiles / "skills" / "kept.md").exists()
+    assert run(checkout, home, "--scope=user").returncode == 0
 
 
 def test_linked_content_is_unlinked_and_its_source_stays(checkout: Path, home: Path) -> None:
