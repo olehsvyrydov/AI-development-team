@@ -202,3 +202,13 @@ ABOVE = "unless it is `claude/skills` itself"
 def test_every_recipe_for_a_new_skill_names_its_folder_in_the_manifest(file: str) -> None:
     text = on_one_line(ROOT / file)
     assert re.search(r"under `skills` in `claude/\.claude-plugin/plugin\.json`, " + re.escape(ABOVE), text)
+
+
+def test_the_extension_guide_works_on_files_that_exist_and_its_skills_have_frontmatter() -> None:
+    guide = read(ROOT / "docs" / "skill-extension-guide.md")
+    named = re.findall(r"`(?:claude/)?(skills/[\w/-]+\.md)`", guide)
+    assert named
+    assert [path for path in named if not (ROOT / "claude" / path).is_file()] == []
+    for heading in ("**Template for New Agent:**", "### Example 2: Creating a Data Engineer Agent"):
+        block = guide.split(heading, 1)[1].split("```markdown\n", 1)[1]
+        assert re.match(r"---\nname: \S+\ndescription: \S.*\n---\n", block), heading

@@ -64,7 +64,7 @@ Edit the existing skill file to add new technologies within the appropriate sect
 
 **Example: Adding Angular to Frontend Developer**
 
-Open `skills/development/frontend-developer.md` and add Angular expertise:
+Open `claude/skills/development/frontend/react/frontend-developer/SKILL.md` and add Angular expertise:
 
 ```markdown
 ## Expertise
@@ -123,7 +123,7 @@ This extends the base frontend-developer skill with Angular expertise.
 
 ### Backend Developer: Adding Quarkus
 
-Add this section to `skills/development/backend-developer.md`:
+Add this section to `claude/skills/development/backend/java/backend-developer/SKILL.md`:
 
 ```markdown
 ### Quarkus Framework (Alternative to Spring Boot)
@@ -193,7 +193,7 @@ class UserResourceTest {
 
 ### Frontend Developer: Adding Vue.js
 
-Add this section to `skills/development/frontend-developer.md`:
+Add this section to `claude/skills/development/frontend/react/frontend-developer/SKILL.md`:
 
 ```markdown
 ### Vue.js Ecosystem (Alternative to React)
@@ -283,6 +283,11 @@ Create `claude/skills/<category>/<your-agent>/SKILL.md`; the folder that holds t
 **Template for New Agent:**
 
 ```markdown
+---
+name: {your-agent}
+description: "{Agent Name} (/cmd) — one sentence on what it does and when to use it. NOT for {the lookalike agent}."
+---
+
 # {Agent Name}
 
 ## Trigger
@@ -473,9 +478,14 @@ Technology evolves. Schedule regular reviews:
 
 ### Example 2: Creating a Data Engineer Agent
 
-Create `skills/specialized/data-engineer.md`:
+Create `claude/skills/development/data/data-engineer/SKILL.md` (its parent folder is `./skills/development/data` in the manifest):
 
 ```markdown
+---
+name: data-engineer
+description: "Data Engineer (/data) — pipelines, warehouses, orchestration and data quality. NOT for operational databases (that is /dba)."
+---
+
 # Data Engineer
 
 ## Trigger
@@ -563,7 +573,7 @@ WHERE updated_at > (SELECT MAX(updated_at) FROM {{ this }})
 
 ### Example 3: Adding Mobile-Specific Testing to E2E Tester
 
-Add to `skills/quality/e2e-tester.md`:
+Add to `claude/skills/quality/testing/e2e-tester/SKILL.md`:
 
 ```markdown
 ### Mobile E2E Testing (Extended)
