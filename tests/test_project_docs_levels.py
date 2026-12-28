@@ -265,14 +265,21 @@ def test_every_way_of_changing_a_level_says_what_becomes_of_its_approval(rule: s
 @pytest.mark.parametrize(
     "rule",
     [
-        "It can be changed and asked again: until then the level stays `Proposed`.",
-        "Otherwise it leaves the page and the drawing, and a changed row goes back to its approved form.",
-        "The level then says again what its last approved version said: it takes back that version with its approval, and with a "
-        "roadmap its gate is recorded as passed for that version.",
-        "The number of the refused version is not used again.",
-        "The level says something else, because another row waits, one was dropped in the meantime, or no version was approved yet: "
-        "it gets a higher version, stays `Proposed`, and you **ask**.",
-        "The design or the page of the part keeps the no, with its date and reason.",
+        "It can be changed and asked again with a higher version: until the yes the level stays `Proposed`.",
+        "It leaves the page and the drawing, the domain page and the pages of the parts it joins, and a changed row goes back to its "
+        "approved form.",
+        "Rows of the level below that rest on it leave with it.",
+        "A row that says what runs, because it was built differently or corrected, stays as it is: the level stays `Proposed` until "
+        "the system matches what was approved or the approver says yes.",
+        "The level says again what its last approved version said: it takes back that version with its approval, and with a roadmap "
+        "its gate takes back the entry it had",
+        "; in a ticket that still builds the refused row the gate is `rejected`.",
+        "What was sent back only because of that row takes back its approval in the same way.",
+        "The level says something else, because another row waits or has its yes already, one was dropped in the meantime, or no "
+        "version was approved yet: it gets a higher version, stays `Proposed`, and you **ask**.",
+        "The design or the page of the part, or where neither exists a decision with the status `Rejected`, keeps the no with the "
+        "refused version, its date and reason.",
+        "The number of that version is not used again.",
     ],
 )
 def test_a_no_to_a_row_never_counts_as_an_approval_of_the_rest(rule: str) -> None:
@@ -283,6 +290,19 @@ def test_a_no_to_a_row_never_counts_as_an_approval_of_the_rest(rule: str) -> Non
 def test_no_file_lets_the_user_approve_where_a_docs_card_names_somebody() -> None:
     files = sorted((ROOT / "claude").rglob("*.md"))
     assert [str(file) for file in files if re.search(r"\buser approves\b", on_one_line(file), re.I)] == []
+
+
+def test_every_ask_of_the_scenarios_leads_to_the_rule_for_a_no() -> None:
+    introduction = on_one_line(REFERENCES / "scenarios.md").split("| Starting and taking over |")[0]
+    assert ("The answer is no to something on level 1 or 2: \"The approver says no to a row\" in "
+            "[templates/system.md](templates/system.md).") in introduction
+
+
+def test_a_refusal_gives_a_gate_back_its_entry_and_closes_it_for_what_was_refused() -> None:
+    rules = on_one_line(ROOT / "claude" / "skills" / "workflow-engine" / "references" / "gate-check.md")
+    assert ("The one exception: the approver refused the change, and what was approved stands again word for word. Then the gate "
+            "takes back the entry it had, with the date of that yes, and in a ticket that still builds what was refused it is "
+            "`rejected` (`project-docs`, \"The approver says no to a row\").") in rules
 
 
 @pytest.mark.parametrize(
@@ -302,18 +322,17 @@ def test_the_first_half_of_a_design_has_the_approver_of_the_whole(file: str, sen
 @pytest.mark.parametrize(
     ("title", "words", "rule"),
     [
-        ("New part", "Update the system overview", "A no: \"The approver says no to a row\" in [templates/system.md](templates/system.md). "
-         "A refused part keeps its number; its row in the roadmap and its page say so, with the date and the reason."),
-        ("New feature", "level 1 or 2", "A no: \"The approver says no to a row\" in [templates/system.md](templates/system.md)."),
-        ("New feature", "Status `In review`", "After a no: change it and **ask** again, or `Dropped`, with the date and the reason."),
+        ("New part", "Update the system overview", "A refused part keeps its number: its row in the roadmap is `dropped (date, "
+         "reason)`, its page `Outdated: refused on {date}, {reason}`."),
+        ("New feature", "Status `In review`", "After a no: change it and **ask** again, or **ask** whether it is dropped, see step 6."),
         ("Part dropped", "Remove it from the system overview", "An outside system or a person that only this part served leaves level 1 "
-         "in the same way."),
+         "in the same way, when the question named it; otherwise **ask**."),
         ("Withdrawn release", "status `Withdrawn`", "**Ask** the approver, then status `Withdrawn`"),
         ("Rebuild a system that runs", "After each step", "With a roadmap the gates stay passed: their notes name the version of the "
          "target, and that version has not changed."),
         ("System, level by level", "Level 4", "A row that runs as it was approved leaves the version and the approval of its level alone."),
-        ("New feature", "The design changes after its approval", "The design is dropped: **ask** the approver, and after the yes take its \"planned\" rows off the "
-         "system overview, see \"A level changes\" in [templates/system.md](templates/system.md)."),
+        ("New feature", "The design changes after its approval", "The design is dropped: **ask** the approver, and after the yes set `Dropped`, with the date and "
+         "the reason, and take its \"planned\" rows off the system overview, see \"A level changes\" in [templates/system.md](templates/system.md)."),
         ("Part dropped", "Remove it from the system overview", "Level 2 gets a higher version, approved with the approver's yes to "
          "dropping the part, unless another row still waits for its yes; without such a yes, **ask**."),
         ("Part dropped", "Remove it from the system overview", "With a roadmap its gate follows, see \"A level changes\" in "
