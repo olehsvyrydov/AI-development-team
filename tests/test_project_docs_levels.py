@@ -148,7 +148,7 @@ SENTENCES = [
     ("references/context-to-code.md", "levels 1 and 2 as `Proposed`, level 3 as `In review`"),
     ("references/context-to-code.md", "an added row is \"planned\" on the overview; a row that gains something names it with \"(planned)\" in its cell"),
     ("references/context-to-code.md", "the mark goes when it runs, and the words go with the mark when it is dropped;"),
-    ("references/context-to-code.md", "a row in which something is replaced stands there twice under the same number, the new form \"planned\", until the old one goes"),
+    ("references/context-to-code.md", "a row in which something is replaced or taken away stands there twice under the same number, the new form \"planned\", until the old one goes"),
     ("references/context-to-code.md", "live in `designs/fid-014/` and stay there with the record"),
     ("references/context-to-code.md", "the short pages of the parts, and with a roadmap its map"),
     ("references/templates/system.md", "The arrow starts at the side that begins the exchange"),
@@ -263,8 +263,52 @@ def test_every_way_of_changing_a_level_says_what_becomes_of_its_approval(rule: s
 
 
 @pytest.mark.parametrize(
+    "rule",
+    [
+        "It can be changed and asked again: until then the level stays `Proposed`.",
+        "Otherwise it leaves the page and the drawing, and a changed row goes back to its approved form.",
+        "The level then says again what its last approved version said: it takes back that version with its approval, and with a "
+        "roadmap its gate is recorded as passed for that version.",
+        "The number of the refused version is not used again.",
+        "The level says something else, because another row waits, one was dropped in the meantime, or no version was approved yet: "
+        "it gets a higher version, stays `Proposed`, and you **ask**.",
+        "The design or the page of the part keeps the no, with its date and reason.",
+    ],
+)
+def test_a_no_to_a_row_never_counts_as_an_approval_of_the_rest(rule: str) -> None:
+    template = on_one_line(REFERENCES / "templates" / "system.md")
+    assert rule in template.split("- **The approver says no to a row.** ", 1)[1].split(" - **", 1)[0]
+
+
+def test_no_file_lets_the_user_approve_where_a_docs_card_names_somebody() -> None:
+    files = sorted((ROOT / "claude").rglob("*.md"))
+    assert [str(file) for file in files if re.search(r"\buser approves\b", on_one_line(file), re.I)] == []
+
+
+@pytest.mark.parametrize(
+    ("file", "sentence"),
+    [
+        ("TEAM_WORKFLOW.md", "The approver on the docs card, without a card the user, approves it before architecture starts"),
+        ("TEAM_WORKFLOW.md", "**The approver on the docs card, without a card the user, approves the Feature Vision** before proceeding to refinement."),
+        ("TEAM_WORKFLOW.md", "→ THE APPROVER (docs card; without a card the user) APPROVES the Feature Vision before proceeding"),
+        ("skills/management/product-owner/SKILL.md", "Approved by the approver on the docs card, without a card by the user, before proceeding."),
+        ("skills/management/product-owner/references/templates.md", "The approver on the docs card, without a card the user, approves or asks for changes"),
+    ],
+)
+def test_the_first_half_of_a_design_has_the_approver_of_the_whole(file: str, sentence: str) -> None:
+    assert sentence in on_one_line(ROOT / "claude" / file)
+
+
+@pytest.mark.parametrize(
     ("title", "words", "rule"),
     [
+        ("New part", "Update the system overview", "A no: \"The approver says no to a row\" in [templates/system.md](templates/system.md). "
+         "A refused part keeps its number; its row in the roadmap and its page say so, with the date and the reason."),
+        ("New feature", "level 1 or 2", "A no: \"The approver says no to a row\" in [templates/system.md](templates/system.md)."),
+        ("New feature", "Status `In review`", "After a no: change it and **ask** again, or `Dropped`, with the date and the reason."),
+        ("Part dropped", "Remove it from the system overview", "An outside system or a person that only this part served leaves level 1 "
+         "in the same way."),
+        ("Withdrawn release", "status `Withdrawn`", "**Ask** the approver, then status `Withdrawn`"),
         ("Rebuild a system that runs", "After each step", "With a roadmap the gates stay passed: their notes name the version of the "
          "target, and that version has not changed."),
         ("System, level by level", "Level 4", "A row that runs as it was approved leaves the version and the approval of its level alone."),

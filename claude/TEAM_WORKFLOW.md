@@ -109,7 +109,7 @@ PRODUCT DISCOVERY (User + /po + /ba)
                    Creates Feature Vision in Confluence (lightweight: goals, metrics, user needs)
                    Divides requirements into Epics/Stories describing expected system behavior
                    Orders backlog by value/risk/urgency
-                   → USER APPROVES Feature Vision before proceeding
+                   → THE APPROVER (docs card; without a card the user) APPROVES the Feature Vision before proceeding
 
 /ba (BA)         → Works closely WITH /po (thin border, tight collaboration)
                    Discovers and clarifies: rules, edge cases, data needs, process flows
@@ -374,7 +374,7 @@ Drafts sit in **Backlog** until `/po` reviews priority. `/po` + `/ba` refine and
 
 ## Feature Vision
 
-For every feature (whether Epic or standalone Story), `/po` writes the **Feature Vision**: the first half of the feature's functional design. It says why, what stays out, who, what happens, what the system refuses and which data it needs, field by field. The user approves it before architecture starts; the technical half, reviews, tickets and delivery are added to the same page. Template: `skills/project-docs/references/templates/design.md`.
+For every feature (whether Epic or standalone Story), `/po` writes the **Feature Vision**: the first half of the feature's functional design. It says why, what stays out, who, what happens, what the system refuses and which data it needs, field by field. The approver on the docs card, without a card the user, approves it before architecture starts; the technical half, reviews, tickets and delivery are added to the same page. Template: `skills/project-docs/references/templates/design.md`.
 
 ---
 
@@ -606,7 +606,7 @@ STORY: "As a user, I can reset my password via email"
 - Writing every detail alone (supported by /ba, /ui, /arch)
 - Approving every technical decision or PR
 
-**User approves Feature Vision** before proceeding to refinement.
+**The approver on the docs card, without a card the user, approves the Feature Vision** before proceeding to refinement.
 
 ### 1.2 Business Analyst (/ba)
 
