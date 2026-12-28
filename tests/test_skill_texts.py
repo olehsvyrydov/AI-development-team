@@ -193,3 +193,12 @@ def test_a_language_skill_names_its_file_signals_before_the_list_is_cut(language
     description = re.search(r'^description: "(.*)"$', text, re.M)
     assert description
     assert re.search(rf"(?<!\w){re.escape(signal)}\b", description.group(1)[:80])
+
+
+ABOVE = "unless it is `claude/skills` itself"
+
+
+@pytest.mark.parametrize("file", ["CLAUDE.md", "CONTRIBUTING.md", "README.md", "docs/skill-extension-guide.md"])
+def test_every_recipe_for_a_new_skill_names_its_folder_in_the_manifest(file: str) -> None:
+    text = on_one_line(ROOT / file)
+    assert re.search(r"under `skills` in `claude/\.claude-plugin/plugin\.json`, " + re.escape(ABOVE), text)

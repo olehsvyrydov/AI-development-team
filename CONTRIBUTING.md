@@ -42,9 +42,10 @@ Key ideas:
    ## Core expertise
    ## Standards
    ```
-2. Add `claude/commands/cmd.md` that invokes it.
-3. Add a row to `claude/commands/agents.md` (Core or Specialists) and, if it overlaps another agent, a line in `claude/skills/disambiguation.md`.
-4. If the agent has a lot of depth, put it in `references/` and add a references index + (for multi-stack roles) a "Stack selection" router.
+2. Let the plugin find it: the folder that holds the new directory also goes under `skills` in `claude/.claude-plugin/plugin.json`, unless it is `claude/skills` itself. A plugin loads nothing deeper by itself, and gate G11 names the line that is missing.
+3. Add `claude/commands/cmd.md` that invokes it.
+4. Add a row to `claude/commands/agents.md` (Core or Specialists) and, if it overlaps another agent, a line in `claude/skills/disambiguation.md`.
+5. If the agent has a lot of depth, put it in `references/` and add a references index + (for multi-stack roles) a "Stack selection" router.
 
 ## Add a language skill
 
@@ -102,7 +103,7 @@ claude plugin validate ./claude           # the plugin manifest + component chec
 | G8 uk-tax-year | A tax-year label marked `(current)` in the compliance skills (any of `2026/27`, `2026-27`, `2026–27`, `2026/2027`, followed by `(current)`, `(current year)` or `(current tax year)`) that is not the UK tax year in force today; a table carrying such a label with no `Verified against GOV.UK on` line directly above it; or a `Verified against GOV.UK on` date that has no valid ISO date, is in the future, or is earlier than the start of the current tax year. A stale label or date is only a warning for the first 30 days of a new tax year (6 April to 5 May) and fails from 6 May |
 | G9 hooks | `claude/hooks/hooks.json` that does not parse, has no top-level `hooks` object, has no `PreToolUse` entry for `Bash`, references no `${CLAUDE_PLUGIN_ROOT}/…` path at all, or passes a `${CLAUDE_PLUGIN_ROOT}/…` path that is not a regular file inside `claude/`. Claude Code skips such a hook silently, so the commit gate would stop guarding anything |
 | G10 phases | A gate in `claude/workflow/workflow.yaml` or the demo's `workflow.yaml` without a valid `phase` (`pre_implementation` or `pre_done`), or `workflow.schema.json` no longer requiring it with that enum. The commit gate blocks only on hard gates of the `pre_implementation` phase |
-| G11 plugin-skills | A `SKILL.md` the plugin never loads. It finds `skills/<name>/SKILL.md` by itself and nothing deeper, so the category folder has to stand under `skills` in `claude/.claude-plugin/plugin.json`. Also a path there that does not exist, two skills of one name, and a command that hides the skill of its name without naming its file |
+| G11 plugin-skills | A `SKILL.md` the plugin never loads. It finds `skills/<name>/SKILL.md` by itself and nothing deeper, so the folder that holds a skill's folder has to stand under `skills` in `claude/.claude-plugin/plugin.json`. Also a path there that does not exist, a skill that declares another name than its folder, two skills of one name, a command that invokes a skill that does not exist, and a command that hides the skill of its name without including its file |
 
 The UK tax-year reminder workflow (`.github/workflows/uk-tax-year-reminder.yml`) opens a refresh issue on 6 April, but GitHub disables scheduled workflows in a repository with no activity for 60 days, so it can be switched off silently. G8 is the enforcement; the reminder is a convenience.
 

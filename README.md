@@ -10,7 +10,7 @@
 
 The framework is a portable agent layer you install once and use across every project. It ships four things:
 
-- **Agent skills** (`claude/skills/`) — lean `SKILL.md` personas that load deep `references/` on demand; tech stacks (React/Angular/Vue, Java/Kotlin/Python/PHP, …) are references the role *self-routes* to, not separate agents. Core languages (Rust, Java, TypeScript; SQL with Postgres/MySQL/Oracle/SQLite branches) are the deliberate exception: knowledge skills in `claude/skills/development/languages/` that **auto-load from context** whenever that language is written or reviewed — no persona, no command.
+- **Agent skills** (`claude/skills/`) — lean `SKILL.md` personas that load deep `references/` on demand; tech stacks (React/Angular/Vue, Java/Kotlin/Python/PHP, …) are references the role *self-routes* to, not separate agents. Core languages (Rust, Java, TypeScript; SQL with Postgres/MySQL/Oracle/SQLite branches) are the deliberate exception: knowledge skills in `claude/skills/development/languages/` that **auto-load from context** whenever that language is written or reviewed — no persona, no command. Claude Code loads them by itself from the plugin; after `install.sh` it finds only the skills at the top level of `skills/`.
 - **The `workflow-engine`** — a skill that classifies each change, records the gates it requires per ticket, and tells the agent to stop at an unmet one.
 - **`workflow.yaml`** — a versioned workflow definition, right-sized to the change via `solo` → `small-team` → `regulated` presets.
 - **Distribution** — a Claude Code **plugin** (declare it once per project; the commit SHA is the version, so every push is an update), or **`install.sh`**, which wires the skills, commands and templates into whichever editor(s) you use.
@@ -172,7 +172,8 @@ AI-development-team/
     ├── .claude-plugin/
     │   └── plugin.json          # the manifest. `version` is deliberately omitted,
     │                            #   so the commit SHA is the version and every push
-    │                            #   is an update. `skills` names every category folder
+    │                            #   is an update. `skills` names every
+    │                            #   folder below skills/ that holds skills
     ├── skills/                  # loaded as ai-dev-team:<name>, short aliases intact
     ├── commands/
     ├── hooks/                   # hooks.json + commit_gate.py — plugin install only
@@ -486,9 +487,11 @@ invent them.
    ...
    ```
 
-3. Create a slash command in `claude/commands/go.md`
+3. Name the skill's parent folder in the plugin manifest: the folder that holds the new directory also goes under `skills` in `claude/.claude-plugin/plugin.json`, unless it is `claude/skills` itself. Here that is `./skills/development/backend/go`. A plugin loads nothing deeper by itself, and gate G11 names the line that is missing.
 
-4. Re-install / update: `./install.sh` (idempotent)
+4. Create a slash command in `claude/commands/go.md`
+
+5. Re-install / update: `./install.sh` (idempotent)
 
 For a core **language** rather than a role, use the knowledge-skill pattern instead — see `claude/skills/development/languages/` (Rust, SQL): no persona, no command; the frontmatter description auto-triggers from context and the role agents route into it. The recipe is in `CONTRIBUTING.md` under "Add a language skill".
 

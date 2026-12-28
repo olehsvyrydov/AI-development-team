@@ -278,6 +278,8 @@ skills/
 
 ### Step 3: Create the Skill File
 
+Create `claude/skills/<category>/<your-agent>/SKILL.md`; the folder that holds the new directory also goes under `skills` in `claude/.claude-plugin/plugin.json`, unless it is `claude/skills` itself. A plugin loads nothing deeper by itself.
+
 **Template for New Agent:**
 
 ```markdown
