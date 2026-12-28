@@ -186,8 +186,9 @@ docker run -t ghcr.io/zaproxy/zaproxy:stable zap-full-scan.py \
 
 Pin a third-party action to a commit id and write its release beside it. A tag can be moved: in March 2026 nearly
 every `aquasecurity/trivy-action` tag was pointed at malware that steals credentials
-([GHSA-69fq-xp46-6x23](https://github.com/advisories/GHSA-69fq-xp46-6x23)). Before you copy the template, look up
-the current releases and their advisories.
+([GHSA-69fq-xp46-6x23](https://github.com/advisories/GHSA-69fq-xp46-6x23)). Where the action starts a container,
+the commit id does not fix the image: see which one it names. Before you copy the template, look up the current
+releases and their advisories.
 
 ```yaml
 name: Security Scanning Pipeline
@@ -218,15 +219,16 @@ jobs:
   sast:
     name: Static Analysis (SAST)
     runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep@sha256:7addb2e70ff1a67e571b3b5ace219c6148b3cb0ba533008a6e1cf5d6ef164402  # 1.190.0
     steps:
       - uses: actions/checkout@v4
-      - uses: returntocorp/semgrep-action@713efdd345f3035192eaa63f56867b88e63e4e5d  # v1
-        with:
-          config: >-
-            p/owasp-top-ten
-            p/java-security-audit
-            p/typescript
-            p/secrets
+      - run: >-
+          semgrep scan --error
+          --config p/owasp-top-ten
+          --config p/java
+          --config p/typescript
+          --config p/secrets
 
   sca:
     name: Dependency Scanning (SCA)
@@ -261,8 +263,10 @@ jobs:
           severity: HIGH,CRITICAL
           exit-code: 1
           format: sarif
+          limit-severities-for-sarif: true
           output: trivy-results.sarif
       - name: Upload SARIF
+        if: always()  # a scan that finds something fails, and its report is wanted then
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: trivy-results.sarif
