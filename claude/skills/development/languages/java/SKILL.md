@@ -110,7 +110,7 @@ Use `WebSearch` and `WebFetch` for anything version- or advisory-shaped:
 
 ## The Doctrine — the J-standards (BLOCKING at review)
 
-`/be`'s numbered Engineering Standards 1–7 (facts-only Javadoc, no narration comments,
+`/be`'s numbered Engineering Standards 1–7 (facts-only Javadoc on the whole public API, no narration comments,
 naming, builder beyond six params, stream-vs-loop, complexity, AOP-for-cross-cutting-only)
 apply verbatim and are not repeated here. The J-standards below are the language doctrine
 on top of them: each is one rule sentence plus its rationale, enforced at review. A

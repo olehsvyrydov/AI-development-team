@@ -25,7 +25,7 @@
 - [ ] No duplicate code
 - [ ] No dead code or commented-out code
 - [ ] Variable and function names are clear and descriptive
-- [ ] Complex logic is documented with comments
+- [ ] No comment only restates the code; an inline comment gives a reason that the code cannot show
 
 ### Architecture & Design
 
@@ -63,8 +63,7 @@
 
 ### Documentation
 
-- [ ] Public APIs have documentation
-- [ ] Complex logic has comments
+- [ ] Every public or exported member has a doc comment that states its contract
 - [ ] README updated if needed
 - [ ] API documentation (OpenAPI) matches implementation
 - [ ] Changelog updated

@@ -103,9 +103,9 @@ During Pass 2, scan for chained calls on nullable returns. Language-specific pat
 
 ### Comments & Documentation
 - [ ] Comments explain "why", not "what"
-- [ ] Complex algorithms have explanatory comments
+- [ ] An inline comment gives a reason that the code cannot show; what a member does stands in its doc comment
 - [ ] Regular expressions have comments explaining the pattern
-- [ ] Public APIs have documentation
+- [ ] Every public or exported member has a doc comment that states its contract
 - [ ] README/changelog updated if behavior changes
 - [ ] No commented-out code (delete it; git has history)
 - [ ] TODOs have ticket numbers (not open-ended)

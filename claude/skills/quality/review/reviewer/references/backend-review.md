@@ -182,15 +182,15 @@ TenantId resolveTenant(HttpServletRequest request);
 
 ### 2. Narration comments — BLOCKING
 
-Block on comments that merely restate the next line (`// loop over users`, `// set the flag`). Self-explanatory code needs no narration; keep only non-obvious WHY-comments (workarounds, surprising constraints, deliberate deviations). Require the author to delete the narration, move it into the Javadoc of the member, or replace it with a genuine WHY.
+Block on comments that only restate the code (`// loop over users`, `// set the flag`), in production and test code. Self-explanatory code needs no narration; keep only non-obvious WHY-comments, which give what the code cannot show (business rules, subtle invariants, workarounds, security or performance reasons, deliberate deviations, the meaning of a regular expression). Require the author to delete the narration or replace it with a genuine WHY. An explanation of what a member does belongs in its Javadoc.
 
 ### 3. Cryptic names — flag
 
 Flag single-letter or abbreviated identifiers outside tiny lambda/loop scope (`d`, `l`, `proc`, `mgr`, `tmp`). Names must carry value/role + action so intent is clear without chasing the definition.
 
-### 4. Missing or non-facts Javadoc — flag
+### 4. Missing or non-facts Javadoc — WARNING
 
-Flag every public type, method or field of production code without Javadoc. An `@Override` may inherit it, and the components of a record are described by `@param` on the record. Beyond process artifacts (BLOCKING above), flag Javadoc that narrates history, restates the method name, or omits the actual contract (missing `@param`/`@return`/`@throws`). Javadoc must document the contract, not the journey.
+In the production code a change adds or touches, a public type, constructor, method, field or enum constant without Javadoc is a `⚠️ WARNING`. So is Javadoc that narrates history, restates the name, or omits the actual contract (missing `@param`/`@return`/`@throws`); process artifacts in it are BLOCKING, as above. `{@return the email}` is enough for a plain accessor, and `@param` on a record describes its components. Exempt: an `@Override` that adds nothing to the inherited contract, a member of a package-private type, generated code and tests. Write one finding that lists the members of a file, not one for each member.
 
 ### 5. >6-param constructor without builder — flag
 

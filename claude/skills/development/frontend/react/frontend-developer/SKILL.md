@@ -233,8 +233,9 @@ These are **`references/`, not separate agents** — loaded by the **Stack selec
 - Accessible by default (semantic HTML, ARIA when needed)
 
 ### Code Documentation
-- **The whole public API**: Every exported type, function, hook and component of production code has a doc comment (JSDoc/TSDoc) that states its contract: props or parameters, return value, thrown errors, side effects. Tests are exempt
-- **Explanations go into the doc comment, not into function bodies**: Descriptive names and small functions carry the rest. An inline comment is for something important that the code cannot say: a subtle invariant, a workaround, a security or performance reason. One that narrates the next line is deleted
+- **Every exported declaration of production code has a doc comment (JSDoc/TSDoc) where it is declared**: type, class and its public methods, function, hook, component and its props, enum, constant. It states the contract: parameters, return value, thrown errors, side effects. None is needed for a re-export, an export whose name and shape the framework fixes (`metadata` in Next.js), generated code and tests. A missing one is a `⚠️ WARNING` at review
+- **What a declaration does is explained in its doc comment, not inside its body**: a body that needs explaining gets better names or smaller functions first
+- **An inline comment gives what the code cannot show**: a business rule, a subtle invariant, the reason behind a workaround, a security or performance reason, the meaning of a regular expression. One that only restates the code is deleted; it is `🚫 BLOCKING` at review
 
 ---
 

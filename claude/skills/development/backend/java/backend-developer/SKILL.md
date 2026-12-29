@@ -178,17 +178,18 @@ These are **`references/`, not separate agents** — loaded by the **Stack selec
 ### Code Style
 - **Imports over FQN**: Import every type and write its simple name (`List`, not `java.util.List`): JDK, framework and third-party types, in annotations, casts, `new` and signatures, in production and test code. The one exception is two classes of the same simple name in one file, such as a domain `AccessDeniedException` beside `org.springframework.security.access.AccessDeniedException`: Java cannot import both, so qualify the second where it is used. Do not split a file to avoid it. A `{@link a.b.C}` in Javadoc may stay qualified. A build check can hold the rule
 - **Self-documenting code**: Meaningful names and small methods carry the explanation. Reach for a comment only when a name cannot
-- **Javadoc on the whole public API**: Every public type, method and field of production code has Javadoc that states its contract (standard 1 below). An `@Override` may inherit it, and the components of a record are described by `@param` on the record. Tests are exempt
-- **Explanations go into Javadoc, not into method bodies**: An inline comment is for something important that the code cannot say: a subtle invariant, a workaround, a security or performance reason (standard 2 below)
+- **Javadoc on the whole public API, and explanations there and not in method bodies**: standards 1 and 2 below
 - **Organize imports**: Group imports logically (java.*, javax.*, org.*, com.*); remove unused imports
 
 ### Engineering Standards (Code-Level)
 
 These standards govern every line you write. They are enforced at review and are BLOCKING when violated.
 
-#### 1. Javadoc states FACTS ONLY
+#### 1. Javadoc on the whole public API, FACTS ONLY
 
 Javadoc and code comments describe **what the code does and how to use it** — the public contract, parameters, return values, thrown exceptions, side effects, thread-safety. Nothing else.
+
+**Every public member of production code has Javadoc:** types, constructors, methods, fields and enum constants. `@param` on a record describes its components, and `{@return the email}` is enough for a plain accessor. None is needed for an `@Override` that adds nothing to the inherited contract, a member of a package-private type, generated code and tests. Missing Javadoc is a `⚠️ WARNING` at review and not one of the blocking violations.
 
 **NEVER put internal process artifacts into code or Javadoc:** no ticket/issue IDs, no decision-record numbers or letters, no review-condition codes (e.g. "C1", "D4"), no agent/persona names, no sprint or milestone names, no "as discussed in round 3". Code outlives the process that produced it; these references rot and leak internal workflow into the artifact.
 
@@ -215,7 +216,9 @@ TenantId resolveTenant(HttpServletRequest request);
 
 #### 2. No narration comments
 
-Write self-explanatory code instead of narrating it. Delete comments that restate what the next line obviously does (`// loop over users`, `// increment counter`). Keep only **non-obvious WHY-comments**: the reason behind a workaround, a surprising constraint, a deliberate deviation from the expected approach.
+Write self-explanatory code instead of narrating it. Delete comments that restate what the next line obviously does (`// loop over users`, `// increment counter`). Keep only **non-obvious WHY-comments**, which give what the code cannot show: a business rule, a subtle invariant, the reason behind a workaround, a security or performance reason, a deliberate deviation from the expected approach, the meaning of a regular expression.
+
+**What a member does is explained in its Javadoc, not inside its body.** A body that needs explaining gets better names or smaller methods first.
 
 ```java
 // BAD — narration

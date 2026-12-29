@@ -214,37 +214,94 @@ def test_the_extension_guide_works_on_files_that_exist_and_its_skills_have_front
         assert re.match(r"---\nname: \S+\ndescription: \S.*\n---\n", block), heading
 
 
-JAVA_DEVELOPER = SKILLS / "development/backend/java/backend-developer/SKILL.md"
-WEB_DEVELOPER = SKILLS / "development/frontend/react/frontend-developer/SKILL.md"
-WEB_PATTERNS = WEB_DEVELOPER.parent / "references/patterns.md"
+JAVA_DEVELOPER = SKILLS / "development/backend/java/backend-developer"
+WEB_DEVELOPER = SKILLS / "development/frontend/react/frontend-developer"
 REVIEWER = SKILLS / "quality/review/reviewer"
+DOC_COMMENT_RULES = {
+    JAVA_DEVELOPER / "SKILL.md": [
+        "Every public member of production code has Javadoc:** types, constructors, methods, fields and enum constants",
+        "`@param` on a record describes its components, and `{@return the email}` is enough for a plain accessor",
+        "None is needed for an `@Override` that adds nothing to the inherited contract, a member of a package-private type, "
+        "generated code and tests",
+        "Missing Javadoc is a `⚠️ WARNING` at review and not one of the blocking violations",
+        "What a member does is explained in its Javadoc, not inside its body",
+        "Delete comments that restate what the next line obviously does",
+        "a business rule, a subtle invariant, the reason behind a workaround, a security or performance reason",
+        "They are enforced at review and are BLOCKING when violated",
+        "The one exception is two classes of the same simple name in one file",
+        "Do not split a file to avoid it",
+    ],
+    WEB_DEVELOPER / "SKILL.md": [
+        "Every exported declaration of production code has a doc comment (JSDoc/TSDoc) where it is declared",
+        "type, class and its public methods, function, hook, component and its props, enum, constant",
+        "None is needed for a re-export, an export whose name and shape the framework fixes (`metadata` in Next.js), "
+        "generated code and tests",
+        "A missing one is a `⚠️ WARNING` at review",
+        "What a declaration does is explained in its doc comment, not inside its body",
+        "a business rule, a subtle invariant, the reason behind a workaround, a security or performance reason",
+        "One that only restates the code is deleted; it is `🚫 BLOCKING` at review",
+    ],
+    WEB_DEVELOPER / "references/patterns.md": ["**JSDoc on every exported declaration** — the set and what it leaves out are under"],
+    REVIEWER / "SKILL.md": [
+        "**Narration comments — BLOCKING.** A comment that only restates the code, in production and test code",
+        "**Missing or non-facts doc comment — WARNING.** In the production code a change adds or touches",
+        "a public Java member or an exported TypeScript declaration without one",
+        "`{@return the email}` is enough for a plain accessor",
+        "One finding lists the members of a file",
+        "unless two classes of the same simple name meet in one file",
+    ],
+    REVIEWER / "references/backend-review.md": [
+        "### 2. Narration comments — BLOCKING Block on comments that only restate the code",
+        "in production and test code",
+        "### 4. Missing or non-facts Javadoc — WARNING In the production code a change adds or touches",
+        "`{@return the email}` is enough for a plain accessor, and `@param` on a record describes its components",
+        "Exempt: an `@Override` that adds nothing to the inherited contract, a member of a package-private type, "
+        "generated code and tests",
+    ],
+    REVIEWER / "references/process-and-style.md": [
+        "### What to Flag as `BLOCKING`: - **Narrating comments**, in production and test code",
+        "### What to Flag as `WARNING`: - **Commented-out code** -- delete it; version control preserves history "
+        "- **A public or exported member of production code without a doc comment**",
+    ],
+    SKILLS / "development/languages/java/SKILL.md": ["facts-only Javadoc on the whole public API, no narration comments"],
+    SKILLS / "development/languages/typescript/SKILL.md": ['Doc comments on exported declarations follow "Code Documentation" of `/fe`'],
+}
 
 
 @pytest.mark.parametrize(
     ("file", "rule"),
-    [
-        (JAVA_DEVELOPER, "Every public type, method and field of production code has Javadoc"),
-        (WEB_DEVELOPER, "Every exported type, function, hook and component of production code has a doc comment"),
-        (WEB_PATTERNS, "every exported type, function, hook and component, and every prop"),
-        (REVIEWER / "SKILL.md", "A public type, method or field of production code without Javadoc"),
-        (REVIEWER / "references/backend-review.md", "public type, method or field of production code without Javadoc"),
-        (REVIEWER / "references/process-and-style.md", "on the whole public API"),
-    ],
-    ids=lambda value: value.name if isinstance(value, Path) else "",
+    [(file, rule) for file, rules in DOC_COMMENT_RULES.items() for rule in rules],
+    ids=lambda value: f"{value.parent.name}/{value.name}" if isinstance(value, Path) else value[:40],
 )
-def test_the_whole_public_api_is_documented_for_the_author_and_the_reviewer(file: Path, rule: str) -> None:
-    text = on_one_line(file)
-    assert rule in text
-    assert not re.search(r"non-trivial public API|JSDoc for complex props|Javadoc for API\*\*|JSDoc for public APIs\*\* ", text)
+def test_the_author_and_the_reviewer_have_one_rule_on_doc_comments_and_comments(file: Path, rule: str) -> None:
+    assert rule in on_one_line(file)
 
 
-@pytest.mark.parametrize("file", [REVIEWER / "SKILL.md", REVIEWER / "references/backend-review.md"], ids=lambda path: path.name)
-def test_a_narrating_comment_blocks_a_review_as_it_does_for_the_author(file: Path) -> None:
-    assert "They are enforced at review and are BLOCKING when violated" in read(JAVA_DEVELOPER)
-    assert re.search(r"Narration comments — BLOCKING", read(file))
+ASKS_FOR_COMMENTS = re.compile(
+    r"[Cc]omplex (?:logic|algorithms) (?:is|has|have|are)[^.\n]*comments|[Cc]omments for complex logic|adding an in-code comment|"
+    r"non-trivial public API|for complex props|explaining \"what\"\*\*"
+)
 
 
-def test_a_qualified_class_name_has_one_exception() -> None:
-    text = on_one_line(JAVA_DEVELOPER)
-    assert "The one exception is two classes of the same simple name in one file" in text
-    assert "Do not split a file to avoid it" in text
+def test_no_text_asks_for_an_explanation_inside_a_method_body() -> None:
+    texts = [*(ROOT / "claude").rglob("*.md"), *(ROOT / "docs").rglob("*.md")]
+    assert [str(path.relative_to(ROOT)) for path in texts if ASKS_FOR_COMMENTS.search(read(path))] == []
+
+
+@pytest.mark.parametrize(
+    ("file", "public"),
+    [
+        (JAVA_DEVELOPER / "references/templates.md", r"^ *public (?!static void main)"),
+        (WEB_DEVELOPER / "references/templates.md", r"^export (?!const metadata\b)"),
+    ],
+    ids=["java", "typescript"],
+)
+def test_the_code_templates_document_what_they_make_public(file: Path, public: str) -> None:
+    lines = read(file).splitlines()
+    found = [number for number, line in enumerate(lines) if re.match(public, line)]
+    assert found
+    for number in found:
+        above = number - 1
+        while lines[above].lstrip().startswith("@"):
+            above -= 1
+        assert lines[above].rstrip().endswith("*/"), lines[number]

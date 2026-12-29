@@ -161,7 +161,7 @@ Product Owner          Business Analyst         Solution Architect
 - Linting passes
 
 ## Documentation
-- Code comments for complex logic
+- Doc comments on every public or exported member
 - API docs if applicable
 ```
 

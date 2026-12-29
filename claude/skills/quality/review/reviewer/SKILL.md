@@ -244,7 +244,7 @@ line in the review body. `references/delivering-a-review.md` says whom each labe
 2. **Explain your reasoning** -- help the developer understand the "why"
 3. **Balance direction with discovery** -- point out problems, let developer choose solutions when possible
 4. **Acknowledge good work** -- comment on clean algorithms, strong tests, clever insights
-5. **Request code changes over explanations** -- if code needs a comment to explain it, suggest simplifying the code or adding an in-code comment
+5. **Request code changes over explanations** -- if code needs a comment to explain it, suggest simplifying the code, or a doc comment for what it does and an inline comment only for a reason it cannot show
 6. **Be specific** -- always include file:line references and concrete examples
 
 ## Resolving Inline Review Comments (Authoritative Checklist)
@@ -260,9 +260,10 @@ This is the author's side of a review, and `/address-review` carries it out; a r
 Enforce these on every review; severity is fixed — do not downgrade. (Tooling commands, the grep scan, and language-specific detail live in the language references.)
 
 - **Process artifacts in code/Javadoc — BLOCKING.** Code and Javadoc state **facts only** (behaviour, params, returns, exceptions, side effects). Any ticket/issue ID, decision-record number/letter, review-condition code (e.g. `C1`, `D4`), agent/persona name, or sprint/milestone name inside source or Javadoc is BLOCKING — it belongs in the commit message or PR, never the artifact. (Ticket keys in commit/PR text are correct VCS practice — do not block those.)
-- **Narration comments — BLOCKING.** Comments that merely restate the next line add noise; require deletion, a move into the Javadoc of the member, or a genuine non-obvious WHY-comment in their place.
+- **Narration comments — BLOCKING.** A comment that only restates the code, in production and test code. Require deletion, or a genuine non-obvious WHY-comment in its place. An explanation of what a member does belongs in its doc comment.
 - **Cryptic names — flag.** Single-letter / abbreviated identifiers outside tiny lambda/loop scope (`d`, `l`, `proc`, `mgr`, `tmp`) must carry value/role + action.
-- **Missing or non-facts Javadoc — flag.** A public type, method or field of production code without Javadoc, and Javadoc that narrates history, restates the method name, or omits the contract (missing `@param`/`@return`/`@throws`). An `@Override` may inherit it. The same holds for the doc comments of exported TypeScript.
+- **Missing or non-facts doc comment — WARNING.** In the production code a change adds or touches: a public Java member or an exported TypeScript declaration without one, and one that narrates history, restates the name, or omits the contract (missing `@param`/`@return`/`@throws`). `{@return the email}` is enough for a plain accessor. Which members count and which are exempt: standard 1 of `backend-developer`, "Code Documentation" of `frontend-developer`. One finding lists the members of a file.
+- **Inline qualified class name — flag.** `java.util.List` written out in Java code, unless two classes of the same simple name meet in one file.
 - **>6-param constructor without a builder — flag.** Require a builder (static builder for records) so call sites are readable and order-independent.
 - **`static` logic on a DI bean — flag.** Service logic should be an instance method (mockable, injectable); `static` only for pure utilities, record factories, and `main`.
 - **Domain logic hidden in an aspect — flag.** AOP is cross-cutting only — the meaningful difference between code paths must stay explicit.
