@@ -176,10 +176,10 @@ These are **`references/`, not separate agents** — loaded by the **Stack selec
 - **DRY/KISS**: No premature abstraction
 
 ### Code Style
-- **Imports over FQN**: Always use import statements; avoid fully qualified class names in code (e.g., use `List` not `java.util.List`)
-- **Self-documenting code**: Write clear, expressive code that explains itself through meaningful names and structure
-- **No unnecessary comments**: Avoid inline comments that state the obvious; the code should be readable without them
-- **Javadoc for API**: Use Javadoc for public APIs, interfaces, and non-trivial methods — document *why*, not *what*
+- **Imports over FQN**: Import every type and write its simple name (`List`, not `java.util.List`): JDK, framework and third-party types, in annotations, casts, `new` and signatures, in production and test code. The one exception is two classes of the same simple name in one file, such as a domain `AccessDeniedException` beside `org.springframework.security.access.AccessDeniedException`: Java cannot import both, so qualify the second where it is used. Do not split a file to avoid it. A `{@link a.b.C}` in Javadoc may stay qualified. A build check can hold the rule
+- **Self-documenting code**: Meaningful names and small methods carry the explanation. Reach for a comment only when a name cannot
+- **Javadoc on the whole public API**: Every public type, method and field of production code has Javadoc that states its contract (standard 1 below). An `@Override` may inherit it, and the components of a record are described by `@param` on the record. Tests are exempt
+- **Explanations go into Javadoc, not into method bodies**: An inline comment is for something important that the code cannot say: a subtle invariant, a workaround, a security or performance reason (standard 2 below)
 - **Organize imports**: Group imports logically (java.*, javax.*, org.*, com.*); remove unused imports
 
 ### Engineering Standards (Code-Level)

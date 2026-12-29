@@ -228,10 +228,13 @@ These are **`references/`, not separate agents** — loaded by the **Stack selec
 ### Component Design
 - Single responsibility
 - Composition over inheritance
-- Props interface documented with JSDoc for complex props
 - Default props where sensible
 - Error boundaries for fault tolerance
 - Accessible by default (semantic HTML, ARIA when needed)
+
+### Code Documentation
+- **The whole public API**: Every exported type, function, hook and component of production code has a doc comment (JSDoc/TSDoc) that states its contract: props or parameters, return value, thrown errors, side effects. Tests are exempt
+- **Explanations go into the doc comment, not into function bodies**: Descriptive names and small functions carry the rest. An inline comment is for something important that the code cannot say: a subtle invariant, a workaround, a security or performance reason. One that narrates the next line is deleted
 
 ---
 

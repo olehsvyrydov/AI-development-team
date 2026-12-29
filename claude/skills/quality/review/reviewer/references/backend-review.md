@@ -180,17 +180,17 @@ TenantId resolveTenant(HttpServletRequest request);
 TenantId resolveTenant(HttpServletRequest request);
 ```
 
-### 2. Narration comments — flag
+### 2. Narration comments — BLOCKING
 
-Flag comments that merely restate the next line (`// loop over users`, `// set the flag`). Self-explanatory code needs no narration; keep only non-obvious WHY-comments (workarounds, surprising constraints, deliberate deviations). Require the author to delete the narration or replace it with a genuine WHY.
+Block on comments that merely restate the next line (`// loop over users`, `// set the flag`). Self-explanatory code needs no narration; keep only non-obvious WHY-comments (workarounds, surprising constraints, deliberate deviations). Require the author to delete the narration, move it into the Javadoc of the member, or replace it with a genuine WHY.
 
 ### 3. Cryptic names — flag
 
 Flag single-letter or abbreviated identifiers outside tiny lambda/loop scope (`d`, `l`, `proc`, `mgr`, `tmp`). Names must carry value/role + action so intent is clear without chasing the definition.
 
-### 4. Non-facts Javadoc — flag
+### 4. Missing or non-facts Javadoc — flag
 
-Beyond process artifacts (BLOCKING above), flag Javadoc that narrates history, restates the method name, or omits the actual contract (missing `@param`/`@return`/`@throws` on a non-trivial public API). Javadoc must document the contract, not the journey.
+Flag every public type, method or field of production code without Javadoc. An `@Override` may inherit it, and the components of a record are described by `@param` on the record. Beyond process artifacts (BLOCKING above), flag Javadoc that narrates history, restates the method name, or omits the actual contract (missing `@param`/`@return`/`@throws`). Javadoc must document the contract, not the journey.
 
 ### 5. >6-param constructor without builder — flag
 

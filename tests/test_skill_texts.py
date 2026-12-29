@@ -212,3 +212,39 @@ def test_the_extension_guide_works_on_files_that_exist_and_its_skills_have_front
     for heading in ("**Template for New Agent:**", "### Example 2: Creating a Data Engineer Agent"):
         block = guide.split(heading, 1)[1].split("```markdown\n", 1)[1]
         assert re.match(r"---\nname: \S+\ndescription: \S.*\n---\n", block), heading
+
+
+JAVA_DEVELOPER = SKILLS / "development/backend/java/backend-developer/SKILL.md"
+WEB_DEVELOPER = SKILLS / "development/frontend/react/frontend-developer/SKILL.md"
+WEB_PATTERNS = WEB_DEVELOPER.parent / "references/patterns.md"
+REVIEWER = SKILLS / "quality/review/reviewer"
+
+
+@pytest.mark.parametrize(
+    ("file", "rule"),
+    [
+        (JAVA_DEVELOPER, "Every public type, method and field of production code has Javadoc"),
+        (WEB_DEVELOPER, "Every exported type, function, hook and component of production code has a doc comment"),
+        (WEB_PATTERNS, "every exported type, function, hook and component, and every prop"),
+        (REVIEWER / "SKILL.md", "A public type, method or field of production code without Javadoc"),
+        (REVIEWER / "references/backend-review.md", "public type, method or field of production code without Javadoc"),
+        (REVIEWER / "references/process-and-style.md", "on the whole public API"),
+    ],
+    ids=lambda value: value.name if isinstance(value, Path) else "",
+)
+def test_the_whole_public_api_is_documented_for_the_author_and_the_reviewer(file: Path, rule: str) -> None:
+    text = on_one_line(file)
+    assert rule in text
+    assert not re.search(r"non-trivial public API|JSDoc for complex props|Javadoc for API\*\*|JSDoc for public APIs\*\* ", text)
+
+
+@pytest.mark.parametrize("file", [REVIEWER / "SKILL.md", REVIEWER / "references/backend-review.md"], ids=lambda path: path.name)
+def test_a_narrating_comment_blocks_a_review_as_it_does_for_the_author(file: Path) -> None:
+    assert "They are enforced at review and are BLOCKING when violated" in read(JAVA_DEVELOPER)
+    assert re.search(r"Narration comments — BLOCKING", read(file))
+
+
+def test_a_qualified_class_name_has_one_exception() -> None:
+    text = on_one_line(JAVA_DEVELOPER)
+    assert "The one exception is two classes of the same simple name in one file" in text
+    assert "Do not split a file to avoid it" in text

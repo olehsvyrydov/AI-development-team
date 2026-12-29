@@ -260,9 +260,9 @@ This is the author's side of a review, and `/address-review` carries it out; a r
 Enforce these on every review; severity is fixed — do not downgrade. (Tooling commands, the grep scan, and language-specific detail live in the language references.)
 
 - **Process artifacts in code/Javadoc — BLOCKING.** Code and Javadoc state **facts only** (behaviour, params, returns, exceptions, side effects). Any ticket/issue ID, decision-record number/letter, review-condition code (e.g. `C1`, `D4`), agent/persona name, or sprint/milestone name inside source or Javadoc is BLOCKING — it belongs in the commit message or PR, never the artifact. (Ticket keys in commit/PR text are correct VCS practice — do not block those.)
-- **Narration comments — flag.** Comments that merely restate the next line add noise; require deletion or replacement with a genuine non-obvious WHY-comment.
+- **Narration comments — BLOCKING.** Comments that merely restate the next line add noise; require deletion, a move into the Javadoc of the member, or a genuine non-obvious WHY-comment in their place.
 - **Cryptic names — flag.** Single-letter / abbreviated identifiers outside tiny lambda/loop scope (`d`, `l`, `proc`, `mgr`, `tmp`) must carry value/role + action.
-- **Non-facts Javadoc — flag.** Javadoc that narrates history, restates the method name, or omits the contract (missing `@param`/`@return`/`@throws` on a non-trivial public API).
+- **Missing or non-facts Javadoc — flag.** A public type, method or field of production code without Javadoc, and Javadoc that narrates history, restates the method name, or omits the contract (missing `@param`/`@return`/`@throws`). An `@Override` may inherit it. The same holds for the doc comments of exported TypeScript.
 - **>6-param constructor without a builder — flag.** Require a builder (static builder for records) so call sites are readable and order-independent.
 - **`static` logic on a DI bean — flag.** Service logic should be an instance method (mockable, injectable); `static` only for pure utilities, record factories, and `main`.
 - **Domain logic hidden in an aspect — flag.** AOP is cross-cutting only — the meaningful difference between code paths must stay explicit.
