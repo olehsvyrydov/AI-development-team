@@ -184,3 +184,31 @@ def test_the_heading_of_the_backends_names_all_four(file: str) -> None:
 
 def test_the_comparison_table_names_its_first_column() -> None:
     assert "\n| Aspect | One mega-prompt | **AI Dev Team** |\n" in read(ROOT / "README.md")
+
+
+@pytest.mark.parametrize("language", ["java", "rust", "sql", "typescript"])
+def test_a_language_skill_names_its_file_signals_before_the_list_is_cut(language: str) -> None:
+    text = read(SKILLS / "development" / "languages" / language / "SKILL.md")
+    signal = {"java": ".java", "rust": ".rs", "sql": ".sql", "typescript": ".ts"}[language]
+    description = re.search(r'^description: "(.*)"$', text, re.M)
+    assert description
+    assert re.search(rf"(?<!\w){re.escape(signal)}\b", description.group(1)[:80])
+
+
+ABOVE = "unless it is `claude/skills` itself"
+
+
+@pytest.mark.parametrize("file", ["CLAUDE.md", "CONTRIBUTING.md", "README.md", "docs/skill-extension-guide.md"])
+def test_every_recipe_for_a_new_skill_names_its_folder_in_the_manifest(file: str) -> None:
+    text = on_one_line(ROOT / file)
+    assert re.search(r"under `skills` in `claude/\.claude-plugin/plugin\.json`, " + re.escape(ABOVE), text)
+
+
+def test_the_extension_guide_works_on_files_that_exist_and_its_skills_have_frontmatter() -> None:
+    guide = read(ROOT / "docs" / "skill-extension-guide.md")
+    named = re.findall(r"`(?:claude/)?(skills/[\w/-]+\.md)`", guide)
+    assert named
+    assert [path for path in named if not (ROOT / "claude" / path).is_file()] == []
+    for heading in ("**Template for New Agent:**", "### Example 2: Creating a Data Engineer Agent"):
+        block = guide.split(heading, 1)[1].split("```markdown\n", 1)[1]
+        assert re.match(r"---\nname: \S+\ndescription: \S.*\n---\n", block), heading

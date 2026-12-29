@@ -6,5 +6,30 @@
   },
   "homepage": "https://github.com/olehsvyrydov/AI-development-team",
   "repository": "https://github.com/olehsvyrydov/AI-development-team",
-  "license": "MIT"
+  "license": "MIT",
+  "skills": [
+    "./skills/architecture",
+    "./skills/compliance",
+    "./skills/design",
+    "./skills/design/ux-research",
+    "./skills/development/ai",
+    "./skills/development/backend/java",
+    "./skills/development/browser",
+    "./skills/development/data",
+    "./skills/development/data/dba",
+    "./skills/development/frontend/react",
+    "./skills/development/languages",
+    "./skills/development/mobile/native",
+    "./skills/management",
+    "./skills/marketing",
+    "./skills/operations/devops",
+    "./skills/operations/mlops",
+    "./skills/operations/secops",
+    "./skills/operations/sre",
+    "./skills/quality",
+    "./skills/quality/performance",
+    "./skills/quality/review",
+    "./skills/quality/testing",
+    "./skills/specialized"
+  ]
 }

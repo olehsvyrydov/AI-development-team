@@ -59,7 +59,7 @@ ai-dev-team/
 ### When Improving This Repository
 
 1. **Extending existing skills**: Add new technologies to skill files in `claude/skills/`
-2. **Creating new agents**: Add new skill directories with `SKILL.md`
+2. **Creating new agents**: Add new skill directories with `SKILL.md`; the folder that holds the new directory also goes under `skills` in `claude/.claude-plugin/plugin.json`, unless it is `claude/skills` itself
 3. **Adding commands**: Create `.md` files in `claude/commands/`
 4. **Updating templates**: Edit files in `claude/templates/`
 
