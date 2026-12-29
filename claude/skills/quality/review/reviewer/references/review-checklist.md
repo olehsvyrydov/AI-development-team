@@ -105,7 +105,7 @@ During Pass 2, scan for chained calls on nullable returns. Language-specific pat
 - [ ] Comments explain "why", not "what"
 - [ ] An inline comment gives a reason that the code cannot show; what a member does stands in its doc comment
 - [ ] Regular expressions have comments explaining the pattern
-- [ ] Every public or exported member has a doc comment that states its contract
+- [ ] Every public or exported member of the production code that the change adds or touches has a doc comment that states its contract
 - [ ] README/changelog updated if behavior changes
 - [ ] No commented-out code (delete it; git has history)
 - [ ] TODOs have ticket numbers (not open-ended)

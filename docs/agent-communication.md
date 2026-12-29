@@ -161,7 +161,7 @@ Product Owner          Business Analyst         Solution Architect
 - Linting passes
 
 ## Documentation
-- Doc comments on every public or exported member
+- Every public or exported member of the production code that the change adds or touches has a doc comment that states its contract
 - API docs if applicable
 ```
 

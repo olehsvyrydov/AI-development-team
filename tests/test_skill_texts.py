@@ -223,7 +223,9 @@ DOC_COMMENT_RULES = {
         "`@param` on a record describes its components, and `{@return the email}` is enough for a plain accessor",
         "None is needed for an `@Override` that adds nothing to the inherited contract, a member of a package-private type, "
         "generated code and tests",
-        "Missing Javadoc is a `⚠️ WARNING` at review and not one of the blocking violations",
+        "Missing or incomplete Javadoc is a `⚠️ WARNING` at review; only process artifacts in it are blocking",
+        "Import every type and write its simple name",
+        "A `{@link a.b.C}` in Javadoc may stay qualified",
         "What a member does is explained in its Javadoc, not inside its body",
         "Delete comments that restate what the next line obviously does",
         "a business rule, a subtle invariant, the reason behind a workaround, a security or performance reason",
@@ -247,13 +249,19 @@ DOC_COMMENT_RULES = {
         "**Missing or non-facts doc comment — WARNING.** In the production code a change adds or touches",
         "a public Java member or an exported TypeScript declaration without one",
         "`{@return the email}` is enough for a plain accessor",
+        "Which members count and which are exempt: standard 1 of `backend-developer`, \"Code Documentation\" of `frontend-developer`",
         "One finding lists the members of a file",
-        "unless two classes of the same simple name meet in one file",
+        "An explanation of what a member does belongs in its doc comment",
+        "**Inline qualified class name — WARNING.**",
+        "unless two classes of the same simple name meet in one file; a `{@link a.b.C}` in Javadoc may stay",
     ],
     REVIEWER / "references/backend-review.md": [
         "### 2. Narration comments — BLOCKING Block on comments that only restate the code",
         "in production and test code",
+        "An explanation of what a member does belongs in its Javadoc",
         "### 4. Missing or non-facts Javadoc — WARNING In the production code a change adds or touches",
+        "without Javadoc is a `⚠️ WARNING`",
+        "Write one finding that lists the members of a file, not one for each member",
         "`{@return the email}` is enough for a plain accessor, and `@param` on a record describes its components",
         "Exempt: an `@Override` that adds nothing to the inherited contract, a member of a package-private type, "
         "generated code and tests",
@@ -275,6 +283,20 @@ DOC_COMMENT_RULES = {
 )
 def test_the_author_and_the_reviewer_have_one_rule_on_doc_comments_and_comments(file: Path, rule: str) -> None:
     assert rule in on_one_line(file)
+
+
+CHECKLIST_LINE = (
+    "Every public or exported member of the production code that the change adds or touches has a doc comment that states its contract"
+)
+
+
+@pytest.mark.parametrize(
+    "file",
+    [REVIEWER / "references/review-checklist.md", ROOT / "claude/templates/code-review-template.md", ROOT / "docs/agent-communication.md"],
+    ids=lambda path: path.name,
+)
+def test_a_checklist_asks_for_doc_comments_within_the_scope_of_the_rule(file: Path) -> None:
+    assert CHECKLIST_LINE in on_one_line(file)
 
 
 ASKS_FOR_COMMENTS = re.compile(
@@ -305,3 +327,9 @@ def test_the_code_templates_document_what_they_make_public(file: Path, public: s
         while lines[above].lstrip().startswith("@"):
             above -= 1
         assert lines[above].rstrip().endswith("*/"), lines[number]
+
+
+def test_the_component_template_documents_every_prop() -> None:
+    props = read(WEB_DEVELOPER / "references/templates.md").split("interface ResourceCardProps {\n", 1)[1].split("\n}", 1)[0]
+    lines = [line.strip() for line in props.splitlines()]
+    assert [line for before, line in zip(["", *lines], lines) if line.endswith(";") and not before.endswith("*/")] == []

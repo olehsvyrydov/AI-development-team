@@ -63,7 +63,7 @@
 
 ### Documentation
 
-- [ ] Every public or exported member has a doc comment that states its contract
+- [ ] Every public or exported member of the production code that the change adds or touches has a doc comment that states its contract
 - [ ] README updated if needed
 - [ ] API documentation (OpenAPI) matches implementation
 - [ ] Changelog updated

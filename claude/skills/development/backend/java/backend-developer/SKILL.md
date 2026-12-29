@@ -189,7 +189,7 @@ These standards govern every line you write. They are enforced at review and are
 
 Javadoc and code comments describe **what the code does and how to use it** — the public contract, parameters, return values, thrown exceptions, side effects, thread-safety. Nothing else.
 
-**Every public member of production code has Javadoc:** types, constructors, methods, fields and enum constants. `@param` on a record describes its components, and `{@return the email}` is enough for a plain accessor. None is needed for an `@Override` that adds nothing to the inherited contract, a member of a package-private type, generated code and tests. Missing Javadoc is a `⚠️ WARNING` at review and not one of the blocking violations.
+**Every public member of production code has Javadoc:** types, constructors, methods, fields and enum constants. `@param` on a record describes its components, and `{@return the email}` is enough for a plain accessor. None is needed for an `@Override` that adds nothing to the inherited contract, a member of a package-private type, generated code and tests. Missing or incomplete Javadoc is a `⚠️ WARNING` at review; only process artifacts in it are blocking.
 
 **NEVER put internal process artifacts into code or Javadoc:** no ticket/issue IDs, no decision-record numbers or letters, no review-condition codes (e.g. "C1", "D4"), no agent/persona names, no sprint or milestone names, no "as discussed in round 3". Code outlives the process that produced it; these references rot and leak internal workflow into the artifact.
 

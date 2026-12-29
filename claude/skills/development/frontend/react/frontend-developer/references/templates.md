@@ -46,6 +46,7 @@ import { memo } from 'react';
 import type { Resource } from '@/types';
 
 interface ResourceCardProps {
+  /** The resource to show. */
   resource: Resource;
   /** Called with the resource when the card is pressed. */
   onSelect?: (resource: Resource) => void;
@@ -124,7 +125,7 @@ export function useResources() {
   });
 }
 
-/** Creates a resource and reloads the list that {@link useResources} returns. */
+/** Returns a mutation that creates a resource and then reloads the list of {@link useResources}. */
 export function useCreateResource() {
   const queryClient = useQueryClient();
 

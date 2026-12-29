@@ -5,7 +5,7 @@
 ### Controller Template
 
 ```java
-/** Serves the resources of the caller under {@code /api/v1/resources}. */
+/** Serves resources under {@code /api/v1/resources}. */
 @RestController
 @RequestMapping("/api/v1/resources")
 @RequiredArgsConstructor
@@ -106,7 +106,8 @@ public class OrderSagaOrchestrator {
      * Executes the saga for one order.
      *
      * @param order the order to pay, reserve and ship
-     * @return the completed order with its tracking number, or a {@link SagaException} after compensation
+     * @return the completed order with its tracking number; a failed charge ends with the error of the payment
+     *     service, a later failure with a {@link SagaException} after compensation
      */
     @Transactional
     public Mono<OrderResult> executeOrderSaga(Order order) {
