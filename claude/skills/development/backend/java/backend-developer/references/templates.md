@@ -5,6 +5,7 @@
 ### Controller Template
 
 ```java
+/** Serves resources under {@code /api/v1/resources}. */
 @RestController
 @RequestMapping("/api/v1/resources")
 @RequiredArgsConstructor
@@ -13,6 +14,13 @@ public class ResourceController {
 
     private final ResourceService resourceService;
 
+    /**
+     * Lists resources page by page.
+     *
+     * @param page zero-based page number
+     * @param size number of resources on a page
+     * @return the resources of the page, empty beyond the last one
+     */
     @GetMapping
     public Flux<ResourceResponse> list(
             @RequestParam(defaultValue = "0") int page,
@@ -21,6 +29,12 @@ public class ResourceController {
                 .map(ResourceResponse::from);
     }
 
+    /**
+     * Returns one resource.
+     *
+     * @param id identifier of the resource
+     * @return the resource, or a {@link ResourceNotFoundException} if none has the identifier
+     */
     @GetMapping("/{id}")
     public Mono<ResourceResponse> get(@PathVariable UUID id) {
         return resourceService.findById(id)
@@ -28,6 +42,12 @@ public class ResourceController {
                 .switchIfEmpty(Mono.error(new ResourceNotFoundException(id)));
     }
 
+    /**
+     * Creates a resource.
+     *
+     * @param request validated properties of the resource
+     * @return the created resource with its identifier
+     */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Mono<ResourceResponse> create(
@@ -72,6 +92,7 @@ src/main/java/com/example/
 ### Saga Orchestrator Template
 
 ```java
+/** Runs an order through payment, stock and shipping, and undoes the finished steps when a later one fails. */
 @Component
 @RequiredArgsConstructor
 @Slf4j
@@ -81,6 +102,13 @@ public class OrderSagaOrchestrator {
     private final InventoryService inventoryService;
     private final ShippingService shippingService;
 
+    /**
+     * Executes the saga for one order.
+     *
+     * @param order the order to pay, reserve and ship
+     * @return the completed order with its tracking number; a failed charge ends with the error of the payment
+     *     service, a later failure with a {@link SagaException} after compensation
+     */
     @Transactional
     public Mono<OrderResult> executeOrderSaga(Order order) {
         return paymentService.charge(order.payment())

@@ -111,6 +111,8 @@ Use `WebSearch` and `WebFetch` for anything version- or advisory-shaped:
 Fourteen standards, grouped by the layer that enforces them. Each is one sentence of
 rule, enforced at review, with the complete checked-in artifacts in
 `references/templates.md`. A violation is a review finding, not a style comment.
+Doc comments on exported declarations follow "Code Documentation" of `/fe`
+(`../../frontend/react/frontend-developer/SKILL.md`), in Node code as well.
 
 ### Compiler as first reviewer
 

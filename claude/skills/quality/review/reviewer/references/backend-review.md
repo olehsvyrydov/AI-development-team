@@ -180,17 +180,17 @@ TenantId resolveTenant(HttpServletRequest request);
 TenantId resolveTenant(HttpServletRequest request);
 ```
 
-### 2. Narration comments — flag
+### 2. Narration comments — BLOCKING
 
-Flag comments that merely restate the next line (`// loop over users`, `// set the flag`). Self-explanatory code needs no narration; keep only non-obvious WHY-comments (workarounds, surprising constraints, deliberate deviations). Require the author to delete the narration or replace it with a genuine WHY.
+Block on comments that only restate the code (`// loop over users`, `// set the flag`), in production and test code. Self-explanatory code needs no narration; keep only non-obvious WHY-comments, which give what the code cannot show (business rules, subtle invariants, workarounds, security or performance reasons, deliberate deviations, the meaning of a regular expression). Require the author to delete the narration or replace it with a genuine WHY. An explanation of what a member does belongs in its Javadoc.
 
 ### 3. Cryptic names — flag
 
 Flag single-letter or abbreviated identifiers outside tiny lambda/loop scope (`d`, `l`, `proc`, `mgr`, `tmp`). Names must carry value/role + action so intent is clear without chasing the definition.
 
-### 4. Non-facts Javadoc — flag
+### 4. Missing or non-facts Javadoc — WARNING
 
-Beyond process artifacts (BLOCKING above), flag Javadoc that narrates history, restates the method name, or omits the actual contract (missing `@param`/`@return`/`@throws` on a non-trivial public API). Javadoc must document the contract, not the journey.
+In the production code a change adds or touches, a public type, constructor, method, field or enum constant without Javadoc is a `⚠️ WARNING`. So is Javadoc that narrates history, restates the name, or omits the actual contract (missing `@param`/`@return`/`@throws`); process artifacts in it are BLOCKING, as above. `{@return the email}` is enough for a plain accessor, and `@param` on a record describes its components. Exempt: an `@Override` that adds nothing to the inherited contract, a member of a package-private type, generated code and tests. Write one finding that lists the members of a file, not one for each member.
 
 ### 5. >6-param constructor without builder — flag
 

@@ -113,15 +113,16 @@ If tools cannot run (version incompatibility, missing config), document the fail
 
 When reviewing code, enforce self-documenting code principles:
 
+### What to Flag as `BLOCKING`:
+- **Narrating comments**, in production and test code -- a comment that only restates the code, like `// increment counter` before `counter++`
+
 ### What to Flag as `WARNING`:
-- **Obvious comments** -- code like `// increment counter` before `counter++`
 - **Commented-out code** -- delete it; version control preserves history
-- **Comment noise in tests** -- tests should be readable without inline explanations
-- **Comments explaining "what"** -- the code should show what; comments should explain "why" only
+- **A public or exported member of production code without a doc comment** -- `SKILL.md`, "Engineering Standards Enforcement", has the scope
 
 ### What to Accept:
-- **Javadoc on public APIs** -- documents contract, parameters, return values, exceptions
-- **"Why" comments** -- explains non-obvious business rules or workarounds
+- **Doc comments** -- document contract, parameters, return values, exceptions
+- **"Why" comments** -- give what the code cannot show: business rules, invariants, workarounds, security or performance reasons, the meaning of a regular expression
 - **TODO with ticket** -- `// TODO: PROJ-123 refactor after X` is acceptable
 
 ### Example:

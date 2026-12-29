@@ -91,7 +91,7 @@ export function UserProfile({ userId, onUpdate }: UserProfileProps) { ... }
 **Rules:**
 - **No "what" comments** — code shows what; write clear code instead
 - **"Why" comments OK** — explain non-obvious business logic or workarounds
-- **JSDoc for public APIs** — document component props, hooks, utilities
+- **JSDoc on every exported declaration** — the set and what it leaves out are under "Code Documentation" in `SKILL.md`
 - **No commented-out code** — delete it; version control preserves history
 - **No noise in tests** — test names should describe behavior; no inline narration
 

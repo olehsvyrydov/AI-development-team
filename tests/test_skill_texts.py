@@ -212,3 +212,124 @@ def test_the_extension_guide_works_on_files_that_exist_and_its_skills_have_front
     for heading in ("**Template for New Agent:**", "### Example 2: Creating a Data Engineer Agent"):
         block = guide.split(heading, 1)[1].split("```markdown\n", 1)[1]
         assert re.match(r"---\nname: \S+\ndescription: \S.*\n---\n", block), heading
+
+
+JAVA_DEVELOPER = SKILLS / "development/backend/java/backend-developer"
+WEB_DEVELOPER = SKILLS / "development/frontend/react/frontend-developer"
+REVIEWER = SKILLS / "quality/review/reviewer"
+DOC_COMMENT_RULES = {
+    JAVA_DEVELOPER / "SKILL.md": [
+        "Every public member of production code has Javadoc:** types, constructors, methods, fields and enum constants",
+        "`@param` on a record describes its components, and `{@return the email}` is enough for a plain accessor",
+        "None is needed for an `@Override` that adds nothing to the inherited contract, a member of a package-private type, "
+        "generated code and tests",
+        "Missing or incomplete Javadoc is a `⚠️ WARNING` at review; only process artifacts in it are blocking",
+        "Import every type and write its simple name",
+        "A `{@link a.b.C}` in Javadoc may stay qualified",
+        "What a member does is explained in its Javadoc, not inside its body",
+        "Delete comments that restate what the next line obviously does",
+        "a business rule, a subtle invariant, the reason behind a workaround, a security or performance reason",
+        "They are enforced at review and are BLOCKING when violated",
+        "The one exception is two classes of the same simple name in one file",
+        "Do not split a file to avoid it",
+    ],
+    WEB_DEVELOPER / "SKILL.md": [
+        "Every exported declaration of production code has a doc comment (JSDoc/TSDoc) where it is declared",
+        "type, class and its public methods, function, hook, component and its props, enum, constant",
+        "None is needed for a re-export, an export whose name and shape the framework fixes (`metadata` in Next.js), "
+        "generated code and tests",
+        "A missing one is a `⚠️ WARNING` at review",
+        "What a declaration does is explained in its doc comment, not inside its body",
+        "a business rule, a subtle invariant, the reason behind a workaround, a security or performance reason",
+        "One that only restates the code is deleted; it is `🚫 BLOCKING` at review",
+    ],
+    WEB_DEVELOPER / "references/patterns.md": ["**JSDoc on every exported declaration** — the set and what it leaves out are under"],
+    REVIEWER / "SKILL.md": [
+        "**Narration comments — BLOCKING.** A comment that only restates the code, in production and test code",
+        "**Missing or non-facts doc comment — WARNING.** In the production code a change adds or touches",
+        "a public Java member or an exported TypeScript declaration without one",
+        "`{@return the email}` is enough for a plain accessor",
+        "Which members count and which are exempt: standard 1 of `backend-developer`, \"Code Documentation\" of `frontend-developer`",
+        "One finding lists the members of a file",
+        "An explanation of what a member does belongs in its doc comment",
+        "**Inline qualified class name — WARNING.**",
+        "unless two classes of the same simple name meet in one file; a `{@link a.b.C}` in Javadoc may stay",
+    ],
+    REVIEWER / "references/backend-review.md": [
+        "### 2. Narration comments — BLOCKING Block on comments that only restate the code",
+        "in production and test code",
+        "An explanation of what a member does belongs in its Javadoc",
+        "### 4. Missing or non-facts Javadoc — WARNING In the production code a change adds or touches",
+        "without Javadoc is a `⚠️ WARNING`",
+        "Write one finding that lists the members of a file, not one for each member",
+        "`{@return the email}` is enough for a plain accessor, and `@param` on a record describes its components",
+        "Exempt: an `@Override` that adds nothing to the inherited contract, a member of a package-private type, "
+        "generated code and tests",
+    ],
+    REVIEWER / "references/process-and-style.md": [
+        "### What to Flag as `BLOCKING`: - **Narrating comments**, in production and test code",
+        "### What to Flag as `WARNING`: - **Commented-out code** -- delete it; version control preserves history "
+        "- **A public or exported member of production code without a doc comment**",
+    ],
+    SKILLS / "development/languages/java/SKILL.md": ["facts-only Javadoc on the whole public API, no narration comments"],
+    SKILLS / "development/languages/typescript/SKILL.md": ['Doc comments on exported declarations follow "Code Documentation" of `/fe`'],
+}
+
+
+@pytest.mark.parametrize(
+    ("file", "rule"),
+    [(file, rule) for file, rules in DOC_COMMENT_RULES.items() for rule in rules],
+    ids=lambda value: f"{value.parent.name}/{value.name}" if isinstance(value, Path) else value[:40],
+)
+def test_the_author_and_the_reviewer_have_one_rule_on_doc_comments_and_comments(file: Path, rule: str) -> None:
+    assert rule in on_one_line(file)
+
+
+CHECKLIST_LINE = (
+    "Every public or exported member of the production code that the change adds or touches has a doc comment that states its contract"
+)
+
+
+@pytest.mark.parametrize(
+    "file",
+    [REVIEWER / "references/review-checklist.md", ROOT / "claude/templates/code-review-template.md", ROOT / "docs/agent-communication.md"],
+    ids=lambda path: path.name,
+)
+def test_a_checklist_asks_for_doc_comments_within_the_scope_of_the_rule(file: Path) -> None:
+    assert CHECKLIST_LINE in on_one_line(file)
+
+
+ASKS_FOR_COMMENTS = re.compile(
+    r"[Cc]omplex (?:logic|algorithms) (?:is|has|have|are)[^.\n]*comments|[Cc]omments for complex logic|adding an in-code comment|"
+    r"non-trivial public API|for complex props|explaining \"what\"\*\*"
+)
+
+
+def test_no_text_asks_for_an_explanation_inside_a_method_body() -> None:
+    texts = [*(ROOT / "claude").rglob("*.md"), *(ROOT / "docs").rglob("*.md")]
+    assert [str(path.relative_to(ROOT)) for path in texts if ASKS_FOR_COMMENTS.search(read(path))] == []
+
+
+@pytest.mark.parametrize(
+    ("file", "public"),
+    [
+        (JAVA_DEVELOPER / "references/templates.md", r"^ *public (?!static void main)"),
+        (WEB_DEVELOPER / "references/templates.md", r"^export (?!const metadata\b)"),
+    ],
+    ids=["java", "typescript"],
+)
+def test_the_code_templates_document_what_they_make_public(file: Path, public: str) -> None:
+    lines = read(file).splitlines()
+    found = [number for number, line in enumerate(lines) if re.match(public, line)]
+    assert found
+    for number in found:
+        above = number - 1
+        while lines[above].lstrip().startswith("@"):
+            above -= 1
+        assert lines[above].rstrip().endswith("*/"), lines[number]
+
+
+def test_the_component_template_documents_every_prop() -> None:
+    props = read(WEB_DEVELOPER / "references/templates.md").split("interface ResourceCardProps {\n", 1)[1].split("\n}", 1)[0]
+    lines = [line.strip() for line in props.splitlines()]
+    assert [line for before, line in zip(["", *lines], lines) if line.endswith(";") and not before.endswith("*/")] == []

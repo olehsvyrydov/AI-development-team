@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   openGraph: { title: 'Resources', description: 'Browse all resources' },
 };
 
+/** Lists the resources on the page named by the `page` query parameter, the first one by default. */
 export default async function ResourcesPage({
   searchParams,
 }: {
@@ -45,11 +46,15 @@ import { memo } from 'react';
 import type { Resource } from '@/types';
 
 interface ResourceCardProps {
+  /** The resource to show. */
   resource: Resource;
+  /** Called with the resource when the card is pressed. */
   onSelect?: (resource: Resource) => void;
+  /** Marks the card as pressed for assistive technology and in its colours. */
   isSelected?: boolean;
 }
 
+/** Shows the name and description of a resource as a button that can be selected. */
 export const ResourceCard = memo(function ResourceCard({
   resource,
   onSelect,
@@ -79,6 +84,7 @@ export const ResourceCard = memo(function ResourceCard({
 import { useActionState } from 'react';
 import { submitResource } from '@/actions/resources';
 
+/** Creates a resource and shows the validation errors of the server beside the field. */
 export function ResourceForm() {
   const [state, formAction, isPending] = useActionState(submitResource, {
     errors: {},
@@ -111,6 +117,7 @@ import { useSuspenseQuery, useMutation, useQueryClient } from '@tanstack/react-q
 import { api } from '@/lib/api';
 import type { Resource, CreateResourceInput } from '@/types';
 
+/** Loads all resources. Suspends while loading, and throws to the nearest error boundary on failure. */
 export function useResources() {
   return useSuspenseQuery({
     queryKey: ['resources'],
@@ -118,6 +125,7 @@ export function useResources() {
   });
 }
 
+/** Returns a mutation that creates a resource and then reloads the list of {@link useResources}. */
 export function useCreateResource() {
   const queryClient = useQueryClient();
 
